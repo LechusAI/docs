@@ -45,8 +45,8 @@ Each integration card shows its category, a short description and a status or bu
 
 - **Connect** → The integration isn’t connected yet. Click it to start.
 - **Connected** with **Manage** → The integration is already connected (example: Google Calendar).
-- **Coming soon** → The integration is listed but not available to connect yet (example: WhatsApp and Slack).
-- **New** → A recently added integration (example: Claude).
+- **Coming soon** → The integration is listed but not available to connect yet (example: Slack).
+- **New** → A recently added integration (example: Claude and WhatsApp).
 - Some platforms use a different button label (example: **Go to n8n**).
 
 Click a connected card to see its details: what it does, its features, and the **View** and **Disconnect** buttons. You’ll also find **Disconnect** in the **⋮** menu at the top right of the card.
@@ -280,11 +280,30 @@ For the full setup, see [Google Calendar](/Create-AI-Agent/Google-Calendar).
 - If an agent qualifies a lead as “high intent,” trigger a multi-step workflow (for example: alert a salesperson, create a deal, schedule a task).
 - Send structured updates to internal tools your team already uses.
 
-### WhatsApp (Coming soon)
+### WhatsApp (New)
 
-**What it’s for**<br />Send post-call WhatsApp messages with approved templates from your WhatsApp Business account.
+**What it’s for**<br />Send post-call WhatsApp messages with approved templates from your WhatsApp Business account. Choose the recipient (the caller or another number) and fill the template variables with data from the conversation.
 
-**Availability**<br />WhatsApp shows **Coming soon**: it’s visible in Actions but not available to connect yet.
+**How to connect in Callin**
+
+<Steps>
+  <Step>
+    On the **WhatsApp** card, click **Connect** and follow the steps to choose your WhatsApp Business account and number.
+  </Step>
+  <Step>
+    Return to Callin and confirm the card shows **Connected**.
+  </Step>
+  <Step>
+    In each agent, go to the **Call Action** tab and turn on **WhatsApp after the call** to choose the sender, the template and the recipient.
+  </Step>
+</Steps>
+
+Click the card to see your templates, reload them with **Refresh** or **Disconnect** WhatsApp. For the full setup, see [WhatsApp](/integrations/whatsapp).
+
+**Example uses with AI Agents**
+
+- After a booking call, send the caller a confirmation with the agent’s name and the call summary.
+- After a support call, send a message to your team’s number so someone follows up.
 
 ### Slack (Coming soon)
 

@@ -45,8 +45,8 @@ Ogni scheda mostra la categoria, una breve descrizione e uno stato o un pulsante
 
 - **Connetti** → L’integrazione non è ancora collegata. Cliccaci per iniziare.
 - **Connesso** con **Gestisci** → L’integrazione è già collegata (esempio: Google Calendar).
-- **In arrivo** → L’integrazione è in elenco ma non si può ancora collegare (esempio: WhatsApp e Slack).
-- **Nuovo** → Un’integrazione aggiunta da poco (esempio: Claude).
+- **In arrivo** → L’integrazione è in elenco ma non si può ancora collegare (esempio: Slack).
+- **Nuovo** → Un’integrazione aggiunta da poco (esempio: Claude e WhatsApp).
 - Alcune piattaforme usano un altro testo sul pulsante (esempio: **Vai a n8n**).
 
 Clicca su una scheda collegata per vederne i dettagli: cosa fa, le sue funzioni e i pulsanti **Visualizza** e **Disconnetti**. Trovi **Disconnetti** anche nel menu **⋮** in alto a destra della scheda.
@@ -280,11 +280,30 @@ Per la configurazione completa, vedi [Google Calendar](/it/Create-AI-Agent/Googl
 - Se un agente qualifica un lead come “molto interessato”, avvia un flusso in più passaggi (ad esempio: avvisare un commerciale, creare un’opportunità e pianificare un’attività).
 - Invia aggiornamenti strutturati agli strumenti interni che il tuo team usa già.
 
-### WhatsApp (In arrivo)
+### WhatsApp (Nuovo)
 
-**A cosa serve**<br />Invia messaggi WhatsApp dopo ogni chiamata con i modelli approvati del tuo account WhatsApp Business.
+**A cosa serve**<br />Invia messaggi WhatsApp dopo ogni chiamata con i modelli approvati del tuo account WhatsApp Business. Scegli il destinatario (chi ha chiamato o un altro numero) e compila le variabili del modello con i dati della conversazione.
 
-**Disponibilità**<br />WhatsApp mostra **In arrivo**: è visibile in Azioni ma non si può ancora collegare.
+**Come collegarlo in Callin**
+
+<Steps>
+  <Step>
+    Nella scheda **WhatsApp**, clicca su **Connetti** e segui i passaggi per scegliere il tuo account e il tuo numero WhatsApp Business.
+  </Step>
+  <Step>
+    Torna a Callin e controlla che la scheda mostri **Connesso**.
+  </Step>
+  <Step>
+    In ogni agente, vai alla scheda **Azione chiamata** e attiva **WhatsApp dopo la chiamata** per scegliere il mittente, il modello e il destinatario.
+  </Step>
+</Steps>
+
+Clicca sulla scheda per vedere i tuoi modelli, ricaricarli con **Aggiorna** o **Disconnetti** WhatsApp. Per la configurazione completa, vedi [WhatsApp](/it/integrations/whatsapp).
+
+**Esempi d’uso con gli agenti AI**
+
+- Dopo una chiamata di prenotazione, invia a chi ha chiamato una conferma con il nome dell’agente e il riepilogo della chiamata.
+- Dopo una chiamata di assistenza, invia un messaggio al numero del tuo team perché qualcuno faccia il follow-up.
 
 ### Slack (In arrivo)
 
