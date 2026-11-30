@@ -1,0 +1,119 @@
+---
+title: "WhatsApp"
+description: "Sende am Ende jedes Anrufs eine Nachricht mit einer genehmigten WhatsApp-Vorlage von deiner WhatsApp-Business-Nummer."
+icon: "whatsapp"
+---
+
+Die WhatsApp-Integration verbindet dein **WhatsApp-Business**-Konto mit Callin. Wenn ein Anruf endet, kann dein KI-Agent eine Nachricht mit einer genehmigten WhatsApp-Vorlage senden, an die anrufende Person oder an eine andere Nummer. Du kannst die Vorlage mit Daten aus dem Gespräch füllen, zum Beispiel mit dem Namen der anrufenden Person oder der Anrufzusammenfassung.
+
+## Was du tun kannst
+
+- **WhatsApp-Nachrichten nach Anrufen**: Sende automatisch eine Nachricht, wenn der Anruf endet.
+- **Auswahl genehmigter Vorlagen**: Wähle, welche genehmigte Vorlage jeder Agent sendet.
+- **Empfänger: Anrufer oder manuell**: Sende sie an die anrufende Person oder an eine Nummer, die du eingibst.
+- **Mapping von Vorlagenvariablen**: Fülle jede Variable der Vorlage mit Anrufdaten oder mit deinem eigenen Text.
+- **Verbundener Business-Absender**: Die Nachricht wird von deiner verbundenen WhatsApp-Business-Nummer gesendet.
+
+## Bevor du anfängst
+
+- Du brauchst ein **WhatsApp-Business**-Konto.
+- Nachrichten werden mit **Vorlagen** gesendet. Vorlagen werden in deinem WhatsApp-Business-Konto erstellt und genehmigt, nicht in Callin. Callin zeigt sie nur an, damit du eine auswählen kannst.
+- Nur **genehmigte** Vorlagen können gesendet werden.
+
+## WhatsApp verbinden
+
+<Steps>
+  <Step>
+    Gehe im linken Menü zu **Integrationen → Aktionen**.
+  </Step>
+  <Step>
+    Klicke auf der Karte **WhatsApp** auf **Verbinden** und folge den Schritten, um dein WhatsApp-Business-Konto und deine Nummer auszuwählen.
+  </Step>
+  <Step>
+    Danach kannst du das Fenster der WhatsApp-Verbindung schließen und zu Callin zurückkehren. Die Karte zeigt **Verbunden**.
+  </Step>
+</Steps>
+
+## Verbindung und Vorlagen verwalten
+
+Klicke auf die Karte **WhatsApp**, um ihre Details zu öffnen.
+
+<Frame caption="Screenshot: die Details der WhatsApp-Integration mit ihren Vorlagen und der Schaltfläche Trennen.">
+  <img src="/images/whatsapp-details.png" alt="Das Detailfenster von WhatsApp mit der Beschreibung, dem Bereich Vorlagen mit der Schaltfläche Aktualisieren, der Liste der Funktionen, dem Status Verbunden und der Schaltfläche Trennen." />
+</Frame>
+
+- **Vorlagen**: die Vorlagen deines WhatsApp-Business-Kontos, mit ihrem Status und der Anzahl ihrer Variablen. Wenn du noch keine hast, siehst du **In diesem Konto gibt es noch keine Vorlagen.**
+- **Aktualisieren**: lädt die Liste neu. Nutze es, nachdem du in WhatsApp eine Vorlage erstellt oder bearbeitet hast.
+- **Trennen**: entfernt die Verbindung. Agenten können keine WhatsApp-Nachrichten senden, bis du WhatsApp wieder verbindest.
+
+Die Status der Vorlagen kommen von WhatsApp: **Genehmigt**, **Ausstehend**, **Abgelehnt**, **Pausiert**, **Deaktiviert** und **In Prüfung**. In einem Agenten kannst du nur **genehmigte** Vorlagen auswählen.
+
+## Nach dem Anruf eine WhatsApp-Nachricht senden
+
+Aktiviere es in jedem Agenten, der die Nachricht senden soll.
+
+<Steps>
+  <Step>
+    Öffne den Agenten und gehe zum Tab **Anruf-Aktion**.
+  </Step>
+  <Step>
+    Aktiviere **WhatsApp nach dem Anruf**. Das Fenster **WhatsApp nach dem Anruf** öffnet sich.
+  </Step>
+  <Step>
+    Wähle unter **Absender** die WhatsApp-Nummer, von der die Nachricht gesendet wird.
+  </Step>
+  <Step>
+    Wähle unter **Vorlage** eine genehmigte Vorlage.
+  </Step>
+  <Step>
+    Wähle unter **Empfänger**, wer die Nachricht bekommt:
+    - **Anrufende Person**: die Person, die gerade angerufen hat.
+    - **Andere Nummer**: eine Nummer, die du eingibst, im internationalen Format (zum Beispiel `+14155552671`).
+  </Step>
+  <Step>
+    Wenn die Vorlage Variablen hat, fülle sie unter **Vorlagenvariablen** aus.
+  </Step>
+  <Step>
+    Klicke auf **Speichern**.
+  </Step>
+</Steps>
+
+<Frame caption="Screenshot: das Fenster WhatsApp nach dem Anruf im Tab Anruf-Aktion eines Agenten.">
+  <img src="/images/whatsapp-agent-panel.png" alt="Das Fenster WhatsApp nach dem Anruf mit den Feldern Absender, Vorlage und Empfänger und den Optionen Anrufende Person und Andere Nummer." />
+</Frame>
+
+### Vorlagenvariablen
+
+Wähle für jede Variable der Vorlage, womit sie gefüllt wird:
+
+- **Nummer der anrufenden Person**
+- **Name der anrufenden Person**
+- **Name des Agenten**
+- **Anrufzusammenfassung**
+- **Eigener Text**: ein fester Text, den du eingibst.
+
+Wenn die Vorlage oben ein Bild, ein Video oder ein Dokument hat (Kopfzeile), füge einen **öffentlichen https-Link** zur Datei ein. WhatsApp setzt diese Datei nach jedem Anruf an den Anfang der Nachricht.
+
+## Fehlerbehebung
+
+### Der Agent verlangt, zuerst WhatsApp zu verbinden
+
+WhatsApp ist noch nicht verbunden. Klicke auf **In Integrationen verbinden** und verbinde dein WhatsApp-Business-Konto.
+
+### „WhatsApp muss erneut verbunden werden.“
+
+Die Verbindung ist abgelaufen oder wurde entfernt. Vorlagen können erst geladen werden, wenn WhatsApp erneut verbunden ist. Gehe zu **Integrationen → Aktionen** und verbinde WhatsApp erneut.
+
+### Die Vorlage, die ich brauche, ist nicht in der Liste
+
+- Prüfe in deinem WhatsApp-Business-Konto, ob die Vorlage **genehmigt** ist.
+- Öffne die WhatsApp-Karte unter **Integrationen → Aktionen** und klicke auf **Aktualisieren**.
+
+### Der Agent lässt sich nicht speichern
+
+Prüfe die Hinweise unter jedem Feld:
+
+- **Wähle eine genehmigte WhatsApp-Vorlage**: Wähle eine Vorlage.
+- **Gib die WhatsApp-Nummer im internationalen Format ein**: Gib die Nummer mit `+` und der Ländervorwahl ein.
+- **Gib den eigenen Text für jede Vorlagenvariable ein**: Fülle alle Variablen aus, die auf **Eigener Text** stehen.
+- **Füge einen öffentlichen https-Link für den Vorlagenkopf ein**: Füge den Link zur Datei der Kopfzeile ein.

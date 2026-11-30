@@ -1,0 +1,119 @@
+---
+title: "WhatsApp"
+description: "Send an approved WhatsApp template message from your WhatsApp Business number when a call ends."
+icon: "whatsapp"
+---
+
+The WhatsApp integration connects your **WhatsApp Business** account to Callin. When a call ends, your AI agent can send an approved WhatsApp template message, to the person who called or to another number. You can fill the template with data from the conversation, such as the caller’s name or the call summary.
+
+## What you can do
+
+- **Post-call WhatsApp messages**: send a message automatically when the call ends.
+- **Approved template selection**: choose which approved template each agent sends.
+- **Caller or manual recipient**: send it to the caller or to a number you type in.
+- **Template variable mapping**: fill each template variable with call data or your own text.
+- **Connected Business sender**: the message is sent from your connected WhatsApp Business number.
+
+## Before you start
+
+- You need a **WhatsApp Business** account.
+- Messages are sent with **templates**. Templates are created and approved in your WhatsApp Business account, not in Callin. Callin only shows them so you can choose one.
+- Only **Approved** templates can be sent.
+
+## Connect WhatsApp
+
+<Steps>
+  <Step>
+    In the left menu, go to **Integrations → Actions**.
+  </Step>
+  <Step>
+    On the **WhatsApp** card, click **Connect** and follow the steps to choose your WhatsApp Business account and number.
+  </Step>
+  <Step>
+    When you’re done, you can close the **WhatsApp connection** window and return to Callin. The card shows **Connected**.
+  </Step>
+</Steps>
+
+## Manage the connection and templates
+
+Click the **WhatsApp** card to open its details.
+
+<Frame caption="Screenshot: the details of the WhatsApp integration, with its templates and the Disconnect button.">
+  <img src="/images/whatsapp-details.png" alt="The WhatsApp details window with its description, the Templates section with the Refresh button, the list of features, the Connected status and the Disconnect button." />
+</Frame>
+
+- **Templates**: the templates in your WhatsApp Business account, with their status and how many variables each one has. If you have none yet, you’ll see **No templates on this account yet.**
+- **Refresh**: reloads the list. Use it after you create or edit a template in WhatsApp.
+- **Disconnect**: removes the connection. Agents can’t send WhatsApp messages until you connect again.
+
+Template statuses come from WhatsApp: **Approved**, **Pending**, **Rejected**, **Paused**, **Disabled** and **In appeal**. Only **Approved** templates can be chosen in an agent.
+
+## Send a WhatsApp message after the call
+
+Turn it on in each agent that should send the message.
+
+<Steps>
+  <Step>
+    Open the agent and go to the **Call Action** tab.
+  </Step>
+  <Step>
+    Turn on **WhatsApp after the call**. The **WhatsApp after the call** panel opens.
+  </Step>
+  <Step>
+    In **Sender**, choose the WhatsApp number the message is sent from.
+  </Step>
+  <Step>
+    In **Template**, choose an approved template.
+  </Step>
+  <Step>
+    In **Recipient**, choose who gets the message:
+    - **The caller**: the person who just called.
+    - **Another number**: a number you type in, in international format (for example, `+14155552671`).
+  </Step>
+  <Step>
+    If the template has variables, fill them in under **Template variables**.
+  </Step>
+  <Step>
+    Click **Save**.
+  </Step>
+</Steps>
+
+<Frame caption="Screenshot: the WhatsApp after the call panel in the Call Action tab of an agent.">
+  <img src="/images/whatsapp-agent-panel.png" alt="The WhatsApp after the call panel with the Sender, Template and Recipient fields, and the options The caller and Another number." />
+</Frame>
+
+### Template variables
+
+For each variable in the template, choose what fills it:
+
+- **Caller number**
+- **Caller name**
+- **Agent name**
+- **Call summary**
+- **Custom text**: a fixed text you type in.
+
+If the template has an image, video or document at the top (header), paste a **public https link** to the file. WhatsApp puts this file at the top of the message after every call.
+
+## Troubleshooting
+
+### The agent says “Connect WhatsApp first”
+
+WhatsApp isn’t connected yet. Click **Connect in Integrations** and connect your WhatsApp Business account.
+
+### “WhatsApp needs to be connected again”
+
+The connection has expired or was removed. Templates can’t load until WhatsApp is connected again. Go to **Integrations → Actions** and connect WhatsApp again.
+
+### The template I need isn’t in the list
+
+- Check in your WhatsApp Business account that the template is **Approved**.
+- Open the WhatsApp card in **Integrations → Actions** and click **Refresh**.
+
+### The agent can’t be saved
+
+Check the messages under each field:
+
+- **Choose an approved WhatsApp template**: pick a template.
+- **Enter the WhatsApp number in international format**: type the number with `+` and the country code.
+- **Enter the custom text for each WhatsApp template variable**: fill in every variable set to **Custom text**.
+- **Paste a public https link for the template header**: add the link to the header file.

@@ -1,0 +1,119 @@
+---
+title: "WhatsApp"
+description: "Envía un mensaje de plantilla aprobada de WhatsApp desde tu número de WhatsApp Business al terminar cada llamada."
+icon: "whatsapp"
+---
+
+La integración de WhatsApp conecta tu cuenta de **WhatsApp Business** con Callin. Al terminar una llamada, tu agente de IA puede enviar un mensaje de plantilla aprobada de WhatsApp a quien llamó o a otro número. Puedes rellenar la plantilla con datos de la conversación, como el nombre de quien llamó o el resumen de la llamada.
+
+## Qué puedes hacer
+
+- **Mensajes de WhatsApp post-llamada**: envía un mensaje automático al terminar la llamada.
+- **Selección de plantillas aprobadas**: elige qué plantilla aprobada envía cada agente.
+- **Destinatario: llamante o manual**: envíalo a quien llamó o a un número que tú escribes.
+- **Mapeo de variables de plantilla**: rellena cada variable de la plantilla con datos de la llamada o con tu propio texto.
+- **Remitente Business conectado**: el mensaje sale desde tu número de WhatsApp Business conectado.
+
+## Antes de empezar
+
+- Necesitas una cuenta de **WhatsApp Business**.
+- Los mensajes se envían con **plantillas**. Las plantillas se crean y se aprueban en tu cuenta de WhatsApp Business, no en Callin. Callin solo las muestra para que elijas una.
+- Solo se pueden enviar plantillas **Aprobadas**.
+
+## Conectar WhatsApp
+
+<Steps>
+  <Step>
+    En el menú de la izquierda, ve a **Integraciones → Acciones**.
+  </Step>
+  <Step>
+    En la tarjeta **WhatsApp**, haz clic en **Conectar** y sigue los pasos para elegir tu cuenta y tu número de WhatsApp Business.
+  </Step>
+  <Step>
+    Al terminar, puedes cerrar la ventana de conexión de WhatsApp y volver a Callin. La tarjeta muestra **Conectado**.
+  </Step>
+</Steps>
+
+## Gestionar la conexión y las plantillas
+
+Haz clic en la tarjeta **WhatsApp** para abrir sus detalles.
+
+<Frame caption="Captura: los detalles de la integración de WhatsApp, con sus plantillas y el botón Desconectar.">
+  <img src="/images/whatsapp-details.png" alt="La ventana de detalles de WhatsApp con su descripción, la sección Plantillas con el botón Actualizar, la lista de funciones, el estado Conectado y el botón Desconectar." />
+</Frame>
+
+- **Plantillas**: las plantillas de tu cuenta de WhatsApp Business, con su estado y cuántas variables tiene cada una. Si todavía no tienes ninguna, verás **Todavía no hay plantillas en esta cuenta.**
+- **Actualizar**: vuelve a cargar la lista. Úsalo después de crear o editar una plantilla en WhatsApp.
+- **Desconectar**: quita la conexión. Los agentes no pueden enviar mensajes de WhatsApp hasta que vuelvas a conectarlo.
+
+Los estados de las plantillas vienen de WhatsApp: **Aprobada**, **Pendiente**, **Rechazada**, **En pausa**, **Desactivada** y **En apelación**. En un agente solo se pueden elegir las plantillas **Aprobadas**.
+
+## Enviar un WhatsApp después de la llamada
+
+Actívalo en cada agente que deba enviar el mensaje.
+
+<Steps>
+  <Step>
+    Abre el agente y ve a la pestaña **Acción de llamada**.
+  </Step>
+  <Step>
+    Activa **WhatsApp después de la llamada**. Se abre el panel **WhatsApp después de la llamada**.
+  </Step>
+  <Step>
+    En **Remitente**, elige el número de WhatsApp desde el que se envía el mensaje.
+  </Step>
+  <Step>
+    En **Plantilla**, elige una plantilla aprobada.
+  </Step>
+  <Step>
+    En **Destinatario**, elige quién recibe el mensaje:
+    - **Quien llamó**: la persona que acaba de llamar.
+    - **Otro número**: un número que tú escribes, en formato internacional (por ejemplo, `+14155552671`).
+  </Step>
+  <Step>
+    Si la plantilla tiene variables, rellénalas en **Variables de la plantilla**.
+  </Step>
+  <Step>
+    Haz clic en **Guardar**.
+  </Step>
+</Steps>
+
+<Frame caption="Captura: el panel WhatsApp después de la llamada, en la pestaña Acción de llamada de un agente.">
+  <img src="/images/whatsapp-agent-panel.png" alt="El panel WhatsApp después de la llamada con los campos Remitente, Plantilla y Destinatario, y las opciones Quien llamó y Otro número." />
+</Frame>
+
+### Variables de la plantilla
+
+Para cada variable de la plantilla, elige con qué se rellena:
+
+- **Número de quien llamó**
+- **Nombre de quien llamó**
+- **Nombre del agente**
+- **Resumen de la llamada**
+- **Texto personalizado**: un texto fijo que tú escribes.
+
+Si la plantilla lleva una imagen, un vídeo o un documento arriba (encabezado), pega un **enlace https público** al archivo. WhatsApp pone ese archivo al principio del mensaje después de cada llamada.
+
+## Solución de problemas
+
+### El agente dice que primero hay que conectar WhatsApp
+
+WhatsApp todavía no está conectado. Haz clic en **Conectar en Integraciones** y conecta tu cuenta de WhatsApp Business.
+
+### «Hay que volver a conectar WhatsApp.»
+
+La conexión ha caducado o se ha quitado. Las plantillas no se pueden cargar hasta que vuelvas a conectar WhatsApp. Ve a **Integraciones → Acciones** y conecta WhatsApp de nuevo.
+
+### La plantilla que necesito no está en la lista
+
+- Comprueba en tu cuenta de WhatsApp Business que la plantilla está **Aprobada**.
+- Abre la tarjeta de WhatsApp en **Integraciones → Acciones** y haz clic en **Actualizar**.
+
+### No se puede guardar el agente
+
+Revisa los avisos que salen debajo de cada campo:
+
+- **Elige una plantilla de WhatsApp aprobada**: elige una plantilla.
+- **Escribe el número de WhatsApp en formato internacional**: escribe el número con `+` y el prefijo del país.
+- **Escribe el texto personalizado de cada variable de la plantilla**: rellena todas las variables que tengan **Texto personalizado**.
+- **Pega un enlace https público para el encabezado de la plantilla**: añade el enlace al archivo del encabezado.

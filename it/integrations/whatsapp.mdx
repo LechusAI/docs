@@ -1,0 +1,119 @@
+---
+title: "WhatsApp"
+description: "Invia un messaggio con un modello WhatsApp approvato dal tuo numero WhatsApp Business al termine di ogni chiamata."
+icon: "whatsapp"
+---
+
+L’integrazione WhatsApp collega il tuo account **WhatsApp Business** a Callin. Al termine di una chiamata, il tuo agente AI può inviare un messaggio con un modello WhatsApp approvato a chi ha chiamato o a un altro numero. Puoi compilare il modello con i dati della conversazione, come il nome di chi ha chiamato o il riepilogo della chiamata.
+
+## Cosa puoi fare
+
+- **Messaggi WhatsApp post-chiamata**: invia un messaggio automatico al termine della chiamata.
+- **Selezione modelli approvati**: scegli quale modello approvato invia ogni agente.
+- **Destinatario: chiamante o manuale**: invialo a chi ha chiamato o a un numero che inserisci tu.
+- **Mappatura variabili del modello**: compila ogni variabile del modello con i dati della chiamata o con un tuo testo.
+- **Mittente Business collegato**: il messaggio parte dal tuo numero WhatsApp Business collegato.
+
+## Prima di iniziare
+
+- Ti serve un account **WhatsApp Business**.
+- I messaggi si inviano con i **modelli**. I modelli si creano e si approvano nel tuo account WhatsApp Business, non in Callin. Callin li mostra soltanto, così puoi sceglierne uno.
+- Si possono inviare solo i modelli **Approvati**.
+
+## Collegare WhatsApp
+
+<Steps>
+  <Step>
+    Nel menu a sinistra, vai su **Integrazioni → Azioni**.
+  </Step>
+  <Step>
+    Nella scheda **WhatsApp**, clicca su **Connetti** e segui i passaggi per scegliere il tuo account e il tuo numero WhatsApp Business.
+  </Step>
+  <Step>
+    Alla fine puoi chiudere la finestra di connessione di WhatsApp e tornare a Callin. La scheda mostra **Connesso**.
+  </Step>
+</Steps>
+
+## Gestire la connessione e i modelli
+
+Clicca sulla scheda **WhatsApp** per aprirne i dettagli.
+
+<Frame caption="Schermata: i dettagli dell’integrazione WhatsApp, con i modelli e il pulsante Disconnetti.">
+  <img src="/images/whatsapp-details.png" alt="La finestra dei dettagli di WhatsApp con la descrizione, la sezione Modelli con il pulsante Aggiorna, l’elenco delle funzioni, lo stato Connesso e il pulsante Disconnetti." />
+</Frame>
+
+- **Modelli**: i modelli del tuo account WhatsApp Business, con il loro stato e quante variabili ha ciascuno. Se non ne hai ancora, vedrai **Non ci sono ancora modelli su questo account.**
+- **Aggiorna**: ricarica l’elenco. Usalo dopo aver creato o modificato un modello in WhatsApp.
+- **Disconnetti**: rimuove la connessione. Gli agenti non possono inviare messaggi WhatsApp finché non lo colleghi di nuovo.
+
+Gli stati dei modelli arrivano da WhatsApp: **Approvato**, **In attesa**, **Rifiutato**, **In pausa**, **Disattivato** e **In appello**. In un agente si possono scegliere solo i modelli **Approvati**.
+
+## Inviare un WhatsApp dopo la chiamata
+
+Attivalo in ogni agente che deve inviare il messaggio.
+
+<Steps>
+  <Step>
+    Apri l’agente e vai alla scheda **Azione chiamata**.
+  </Step>
+  <Step>
+    Attiva **WhatsApp dopo la chiamata**. Si apre il pannello **WhatsApp dopo la chiamata**.
+  </Step>
+  <Step>
+    In **Mittente**, scegli il numero WhatsApp da cui parte il messaggio.
+  </Step>
+  <Step>
+    In **Modello**, scegli un modello approvato.
+  </Step>
+  <Step>
+    In **Destinatario**, scegli chi riceve il messaggio:
+    - **Chi ha chiamato**: la persona che ha appena chiamato.
+    - **Un altro numero**: un numero che inserisci tu, in formato internazionale (ad esempio `+14155552671`).
+  </Step>
+  <Step>
+    Se il modello ha delle variabili, compilale in **Variabili del modello**.
+  </Step>
+  <Step>
+    Clicca su **Salva**.
+  </Step>
+</Steps>
+
+<Frame caption="Schermata: il pannello WhatsApp dopo la chiamata, nella scheda Azione chiamata di un agente.">
+  <img src="/images/whatsapp-agent-panel.png" alt="Il pannello WhatsApp dopo la chiamata con i campi Mittente, Modello e Destinatario, e le opzioni Chi ha chiamato e Un altro numero." />
+</Frame>
+
+### Variabili del modello
+
+Per ogni variabile del modello, scegli con cosa compilarla:
+
+- **Numero di chi ha chiamato**
+- **Nome di chi ha chiamato**
+- **Nome dell’agente**
+- **Riepilogo della chiamata**
+- **Testo personalizzato**: un testo fisso che scrivi tu.
+
+Se il modello ha un’immagine, un video o un documento in alto (intestazione), incolla un **link https pubblico** al file. WhatsApp mette quel file all’inizio del messaggio dopo ogni chiamata.
+
+## Risoluzione dei problemi
+
+### L’agente chiede di collegare prima WhatsApp
+
+WhatsApp non è ancora collegato. Clicca su **Collega in Integrazioni** e collega il tuo account WhatsApp Business.
+
+### «WhatsApp va collegato di nuovo.»
+
+La connessione è scaduta o è stata rimossa. I modelli non si caricano finché WhatsApp non viene collegato di nuovo. Vai su **Integrazioni → Azioni** e collega di nuovo WhatsApp.
+
+### Il modello che mi serve non è nell’elenco
+
+- Controlla nel tuo account WhatsApp Business che il modello sia **Approvato**.
+- Apri la scheda WhatsApp in **Integrazioni → Azioni** e clicca su **Aggiorna**.
+
+### Non riesco a salvare l’agente
+
+Controlla gli avvisi sotto ogni campo:
+
+- **Scegli un modello WhatsApp approvato**: scegli un modello.
+- **Inserisci il numero WhatsApp in formato internazionale**: scrivi il numero con `+` e il prefisso del paese.
+- **Inserisci il testo personalizzato per ogni variabile del modello**: compila tutte le variabili impostate su **Testo personalizzato**.
+- **Incolla un link https pubblico per l’intestazione del modello**: aggiungi il link al file dell’intestazione.

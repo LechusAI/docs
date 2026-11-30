@@ -45,8 +45,8 @@ Chaque carte affiche sa catégorie, une courte description et un statut ou un bo
 
 - **Connecter** → L’intégration n’est pas encore connectée. Cliquez pour commencer.
 - **Connecté** avec **Gérer** → L’intégration est déjà connectée (exemple : Google Calendar).
-- **Bientôt disponible** → L’intégration figure dans la liste mais ne peut pas encore être connectée (exemple : WhatsApp et Slack).
-- **Nouveau** → Une intégration ajoutée récemment (exemple : Claude).
+- **Bientôt disponible** → L’intégration figure dans la liste mais ne peut pas encore être connectée (exemple : Slack).
+- **Nouveau** → Une intégration ajoutée récemment (exemple : Claude et WhatsApp).
 - Certaines plateformes utilisent un autre libellé de bouton (exemple : **Aller vers n8n**).
 
 Cliquez sur une carte connectée pour voir ses détails : ce qu’elle fait, ses fonctionnalités et les boutons **Voir** et **Déconnecter**. Vous trouverez aussi **Déconnecter** dans le menu **⋮** en haut à droite de la carte.
@@ -280,11 +280,30 @@ Pour la configuration complète, voir [Google Calendar](/fr/Create-AI-Agent/Goog
 - Si un agent qualifie un lead de « très intéressé », déclenchez un workflow en plusieurs étapes (par exemple : prévenir un commercial, créer une opportunité et planifier une tâche).
 - Envoyez des mises à jour structurées vers les outils internes que votre équipe utilise déjà.
 
-### WhatsApp (Bientôt disponible)
+### WhatsApp (Nouveau)
 
-**À quoi ça sert**<br />Envoyez des messages WhatsApp après chaque appel avec des modèles approuvés de votre compte WhatsApp Business.
+**À quoi ça sert**<br />Envoyez des messages WhatsApp après chaque appel avec des modèles approuvés de votre compte WhatsApp Business. Choisissez le destinataire (l’appelant ou un autre numéro) et remplissez les variables du modèle avec des données de la conversation.
 
-**Disponibilité**<br />WhatsApp affiche **Bientôt disponible** : il est visible dans Actions mais ne peut pas encore être connecté.
+**Comment le connecter dans Callin**
+
+<Steps>
+  <Step>
+    Sur la carte **WhatsApp**, cliquez sur **Connecter** et suivez les étapes pour choisir votre compte et votre numéro WhatsApp Business.
+  </Step>
+  <Step>
+    Revenez dans Callin et vérifiez que la carte affiche **Connecté**.
+  </Step>
+  <Step>
+    Dans chaque agent, allez dans l’onglet **Action d'appel** et activez **WhatsApp après l'appel** pour choisir l’expéditeur, le modèle et le destinataire.
+  </Step>
+</Steps>
+
+Cliquez sur la carte pour voir vos modèles, les recharger avec **Actualiser** ou **Déconnecter** WhatsApp. Pour la configuration complète, voir [WhatsApp](/fr/integrations/whatsapp).
+
+**Exemples d’usage avec les agents IA**
+
+- Après un appel de réservation, envoyez à l’appelant une confirmation avec le nom de l’agent et le résumé de l’appel.
+- Après un appel de support, envoyez un message au numéro de votre équipe pour que quelqu’un assure le suivi.
 
 ### Slack (Bientôt disponible)
 
