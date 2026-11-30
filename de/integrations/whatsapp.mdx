@@ -20,6 +20,46 @@ Die WhatsApp-Integration verbindet dein **WhatsApp-Business**-Konto mit Callin. 
 - Nachrichten werden mit **Vorlagen** gesendet. Vorlagen werden in deinem WhatsApp-Business-Konto erstellt und genehmigt, nicht in Callin. Callin zeigt sie nur an, damit du eine auswählen kannst.
 - Nur **genehmigte** Vorlagen können gesendet werden.
 
+## Eine Vorlage im WhatsApp Manager erstellen
+
+Vorlagen werden im **WhatsApp Manager** (Meta) erstellt, in dem WhatsApp-Business-Konto, das du mit Callin verbindest.
+
+<Steps>
+  <Step>
+    Öffne [WhatsApp Manager → Nachrichtenvorlagen](https://business.facebook.com/wa/manage/message-templates/) und klicke auf **Create template** (Vorlage erstellen).
+  </Step>
+  <Step>
+    Wähle die Kategorie und klicke auf **Next** (Weiter):
+    - **Marketing**: Werbung und Angebote.
+    - **Utility** (Service): Transaktions- oder Infonachrichten, zum Beispiel eine Nachfassnachricht nach einem Anruf.
+    - **Authentication** (Authentifizierung): Bestätigungscodes.
+  </Step>
+  <Step>
+    Gib den **Namen** (Kleinbuchstaben und Unterstriche, zum Beispiel `anruf_nachfassen`) und die **Sprache** ein.
+  </Step>
+  <Step>
+    Schreibe die Nachricht. Füge jede Variable (`{{1}}`, `{{2}}`…) mit **Add variable** (Variable hinzufügen) ein und gib für jede einen Beispielwert an (zum Beispiel `Marta`).
+  </Step>
+  <Step>
+    Klicke auf **Submit for review** (Zur Prüfung senden). Während Meta sie prüft, zeigt Callin die Vorlage als **Ausstehend**.
+  </Step>
+  <Step>
+    Sobald sie **genehmigt** ist, öffne in Callin die WhatsApp-Karte und klicke auf **Aktualisieren**. Erst dann kannst du sie im Agenten auswählen.
+  </Step>
+</Steps>
+
+<Note>
+  Meta prüft Vorlagen automatisch, wenn du sie erstellst oder bearbeitest. Die Genehmigung kann bis zu 24 Stunden dauern, ein Einspruch ebenfalls. Wenn eine **Utility**-Vorlage nach Marketing aussieht, genehmigt Meta sie als **Marketing**.
+</Note>
+
+<Warning>
+  **Häufiger Fehler:** abgelehnte Vorlagen. Vermeide zwei Variablen direkt hintereinander ohne Text dazwischen, eine Nachricht, die nur aus einer Variablen besteht, und vage Texte. Füge die Variablen mit **Add variable** ein: Wenn du die geschweiften Klammern selbst tippst, kann der Editor sie verdoppeln.
+</Warning>
+
+Bearbeiten kannst du nur Vorlagen mit dem Status **Genehmigt**, **Abgelehnt** oder **Pausiert**.
+
+Offizielle Anleitungen von Meta: [Vorlagen](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview), [Prüfung von Vorlagen](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-review/), [Vorlagenkategorien](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization) und [Verwaltung von Vorlagen](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-management/).
+
 ## WhatsApp verbinden
 
 <Steps>

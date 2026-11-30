@@ -20,6 +20,46 @@ L’intégration WhatsApp connecte votre compte **WhatsApp Business** à Callin.
 - Les messages sont envoyés avec des **modèles**. Les modèles se créent et s’approuvent dans votre compte WhatsApp Business, pas dans Callin. Callin les affiche seulement pour que vous puissiez en choisir un.
 - Seuls les modèles **Approuvés** peuvent être envoyés.
 
+## Créer un modèle dans WhatsApp Manager
+
+Les modèles se créent dans **WhatsApp Manager** (Meta), dans le compte WhatsApp Business que vous connectez à Callin.
+
+<Steps>
+  <Step>
+    Ouvrez [WhatsApp Manager → Modèles de message](https://business.facebook.com/wa/manage/message-templates/) et cliquez sur **Create template** (Créer un modèle).
+  </Step>
+  <Step>
+    Choisissez la catégorie et cliquez sur **Next** (Suivant) :
+    - **Marketing** : promotions et offres.
+    - **Utility** (Service) : messages transactionnels ou informatifs, comme un suivi après un appel.
+    - **Authentication** (Authentification) : codes de vérification.
+  </Step>
+  <Step>
+    Saisissez le **nom** (minuscules et tirets bas, par exemple `suivi_appel`) et la **langue**.
+  </Step>
+  <Step>
+    Rédigez le message. Insérez chaque variable (`{{1}}`, `{{2}}`…) avec **Add variable** (Ajouter une variable) et donnez une valeur d’exemple pour chacune (par exemple `Marta`).
+  </Step>
+  <Step>
+    Cliquez sur **Submit for review** (Envoyer pour examen). Pendant l’examen de Meta, le modèle apparaît **En attente** dans Callin.
+  </Step>
+  <Step>
+    Quand il est **Approuvé**, ouvrez la carte WhatsApp dans Callin et cliquez sur **Actualiser**. C’est seulement alors que vous pouvez le choisir dans l’agent.
+  </Step>
+</Steps>
+
+<Note>
+  Meta examine les modèles automatiquement quand vous les créez ou les modifiez. L’approbation peut prendre jusqu’à 24 heures, tout comme un appel. Si un modèle **Utility** ressemble à du marketing, Meta l’approuve comme **Marketing**.
+</Note>
+
+<Warning>
+  **Erreur fréquente :** des modèles refusés. Évitez deux variables à la suite sans texte entre elles, un message composé d’une seule variable et les textes vagues. Insérez les variables avec **Add variable** : si vous tapez les accolades vous-même, l’éditeur peut les dupliquer.
+</Warning>
+
+Seuls les modèles **Approuvés**, **Refusés** ou **En pause** peuvent être modifiés.
+
+Guides officiels de Meta : [Modèles](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview), [Examen des modèles](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-review/), [Catégories de modèles](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization) et [Gestion des modèles](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-management/).
+
 ## Connecter WhatsApp
 
 <Steps>

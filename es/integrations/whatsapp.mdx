@@ -20,6 +20,46 @@ La integración de WhatsApp conecta tu cuenta de **WhatsApp Business** con Calli
 - Los mensajes se envían con **plantillas**. Las plantillas se crean y se aprueban en tu cuenta de WhatsApp Business, no en Callin. Callin solo las muestra para que elijas una.
 - Solo se pueden enviar plantillas **Aprobadas**.
 
+## Crear una plantilla en WhatsApp Manager
+
+Las plantillas se crean en **WhatsApp Manager** (Meta), en la cuenta de WhatsApp Business que conectas a Callin.
+
+<Steps>
+  <Step>
+    Abre [WhatsApp Manager → Plantillas de mensajes](https://business.facebook.com/wa/manage/message-templates/) y haz clic en **Crear plantilla**.
+  </Step>
+  <Step>
+    Elige la categoría y haz clic en **Siguiente**:
+    - **Marketing**: promociones y ofertas.
+    - **Servicio** (*Utility*): mensajes transaccionales o informativos, como un seguimiento después de una llamada.
+    - **Autenticación**: códigos de verificación.
+  </Step>
+  <Step>
+    Escribe el **nombre** (minúsculas y guiones bajos, por ejemplo `seguimiento_llamada`) y el **idioma**.
+  </Step>
+  <Step>
+    Escribe el mensaje. Inserta cada variable (`{{1}}`, `{{2}}`…) con **Añadir variable** y pon un valor de muestra para cada una (por ejemplo, `Marta`).
+  </Step>
+  <Step>
+    Haz clic en **Enviar a revisión**. Mientras Meta la revisa, la plantilla sale como **Pendiente** en Callin.
+  </Step>
+  <Step>
+    Cuando esté **Aprobada**, abre la tarjeta de WhatsApp en Callin y haz clic en **Actualizar**. Solo entonces podrás elegirla en el agente.
+  </Step>
+</Steps>
+
+<Note>
+  Meta revisa las plantillas automáticamente al crearlas o editarlas. La aprobación puede tardar hasta 24 horas, y una apelación también. Si una plantilla de **Servicio** parece de marketing, Meta la aprueba como **Marketing**.
+</Note>
+
+<Warning>
+  **Error común:** plantillas rechazadas. Evita dos variables seguidas sin texto entre ellas, un mensaje que sea solo una variable y los textos poco claros. Inserta las variables con **Añadir variable**: si escribes las llaves a mano, el editor puede duplicarlas.
+</Warning>
+
+Solo se pueden editar las plantillas **Aprobadas**, **Rechazadas** o **En pausa**.
+
+Guías oficiales de Meta: [Plantillas](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview), [Revisión de plantillas](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-review/), [Categorías de plantillas](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization) y [Gestión de plantillas](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-management/).
+
 ## Conectar WhatsApp
 
 <Steps>

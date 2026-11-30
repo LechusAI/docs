@@ -20,6 +20,46 @@ The WhatsApp integration connects your **WhatsApp Business** account to Callin. 
 - Messages are sent with **templates**. Templates are created and approved in your WhatsApp Business account, not in Callin. Callin only shows them so you can choose one.
 - Only **Approved** templates can be sent.
 
+## Create a template in WhatsApp Manager
+
+Templates are created in **WhatsApp Manager** (Meta), in the WhatsApp Business account you connect to Callin.
+
+<Steps>
+  <Step>
+    Open [WhatsApp Manager → Message templates](https://business.facebook.com/wa/manage/message-templates/) and click **Create template**.
+  </Step>
+  <Step>
+    Choose the category and click **Next**:
+    - **Marketing**: promotions and offers.
+    - **Utility**: transactional or informative messages, such as a follow-up after a call.
+    - **Authentication**: verification codes.
+  </Step>
+  <Step>
+    Enter the **name** (lowercase letters and underscores, for example `call_follow_up`) and the **language**.
+  </Step>
+  <Step>
+    Write the message. Insert each variable (`{{1}}`, `{{2}}`…) with **Add variable**, and give an example value for each one (for example, `Marta`).
+  </Step>
+  <Step>
+    Click **Submit for review**. While Meta reviews it, the template shows **Pending** in Callin.
+  </Step>
+  <Step>
+    When it’s **Approved**, open the WhatsApp card in Callin and click **Refresh**. Only then can you choose it in the agent.
+  </Step>
+</Steps>
+
+<Note>
+  Meta reviews templates automatically when you create or edit them. Approval can take up to 24 hours, and so can an appeal. If a **Utility** template looks like marketing, Meta approves it as **Marketing**.
+</Note>
+
+<Warning>
+  **Common mistake:** templates that get rejected. Avoid two variables in a row with no text between them, a message that is only a variable, and vague text. Write the variables with **Add variable**: if you type the braces yourself, the editor may duplicate them.
+</Warning>
+
+You can only edit templates that are **Approved**, **Rejected** or **Paused**.
+
+Meta’s official guides: [Templates](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview), [Template review](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-review/), [Template categories](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization) and [Template management](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-management/).
+
 ## Connect WhatsApp
 
 <Steps>
