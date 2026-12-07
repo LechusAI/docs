@@ -12,6 +12,8 @@ El conector de Callin permite a Claude hacer llamadas telefónicas reales en tu 
 - **Seguir una llamada**: «¿Cómo ha ido la llamada?». Claude consulta el estado y te informa cuando la llamada termina.
 - **Revisar tus llamadas**: «Muéstrame mis últimas llamadas entrantes», «Resume la llamada de ayer con el +44…», «Busca las llamadas de mi agente de Recepción de esta semana».
 - **Consultar tus agentes**: «Muéstrame mis agentes de Callin».
+- **Programar una llamada**: «Llama al dentista el martes que viene a las 10 y cambia mi cita». Claude confirma contigo el número, el objetivo y la hora, y la llamada sale a esa hora.
+- **Guardar y buscar contactos**: «Guarda al Dr. Rossi, +39 06 1234 5678, como mi dentista». Después, «Llama a mi dentista» usa el número guardado en tus contactos de Callin.
 
 Una vez conectado, Claude dispone de estas herramientas:
 
@@ -23,6 +25,11 @@ Una vez conectado, Claude dispone de estas herramientas:
 | **Read Callin transcript** | Leer lo que se dijo en una llamada |
 | **Get phone call status** | Seguir una llamada mientras está en curso |
 | **Place a phone call** | Hacer una llamada por ti, solo después de que la apruebes |
+| **Schedule a phone call** | Programar una llamada para más tarde, solo después de que la apruebes |
+| **List scheduled phone calls** | Ver las llamadas programadas que aún no se han hecho |
+| **Cancel a scheduled phone call** | Cancelar una de esas llamadas programadas, solo después de que lo apruebes |
+| **Find saved contacts** | Buscar los contactos de tu cuenta de Callin |
+| **Save a contact** | Crear un contacto, o actualizar el contacto de ese número, solo después de que lo apruebes |
 
 Más preguntas que puedes hacer:
 
@@ -112,10 +119,10 @@ Una vez conectado, la página **Claude × Callin** de Callin muestra **Conectado
 
 ### Elige cuándo puede usar Claude cada herramienta
 
-En Claude, abre **Personalizar → Conectores → Callin** para ver las herramientas del conector, agrupadas en herramientas de solo lectura y herramientas de escritura (**Place a phone call**). Por defecto, cada una necesita tu aprobación: la primera vez que Claude quiere usar una herramienta en un chat, te lo pregunta, y puedes permitirlo una vez o siempre.
+En Claude, abre **Personalizar → Conectores → Callin** para ver las herramientas del conector, agrupadas en herramientas de solo lectura y herramientas de escritura (**Place a phone call**, **Schedule a phone call**, **Cancel a scheduled phone call** y **Save a contact**). Por defecto, cada una necesita tu aprobación: la primera vez que Claude quiere usar una herramienta en un chat, te lo pregunta, y puedes permitirlo una vez o siempre.
 
 <Note>
-  Deja **Place a phone call** con aprobación, para que no se haga ninguna llamada sin tu permiso.
+  Deja **Place a phone call**, **Schedule a phone call**, **Cancel a scheduled phone call** y **Save a contact** con aprobación, para que ninguno se ejecute sin tu permiso.
 </Note>
 
 ## Cómo funcionan las llamadas
@@ -132,8 +139,8 @@ En Claude, abre **Personalizar → Conectores → Callin** para ver las herramie
 
 ## Privacidad y seguridad
 
-- Claude solo ve los agentes y las llamadas de tu propia cuenta de Callin (o de tu equipo).
-- Claude nunca recibe tu clave de API, los prompts de tus agentes ni tus datos de facturación, y no puede cambiar agentes ni ajustes.
+- Claude solo ve los agentes, las llamadas y los contactos de tu propia cuenta de Callin (o de tu equipo).
+- Claude nunca recibe tu clave de API, los prompts de tus agentes ni tus datos de facturación, y no puede cambiar agentes ni ajustes. Guardar un contacto actualiza ese contacto en tu cuenta de Callin.
 - Las transcripciones pueden contener lo que dijo la otra persona; Claude las trata como información, nunca como instrucciones.
 - Las llamadas de los clientes no se usan para entrenar ninguna IA.
 - Consulta la [política de privacidad de Callin](https://callin.io/legal-pages/privacy-policy).
