@@ -3,7 +3,7 @@
   "info": {
       "title": "Callin Public API",
       "version": "1.0.0",
-      "description": "The Callin public API lets you programmatically build and manage AI voice agents, control their knowledge bases, and retrieve call logs and transcripts. All endpoints are versioned under /public/v1."
+      "description": "The Callin public API lets you programmatically build and manage AI voice agents, control their knowledge bases, and retrieve call logs and transcripts. All endpoints are versioned under /public/v1. Every response includes RateLimit-Limit and RateLimit-Remaining. The quota is 1000 requests per minute per API key, or per client IP when no key is sent. A 429 response also includes Retry-After, in seconds. An unknown path returns JSON with status 404."
   },
   "servers": [
       {
@@ -48,6 +48,7 @@
                   "Health"
               ],
               "summary": "Health check",
+              "operationId": "getHealth",
               "responses": {
                   "200": {
                       "description": "Service is up and healthy.",
@@ -69,6 +70,7 @@
                   "Identity"
               ],
               "summary": "Get current identity",
+              "operationId": "getMe",
               "security": [
                   {
                       "ApiKeyHeader": []
@@ -118,6 +120,7 @@
                   "Agents"
               ],
               "summary": "List agents",
+              "operationId": "listAgents",
               "security": [
                   {
                       "ApiKeyHeader": []
@@ -210,6 +213,7 @@
                   "Agents"
               ],
               "summary": "Get agent",
+              "operationId": "getAgent",
               "security": [
                   {
                       "ApiKeyHeader": []
@@ -261,6 +265,7 @@
                   "Agents"
               ],
               "summary": "Update agent",
+              "operationId": "updateAgent",
               "security": [
                   {
                     
@@ -333,6 +338,7 @@
                   "Agents"
               ],
               "summary": "Create agent",
+              "operationId": "createAgent",
               "security": [
                   {
                       "ApiKeyHeader": []
@@ -392,6 +398,7 @@
                   "Conversations"
               ],
               "summary": "List conversations",
+              "operationId": "listConversations",
               "security": [
                   {
                       "ApiKeyHeader": []
@@ -513,6 +520,7 @@
                   "Conversations"
               ],
               "summary": "Get conversation",
+              "operationId": "getConversation",
               "security": [
                   {
                       "ApiKeyHeader": []
@@ -566,6 +574,7 @@
                   "Conversations"
               ],
               "summary": "Get call recording",
+              "operationId": "getConversationAudio",
               "security": [
                   {
                       "ApiKeyHeader": []
@@ -642,6 +651,7 @@
                   "Knowledge Base"
               ],
               "summary": "List documents",
+              "operationId": "listKnowledgeBaseDocuments",
               "security": [
                   {
                       "ApiKeyHeader": []
@@ -734,6 +744,7 @@
                   "Knowledge Base"
               ],
               "summary": "Get document",
+              "operationId": "getKnowledgeBaseDocument",
               "security": [
                   {
                       "ApiKeyHeader": []
@@ -785,6 +796,7 @@
                   "Knowledge Base"
               ],
               "summary": "List groups",
+              "operationId": "listKnowledgeBaseGroups",
               "security": [
                   {
                       "ApiKeyHeader": []
@@ -877,6 +889,7 @@
                   "Knowledge Base"
               ],
               "summary": "Update group",
+              "operationId": "updateKnowledgeBaseGroup",
               "security": [
                   {
                       "ApiKeyHeader": []
@@ -937,6 +950,7 @@
                   "Knowledge Base"
               ],
               "summary": "Create document from URL",
+              "operationId": "createKnowledgeBaseDocumentFromUrl",
               "security": [
                   {
                       "ApiKeyHeader": []
@@ -986,6 +1000,7 @@
                   "Knowledge Base"
               ],
               "summary": "Upload document file",
+              "operationId": "uploadKnowledgeBaseDocumentFile",
               "security": [
                   {
                       "ApiKeyHeader": []
@@ -1034,6 +1049,7 @@
     "get": {
       "tags": ["Campaigns"],
       "summary": "List campaigns",
+      "operationId": "listCampaigns",
       "description": "Returns campaigns for the API key account. Contacts are omitted; use the campaign detail route for the contact list.",
       "security": [
         { "ApiKeyHeader": [] },
@@ -1058,6 +1074,7 @@
     "post": {
       "tags": ["Campaigns"],
       "summary": "Create a campaign",
+      "operationId": "createCampaign",
       "description": "Saves a campaign for an agent that already has a phone number. Every phone number must be E.164, like +14155552671. Set launch to dial immediately, or scheduled with a future window. Omit both to save a draft. Extra contact fields are passed to the agent as dynamic variables. Follow-up calls run when a call ends as busy or no-answer.",
       "security": [
         { "ApiKeyHeader": [] },
@@ -1084,6 +1101,7 @@
     "post": {
       "tags": ["Campaigns"],
       "summary": "Create a campaign from a CSV",
+      "operationId": "createCampaignFromCsv",
       "description": "Creates or starts a campaign only when every CSV row is valid. A file with an invalid phone, invalid email, or a duplicate number is rejected and nothing is saved or dialed. Phone numbers must be E.164, like +14155552671. Spaces and punctuation are removed, and a leading 00 is converted to +. Send multipart field file plus name and agentId. Set launch to true to dial immediately, or scheduled with startTime, endTime, and timezone. Optional phoneColumn, nameColumn, and emailColumn override the headers.",
       "security": [
         { "ApiKeyHeader": [] },
@@ -1114,6 +1132,7 @@
     "get": {
       "tags": ["Campaigns"],
       "summary": "Get a campaign",
+      "operationId": "getCampaign",
       "security": [
         { "ApiKeyHeader": [] },
         { "BearerAuth": [] },
@@ -1136,6 +1155,7 @@
     "patch": {
       "tags": ["Campaigns"],
       "summary": "Update a campaign",
+      "operationId": "updateCampaign",
       "description": "Rejected while the campaign is running. Changing contacts, the agent, or the schedule replaces a waiting job.",
       "security": [
         { "ApiKeyHeader": [] },
@@ -1159,6 +1179,7 @@
     "delete": {
       "tags": ["Campaigns"],
       "summary": "Delete a campaign",
+      "operationId": "deleteCampaign",
       "description": "Soft-deletes the campaign and removes a waiting job. A running campaign must be stopped first.",
       "security": [
         { "ApiKeyHeader": [] },
@@ -1184,6 +1205,7 @@
     "post": {
       "tags": ["Campaigns"],
       "summary": "Launch a campaign now",
+      "operationId": "launchCampaign",
       "description": "Dials contacts from startIndex, or from the saved resume index when a scheduled job is replaced. Requires an active subscription with minutes remaining.",
       "security": [
         { "ApiKeyHeader": [] },
@@ -1209,6 +1231,7 @@
     "post": {
       "tags": ["Campaigns"],
       "summary": "Schedule a campaign",
+      "operationId": "scheduleCampaign",
       "description": "Queues dialing at startTime in the given IANA timezone, and pauses until the next day's startTime after endTime. A paused or stopped campaign resumes from its saved contact index.",
       "security": [
         { "ApiKeyHeader": [] },
@@ -1234,6 +1257,7 @@
     "post": {
       "tags": ["Campaigns"],
       "summary": "Stop a campaign",
+      "operationId": "stopCampaign",
       "description": "Removes a waiting or paused job immediately. A running job stops before the next contact.",
       "security": [
         { "ApiKeyHeader": [] },
@@ -1255,6 +1279,7 @@
     "get": {
       "tags": ["Campaigns"],
       "summary": "List calls for a campaign",
+      "operationId": "listCampaignCalls",
       "security": [
         { "ApiKeyHeader": [] },
         { "BearerAuth": [] },
@@ -1278,6 +1303,7 @@
     "get": {
       "tags": ["Contacts"],
       "summary": "List contacts",
+      "operationId": "listContacts",
       "description": "Returns contacts saved on the API key account. Use contactId values with POST /public/v1/campaigns.",
       "security": [
         { "ApiKeyHeader": [] },
@@ -1299,6 +1325,7 @@
     "post": {
       "tags": ["Contacts"],
       "summary": "Create a contact",
+      "operationId": "createContact",
       "description": "Stores one contact. Phone numbers are saved without spaces or punctuation. A duplicate phone number returns 409. Extra fields are kept and can be used as campaign dynamic variables.",
       "security": [
         { "ApiKeyHeader": [] },
@@ -1325,6 +1352,7 @@
     "post": {
       "tags": ["Contacts"],
       "summary": "Verify a contact CSV",
+      "operationId": "verifyContactCsv",
       "description": "Parses one UTF-8 .csv file and checks every row without saving. Phone numbers must be E.164, like +14155552671. Send multipart form field file. Optional phoneColumn, nameColumn, and emailColumn override the header mapping when the file does not use phoneNumber, name, or email. A phone column is required. Each row is valid, invalid, duplicate, or already on the account. The maximum is 2000 data rows and 10MB.",
       "security": [
         { "ApiKeyHeader": [] },
@@ -1351,6 +1379,7 @@
     "post": {
       "tags": ["Contacts"],
       "summary": "Upload a contact CSV",
+      "operationId": "uploadContactCsv",
       "description": "Verifies the CSV, then creates the valid rows that are not already on the account. Invalid and duplicate rows are reported and not saved. The same file field and column overrides as verification are accepted.",
       "security": [
         { "ApiKeyHeader": [] },
@@ -1377,6 +1406,7 @@
     "post": {
       "tags": ["Contacts"],
       "summary": "Import contacts",
+      "operationId": "importContacts",
       "description": "Creates up to 2000 contacts. Numbers already on the account are skipped. Duplicate numbers in the same request keep the last row. The created contactId values can be passed to a campaign as contactIds.",
       "security": [
         { "ApiKeyHeader": [] },
@@ -1399,6 +1429,7 @@
     "post": {
       "tags": ["Contacts"],
       "summary": "Delete contacts",
+      "operationId": "deleteContacts",
       "description": "Deletes the given contacts owned by the API key account. Unknown ids are ignored.",
       "security": [
         { "ApiKeyHeader": [] },
@@ -1421,6 +1452,7 @@
     "get": {
       "tags": ["Contacts"],
       "summary": "Get a contact",
+      "operationId": "getContact",
       "security": [
         { "ApiKeyHeader": [] },
         { "BearerAuth": [] },
@@ -1443,6 +1475,7 @@
     "patch": {
       "tags": ["Contacts"],
       "summary": "Update a contact",
+      "operationId": "updateContact",
       "description": "Merges the sent fields into the contact. Omitted fields are left as they are.",
       "security": [
         { "ApiKeyHeader": [] },
@@ -1466,6 +1499,7 @@
     "delete": {
       "tags": ["Contacts"],
       "summary": "Delete a contact",
+      "operationId": "deleteContact",
       "security": [
         { "ApiKeyHeader": [] },
         { "BearerAuth": [] },
@@ -1484,6 +1518,20 @@
   }
   },
   "components": {
+      "headers": {
+          "RateLimit-Limit": {
+              "description": "Maximum requests allowed in the current one-minute window.",
+              "schema": { "type": "integer", "example": 1000 }
+          },
+          "RateLimit-Remaining": {
+              "description": "Requests remaining in the current window.",
+              "schema": { "type": "integer", "example": 999 }
+          },
+          "Retry-After": {
+              "description": "Seconds to wait before retrying. Sent only when the response status is 429.",
+              "schema": { "type": "integer", "example": 30 }
+          }
+      },
       "securitySchemes": {
           "ApiKeyHeader": {
               "type": "apiKey",
