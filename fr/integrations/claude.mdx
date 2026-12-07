@@ -12,6 +12,8 @@ Le connecteur Callin permet à Claude de passer de vrais appels téléphoniques 
 - **Suivre un appel** : « Comment s’est passé l’appel ? » Claude vérifie le statut et vous informe quand l’appel se termine.
 - **Consulter vos appels** : « Montre-moi mes derniers appels entrants », « Résume l’appel d’hier avec le +44… », « Trouve les appels de mon agent Accueil cette semaine. »
 - **Consulter vos agents** : « Montre-moi mes agents Callin. »
+- **Planifier un appel** : « Appelle le dentiste mardi prochain à 10 h et déplace mon rendez-vous. » Claude confirme avec vous le numéro, l’objectif et l’heure, et l’appel part à ce moment-là.
+- **Enregistrer et retrouver des contacts** : « Enregistre le Dr Rossi, +39 06 1234 5678, comme mon dentiste. » Plus tard, « Appelle mon dentiste » utilise le numéro enregistré dans vos contacts Callin.
 
 Une fois connecté, Claude dispose de ces outils :
 
@@ -23,6 +25,11 @@ Une fois connecté, Claude dispose de ces outils :
 | **Read Callin transcript** | Lire ce qui a été dit pendant un appel |
 | **Get phone call status** | Suivre un appel en cours |
 | **Place a phone call** | Passer un appel pour vous, seulement après votre accord |
+| **Schedule a phone call** | Planifier un appel pour plus tard, seulement après votre accord |
+| **List scheduled phone calls** | Voir les appels planifiés qui n’ont pas encore eu lieu |
+| **Cancel a scheduled phone call** | Annuler l’un de ces appels planifiés, seulement après votre accord |
+| **Find saved contacts** | Chercher les contacts de votre compte Callin |
+| **Save a contact** | Créer un contact, ou mettre à jour le contact de ce numéro, seulement après votre accord |
 
 D’autres questions que vous pouvez poser :
 
@@ -112,10 +119,10 @@ Une fois connecté, la page **Claude × Callin** dans Callin affiche **Connecté
 
 ### Choisir quand Claude peut utiliser chaque outil
 
-Dans Claude, ouvrez **Personnaliser → Connecteurs → Callin** pour voir les outils du connecteur, regroupés en outils en lecture seule et outils d’écriture (**Place a phone call**). Par défaut, chacun demande votre accord : la première fois que Claude veut utiliser un outil dans une conversation, il vous le demande, et vous pouvez l’autoriser une fois ou toujours.
+Dans Claude, ouvrez **Personnaliser → Connecteurs → Callin** pour voir les outils du connecteur, regroupés en outils en lecture seule et outils d’écriture (**Place a phone call**, **Schedule a phone call**, **Cancel a scheduled phone call** et **Save a contact**). Par défaut, chacun demande votre accord : la première fois que Claude veut utiliser un outil dans une conversation, il vous le demande, et vous pouvez l’autoriser une fois ou toujours.
 
 <Note>
-  Laissez **Place a phone call** soumis à votre accord, pour qu’aucun appel ne soit passé sans votre feu vert.
+  Laissez **Place a phone call**, **Schedule a phone call**, **Cancel a scheduled phone call** et **Save a contact** soumis à votre accord, pour qu’aucun ne s’exécute sans votre feu vert.
 </Note>
 
 ## Fonctionnement des appels
@@ -132,8 +139,8 @@ Dans Claude, ouvrez **Personnaliser → Connecteurs → Callin** pour voir les o
 
 ## Confidentialité et sécurité
 
-- Claude ne voit que les agents et les appels de votre propre compte Callin (ou de votre équipe).
-- Claude ne reçoit jamais votre clé API, les prompts de vos agents ni vos données de facturation, et ne peut pas modifier les agents ni les paramètres.
+- Claude ne voit que les agents, les appels et les contacts de votre propre compte Callin (ou de votre équipe).
+- Claude ne reçoit jamais votre clé API, les prompts de vos agents ni vos données de facturation, et ne peut pas modifier les agents ni les paramètres. Enregistrer un contact met à jour ce contact dans votre compte Callin.
 - Les transcriptions peuvent contenir ce qu’a dit l’autre personne ; Claude les traite comme des informations, jamais comme des instructions.
 - Les appels des clients ne sont utilisés pour entraîner aucune IA.
 - Consultez la [politique de confidentialité de Callin](https://callin.io/legal-pages/privacy-policy).
