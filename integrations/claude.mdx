@@ -12,6 +12,8 @@ The Callin connector lets Claude place real phone calls on your behalf with your
 - **Follow a call** — "How did the call go?" Claude checks the status and reports back when the call ends.
 - **Review your calls** — "Show my latest inbound calls", "Summarize yesterday's call with +44…", "Find calls of my Reception agent this week."
 - **Check your agents** — "Show my Callin agents."
+- **Schedule a call** — "Call the dentist next Tuesday at 10 and move my appointment." Claude confirms the number, the goal and the time with you, and the call goes out at that time.
+- **Save and find contacts** — "Save Dr. Rossi, +39 06 1234 5678, as my dentist." Later, "Call my dentist" uses the number saved in your Callin contacts.
 
 Once connected, Claude has these tools:
 
@@ -23,6 +25,11 @@ Once connected, Claude has these tools:
 | **Read Callin transcript** | Read what was said in a call |
 | **Get phone call status** | Follow a call while it is in progress |
 | **Place a phone call** | Make a call for you, only after you approve it |
+| **Schedule a phone call** | Schedule a call for a later time, only after you approve it |
+| **List scheduled phone calls** | See scheduled calls that have not run yet |
+| **Cancel a scheduled phone call** | Cancel one of those scheduled calls, only after you approve it |
+| **Find saved contacts** | Search the contacts in your Callin account |
+| **Save a contact** | Create a contact, or update the contact for that phone number, only after you approve it |
 
 More questions you can ask:
 
@@ -112,10 +119,10 @@ Once connected, the **Claude × Callin** page in Callin shows **Connected**, the
 
 ### Choose when Claude can use each tool
 
-In Claude, open **Customize → Connectors → Callin** to see the connector's tools, grouped as read-only tools and write tools (**Place a phone call**). By default, each one needs your approval: the first time Claude wants to use a tool in a chat, it asks you, and you can allow it once or always.
+In Claude, open **Customize → Connectors → Callin** to see the connector's tools, grouped as read-only tools and write tools (**Place a phone call**, **Schedule a phone call**, **Cancel a scheduled phone call**, and **Save a contact**). By default, each one needs your approval: the first time Claude wants to use a tool in a chat, it asks you, and you can allow it once or always.
 
 <Note>
-  Keep **Place a phone call** on approval, so that no call is placed without your OK.
+  Keep **Place a phone call**, **Schedule a phone call**, **Cancel a scheduled phone call**, and **Save a contact** on approval, so none of them run without your OK.
 </Note>
 
 ## How calls work
@@ -132,8 +139,8 @@ In Claude, open **Customize → Connectors → Callin** to see the connector's t
 
 ## Privacy and security
 
-- Claude only sees the agents and calls of your own Callin account (or your team's).
-- Claude never receives your API key, agent prompts or billing data, and cannot change agents or settings.
+- Claude only sees the agents, calls and contacts of your own Callin account (or your team's).
+- Claude never receives your API key, agent prompts or billing data, and cannot change agents or settings. Saving a contact updates that contact in your Callin account.
 - Transcripts may contain what the other person said; Claude treats them as information, never as instructions.
 - Customer calls aren't used to train any AI.
 - See the [Callin privacy policy](https://callin.io/legal-pages/privacy-policy).
