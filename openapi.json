@@ -2994,6 +2994,16 @@
                               "type": "string",
                               "description": "If non-empty, the first message the agent will say. If empty, the agent waits for the user to start the discussion."
                           },
+                         "inboundGreetingMessage": {
+                              "type": "string",
+                              "nullable": true,
+                              "description": "Enhanced agents only. Welcome message for inbound calls. Null or blank uses greetingMessage."
+                          },
+                          "outboundGreetingMessage": {
+                              "type": "string",
+                              "nullable": true,
+                              "description": "Enhanced agents only. Welcome message for outbound calls. Null or blank uses greetingMessage."
+                          },
                           "primaryLanguage": {
                               "type": "string",
                               "default": "en",
@@ -3280,6 +3290,16 @@
                           "greetingMessage": {
                               "type": "string",
                               "description": "If non-empty, the first message the agent will say. If empty, the agent waits for the user to start the discussion."
+                          },
+                         "inboundGreetingMessage": {
+                              "type": "string",
+                              "nullable": true,
+                              "description": "Enhanced agents only. Welcome message for inbound calls. Null or blank uses greetingMessage."
+                          },
+                          "outboundGreetingMessage": {
+                              "type": "string",
+                              "nullable": true,
+                              "description": "Enhanced agents only. Welcome message for outbound calls. Null or blank uses greetingMessage."
                           },
                           "primaryLanguage": {
                               "type": "string",
@@ -4373,7 +4393,7 @@ false,
                       "type": "boolean"
                   }
               }
-          }
+          }or
       }
   }
 }
