@@ -1,0 +1,217 @@
+---
+title: "WhatsApp agents"
+description: "How to create an agent that chats with your customers inside WhatsApp, assign it a WhatsApp number, choose a plan, and set up voice notes, PDFs, and files."
+icon: "comment-dots"
+---
+
+[Open the AI Agents page in Callin.io](https://app.callin.io/agents)
+
+A **WhatsApp agent** answers the messages your customers send to your WhatsApp number. It works by chat, directly inside WhatsApp: it doesn't make or answer phone calls.
+
+<Note>
+  This is different from **WhatsApp after the call**, where a voice agent sends one approved template message when a call ends. For that, see [WhatsApp](/integrations/whatsapp).
+</Note>
+
+<Frame caption="Video: the tabs of a WhatsApp agent and the window to assign its number.">
+  <video autoPlay muted loop playsInline src="/images/whatsapp-agents-tour.mp4" />
+</Frame>
+
+## WhatsApp agents vs. voice agents
+
+| | Voice agent (Premium Voice) | WhatsApp agent |
+|---|---|---|
+| Channel | Phone calls and website widget | WhatsApp chat |
+| Number | A phone number | A connected WhatsApp number |
+| How usage is counted | Minutes | Messages, with a monthly plan per WhatsApp number |
+| AI models | Nine models | **Claude Haiku 5.5** and **Claude Sonnet 5.5** |
+| Editor | Nine tabs | Five tabs: **Agent**, **Conversations**, **Knowledge Base**, **Tools**, and **Advanced** |
+| Greeting and call direction | Yes | No |
+| How to test it | **Test Call** and **Test AI agent** | Write to its number from WhatsApp |
+
+## Create a WhatsApp agent
+
+<Steps>
+  <Step>
+    Connect your WhatsApp Business account in **Integrations → Actions**, if you haven't yet. See [Connect WhatsApp](/integrations/whatsapp#connect-whatsapp).
+  </Step>
+  <Step>
+    Go to **AI Agents**, click **Create Agent**, and choose how to start. See [Create an agent](/Create-AI-Agent/Create-Agent).
+  </Step>
+  <Step>
+    In the last step, select **WhatsApp** and click **Create agent**.
+  </Step>
+  <Step>
+    Write the instructions in the **Agent** tab and click **Save**.
+  </Step>
+  <Step>
+    Click **Assign WhatsApp number** and choose the number the agent will answer (see below).
+  </Step>
+</Steps>
+
+## Assign a WhatsApp number
+
+The agent only answers when it has a WhatsApp number. You can assign it from the editor, at the top right, or from the agent's row in **AI Agents**.
+
+<Steps>
+  <Step>
+    Click **Assign WhatsApp number**. The window lists the WhatsApp numbers connected to your account, with their status: **Available** or **On this agent**.
+  </Step>
+  <Step>
+    Click **Assign** next to the number and confirm. It applies right away: you don't need to click **Save**.
+  </Step>
+</Steps>
+
+<Frame caption="Screenshot: choose which WhatsApp number the agent answers.">
+  <img
+    src="/images/whatsapp-agent-assign-number.png"
+    alt="The Assign WhatsApp number window with the WhatsApp plans link, the search box, and one number with the status Available and the Assign button." />
+</Frame>
+
+Once it has a number, the button changes to **Manage WhatsApp number**. To remove the number, click **Unlink** and confirm.
+
+<Warning>
+  When you unlink the number, the agent stops answering the messages sent to it.
+</Warning>
+
+## WhatsApp plans
+
+Each plan is a monthly pack for **one WhatsApp number**. To see the plans, click **WhatsApp plans** at the top of the agent's editor.
+
+| Plan | Price per month | With Claude Haiku 5.5 | With Claude Sonnet 5.5 | Voice notes |
+|---|---|---|---|---|
+| **Free** | \$0 | 100 | 100 | 100 |
+| **WhatsApp Basic** | \$50 | 20,000 | 2,000 | 1,000 |
+| **WhatsApp Advanced** | \$100 | 45,000 | 4,500 | 2,000 |
+| **WhatsApp Pro** | \$200 | 100,000 | 10,000 | 4,000 |
+
+- Both the messages you receive and the replies the agent sends count.
+- The three amounts **aren't added together**. They are three ways to spend the same pack: how far it goes depends on the model you choose and on the voice notes.
+
+<Frame caption="Screenshot: the WhatsApp plans, with the messages included per month.">
+  <img
+    src="/images/whatsapp-agent-plans.png"
+    alt="The WhatsApp pricing page with the Free, WhatsApp Basic, WhatsApp Advanced, and WhatsApp Pro plans and the messages each one includes with Claude Haiku 5.5, Claude Sonnet 5.5, and voice notes." />
+</Frame>
+
+<Tip>
+  **Claude Haiku 5.5** gives you about ten times more messages than **Claude Sonnet 5.5** in the paid plans. Start with Haiku, and change to Sonnet only if you need stronger answers.
+</Tip>
+
+## Agent
+
+The **Agent** tab holds the instructions, the voice, the language, and the AI model.
+
+<Frame caption="Screenshot: the Agent tab of a WhatsApp agent, with example instructions.">
+  <img
+    src="/images/whatsapp-agent-editor.png"
+    alt="The Agent tab with example instructions for a dental clinic in Conversation Prompt, the Add Variables button and the time zone below, and the Voice, Language, and AI Intelligence (LLM) panels on the right." />
+</Frame>
+
+- **Conversation Prompt** — the agent's instructions: who it is, what it must achieve, and the rules it must follow. Under the editor, **Add Variables** inserts variables.
+- **Time zone** — the menu on the right, under the prompt. Set it to the real time zone of your business, so the agent understands *today* or *tomorrow* correctly.
+- **Dynamic Variables** — placeholders like `{{agent_name}}` that are replaced with real values in the chat.
+- **Voice** — the voice the agent uses when it answers a voice note with another voice note.
+- **Language** — the default language. Use **Add Additional Languages** so the agent can switch language. For each extra language, **Assign Voice** gives it its own voice.
+- **AI Intelligence (LLM)** — **Claude Haiku 5.5** (the default: fast replies at a low cost) or **Claude Sonnet 5.5** (stronger answers, but each reply costs more).
+
+<Tip>
+  Write the instructions for a chat, not for a call. Say that customers write in WhatsApp, ask for short messages of two or three sentences, and tell the agent to ask one question at a time.
+</Tip>
+
+There's no greeting: the conversation starts when the customer writes. There's no **Call Direction** either.
+
+## Conversations
+
+The **Conversations** tab shows the chats with this agent. Search by name, number, or message, and use **Date Range** to filter them. Until someone writes to the agent's number, you'll see *No conversations yet*.
+
+## Knowledge Base
+
+The **Knowledge Base** tab holds the information the agent can use during a chat. Click **Add** to search for an item you already have, or to create a new one:
+
+- **Add URL** — a web page.
+- **Add files** — documents.
+- **Create folder** — to keep your items organized.
+- **Create text** — text you write yourself.
+
+Use the search box, **Type**, and **Sort** to find an item in the list.
+
+## Tools
+
+Click **Add Tool** to attach one of your own tools, or **Add Webhook Tool** to create one. See [Tools](/Create-AI-Agent/Create-Tools).
+
+WhatsApp agents don't have MCP servers or **System Tools**.
+
+## Advanced
+
+The **Advanced** tab sets what the agent can do in the chat besides writing. Voice notes, PDFs, and web browsing are off by default.
+
+<Frame caption="Screenshot: the Advanced tab with voice notes and PDF generation turned on.">
+  <img
+    src="/images/whatsapp-agent-advanced.png"
+    alt="The Advanced tab with Speech to text, Text to speech, and PDF generation turned on, and an example PDF guide." />
+</Frame>
+
+### Voice notes
+
+- **Speech to text** — the agent understands the voice notes customers send. When it's off, the agent replies asking for a text message.
+- **Text to speech** — the agent answers a voice note with another voice note. When it's off, it answers in writing. Typed messages always get a text reply.
+
+### PDF
+
+Turn on **PDF generation** so the agent can create a PDF and send it in the chat.
+
+**PDF guide** *(optional)* tells it when to create a PDF, what to include, and how it should look: brand name, accent color, and a link to your logo. For example: "Send a one-page price list when someone asks for prices in writing."
+
+### Files
+
+Upload files the agent can send, such as a brochure or a price list. Click **Add file**, choose the file, and add a name and a note that says when to send it. You can upload PDF, Word, PowerPoint, Excel, or text files of up to 20 MB.
+
+### Web browsing
+
+Turn on **Browserbase** so the agent can search and open web pages during the chat.
+
+## Test the agent
+
+WhatsApp agents don't have **Test Call** or **Test AI agent**. To test one:
+
+<Steps>
+  <Step>
+    Click **Save** to keep your changes.
+  </Step>
+  <Step>
+    Check that the agent has a WhatsApp number assigned.
+  </Step>
+  <Step>
+    From your phone, write to that number in WhatsApp, as a customer would.
+  </Step>
+  <Step>
+    Review the chat in the **Conversations** tab.
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+### "The agent doesn't answer in WhatsApp"
+
+**Cause:** The agent may not have a WhatsApp number.\
+**Fix:** Open the agent. If the button at the top says **Assign WhatsApp number**, it has no number yet: assign one.
+
+### "My number isn't in the Assign WhatsApp number window"
+
+**Cause:** The window only lists the WhatsApp numbers connected to your account.\
+**Fix:** Connect the number in **Integrations → Actions**. See [Connect WhatsApp](/integrations/whatsapp#connect-whatsapp).
+
+### "The agent asks for a text message when I send a voice note"
+
+**Cause:** **Speech to text** is off.\
+**Fix:** Turn it on in the **Advanced** tab and click **Save**.
+
+### "The agent understands my voice notes but answers in writing"
+
+**Cause:** **Text to speech** is off.\
+**Fix:** Turn it on in the **Advanced** tab and click **Save**.
+
+### "I can't find Test Call or Test AI agent"
+
+**Cause:** WhatsApp agents don't have those buttons.\
+**Fix:** Write to the agent's number from WhatsApp. See [Test the agent](#test-the-agent).
