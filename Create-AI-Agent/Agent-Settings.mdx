@@ -1,0 +1,414 @@
+---
+title: "Agent settings"
+description: "How to set the prompt, greeting, voice, language, AI model, knowledge base, and advanced options of a voice agent, and how to review its calls and results."
+icon: "sliders"
+---
+
+[Open the AI Agents page in Callin.io](https://app.callin.io/agents)
+
+This page explains the settings that define how a voice agent behaves: the **Agent**, **Knowledge Base**, **Conversation**, **Analytics**, and **Advanced** tabs of its editor.
+
+The other tabs have their own page: [Workflow](/Create-AI-Agent/Agent-Workflow), [Agent tools and call actions](/Create-AI-Agent/Agent-Tools-And-Call-Actions), and [Website widget](/Create-AI-Agent/Website-Widget).
+
+<Note>
+  This page describes agents created with **Premium Voice**. Other types may show different options. See [Ultra-low latency agents](/Create-AI-Agent/Ultra-Low-Latency-Agents), [WhatsApp agents](/Create-AI-Agent/WhatsApp-Agents), and [Custom Stack](/Create-AI-Agent/Create-Agent-Enchanced#custom-stack).
+</Note>
+
+## Agent
+
+The **Agent** tab is where you define the core identity and behavior of your assistant: what it says, which voice and language it uses, which AI model powers it, and whether it answers incoming calls, makes outgoing ones, or both.
+
+<Frame caption="Screenshot: the Agent tab, where you set the prompt, voice, language, model, and call direction.">
+  <img
+    src="/images/agentesia2.png"
+    alt="The Agent tab showing the Conversation Prompt editor on the left and the Voice, Language, AI Intelligence (LLM), and Call Direction panels on the right." />
+</Frame>
+
+### Conversation Prompt
+
+The **Conversation Prompt** is the main set of instructions your agent follows during a call: the goals it must achieve and the guardrails it must respect to stay on-brand and compliant. Think of it as the agent's playbook.
+
+A new agent starts with a template organized in three sections you should adapt:
+
+- **Personality** — who the agent is and the role it plays.
+- **Environment** — the context it operates in (support call, appointment booking, reception, and so on).
+- **Tone** — how it should sound (calm, friendly, professional, brief).
+
+After those three, add operational rules that guide the agent's decisions during the call. Some that work well for most setups:
+
+- Ask only one clarifying question at a time.
+- Always move the user toward the next useful step.
+- Use the knowledge base for reference answers.
+- Keep responses short unless the user asks for detail.
+- Don't invent answers. If the information is unclear, say so.
+
+<Tip>
+  Write the prompt as if you were briefing a new employee on their first day. Operational and clear, not decorative.
+</Tip>
+
+### Add Variables and Dynamic Variables
+
+The **Add Variables** button below the prompt editor (and below the greeting) inserts placeholders that are replaced with real values during the call. The menu has two groups:
+
+- **System Variables** — values Callin.io fills in automatically: `system__agent_id`, `system__called_number`, `system__time_utc`, `system__time`, `system__timezone`, and `system__call_id`. **Ultra-low latency** agents only have `system__time` and `system__timezone`.
+- **Custom Variables** — your own variables, such as `agent_name`. Click **New Variable** to create one.
+
+Variables appear as chips below the editor and in the **Dynamic Variables** panel at the bottom of the tab, where you set their value. For example, `{{agent_name}}` is set to the agent's name by default.
+
+This is the right approach when you want to reuse the same agent for different brands, locations, or services without rewriting the prompt every time.
+
+### Time zone
+
+Next to **Add Variables** there's a time zone selector (for example, **Rome (GMT+1)**), with a search box to find any city. This is the time reference the agent uses when it talks about *today*, *tomorrow*, *this afternoon*, or any specific time during the call.
+
+Always set it to the real time zone of the business the agent represents. A wrong time zone leads to wrong appointment times.
+
+### Default personality
+
+The gear icon next to the time zone opens the **Default personality** toggle. It's off by default. When you turn it on, Callin.io adds a set of general guidelines to the prompt, for example: don't repeat who you are unless asked, give helpful and informative answers, ask clarifying questions when needed, and be polite, professional, clear, and concise.
+
+Turn it on if your prompt is short and you want these good practices added for you. If your prompt already covers them, leave it off.
+
+### Greeting Message
+
+The **Greeting Message** is the very first thing the agent says when the call starts. A good greeting tells the caller who they're talking to and what kind of help is available, in one short sentence. You can use variables here too, for example `Hi, this is {{agent_name}}—thanks for calling, what can I do for you today?`
+
+A few examples:
+
+- Support: "Hi, I'm the support assistant. Tell me what's going on and I'll help you step by step."
+- Appointments: "Hi, I'm the booking assistant. I can help you schedule, change, or cancel an appointment."
+- Reception: "Hi, thanks for calling. I'm the virtual assistant and I'll help you with your request."
+
+### Allow Interruptions
+
+**Allow Interruptions**, next to the greeting, lets callers interrupt the agent while it's delivering the first message. It's on by default, which feels natural for most support, reception, and customer service flows.
+
+<Warning>
+  **Common mistake:** Leaving interruptions on when your greeting includes information the caller must hear in full, such as a legal notice or a recording disclaimer. In that case, turn it off.
+</Warning>
+
+### Voice
+
+**Voice** controls how your agent sounds. The voice doesn't change what the agent says, but it heavily affects how callers feel during the call — clarity, trust, and overall impression.
+
+Click the selected voice (marked **Primary**) to open the voice panel:
+
+- **Voice** — click it to open **Select Voice**, which has three tabs:
+  - **Explore** — the catalog of available voices, with a search box and filters by language and gender.
+  - **Cloned** — voices you've cloned in your account.
+  - **Add** — import a voice from ElevenLabs by pasting its VoiceLab share link and giving it a name.
+- **Expressive Mode** — on by default. Lets the agent express speech with audio tags, like an emotion, a speed, or an accent.
+- **Suggested audio tags** — up to 20 tags the voice can use for emotional nuance, such as *Excited*, *Concerned*, *Patient*, *Whispering*, *US accent*, or *Laughing*. Click a tag to add it and describe when the agent should use it, or click **Add** to create your own. The tags are suggestions: the agent can also use tags not listed.
+
+When **Expressive Mode** is off, the panel shows three sliders instead:
+
+- **Speed** — how fast the agent talks, from **Slower** to **Faster** (default **1**).
+- **Stability** — from **More expressive** to **More consistent** (default **50%**).
+- **Similarity** — how closely the speech matches the original voice, from **Low** to **High** (default **75%**).
+
+<Frame caption="Screenshot: the voice panel with Expressive Mode off.">
+  <img
+    src="/images/agent-settings-voice.png"
+    alt="The Voice panel with the selected voice, Expressive Mode turned off, and the Speed, Stability, and Similarity sliders." />
+</Frame>
+
+### Add additional voice
+
+Click **Add additional voice** to attach secondary voices, useful when one agent needs to handle several languages or different customer segments. For each one you set:
+
+- **Voice** — the voice to use.
+- **Label** — a unique identifier the model uses to refer to this voice.
+- **Language** — the language for this voice (by default, *Same as agent*).
+- **Description** — when the agent should use this voice, for example "For any Spanish words" or "Whenever Joe is speaking."
+
+Click **Add voice** to save it.
+
+### Common voice settings
+
+The gear icon next to **Voice** opens **Common voice settings**, two audio controls shared by all the agent's voices:
+
+- **TTS output format** — the format of the generated audio: **PCM 8000 Hz**, **PCM 16000 Hz** (*Recommended*), **PCM 22050 Hz**, **PCM 24000 Hz**, **PCM 44100 Hz**, **PCM 48000 Hz**, or **ulaw 8000 Hz** (*Telephony*). PCM 16000 Hz is a good balance between audio quality and processing speed.
+- **Optimize streaming latency** — a scale from **0** to **4** (default **3**). Higher values make the agent start speaking faster, at a slight cost in audio quality.
+
+### Language
+
+**Language** sets the agent's default language (marked **Default**). Click it to choose another one from the searchable list.
+
+Click **Add Additional Languages** to pick the other languages the agent can switch to during the conversation. The panel has a search box and a **Select all languages** option.
+
+Only enable the languages you actually need. Adding extra languages "just in case" tends to make behavior less predictable. To switch languages automatically, the **Language Switching** system tool must also be on (see [Language Switching](/Create-AI-Agent/Agent-Tools-And-Call-Actions#language-switching)).
+
+### AI Intelligence (LLM)
+
+**AI Intelligence (LLM)** is the language model that powers the agent. The **LLM** (Large Language Model) is what understands the caller, follows the rules in your prompt, uses the knowledge base, and generates each response.
+
+Click the selected model to open the **LLM** panel, and click it again to see the list. Each model shows a short description and its approximate latency, like *~179ms*. You can choose between nine models: **Neuron 1.0**, **Neuron 2.0**, **Neuron 3.0**, **GPT-OSS 120B**, **GLM-4.5 Air**, **GPT-4.1 Nano**, **GPT-5 Nano**, **Gemini 2.5 Flash Lite**, and **Gemini 2.5 Flash** (the default).
+
+<Frame caption="Screenshot: the list of models, with the approximate latency of each one.">
+  <img
+    src="/images/agent-settings-llm.png"
+    alt="The LLM panel with the nine models and their latency: Neuron 1.0, Neuron 2.0, Neuron 3.0, GPT-OSS 120B, GLM-4.5 Air, GPT-4.1 Nano, GPT-5 Nano, Gemini 2.5 Flash Lite, and Gemini 2.5 Flash." />
+</Frame>
+
+The model directly affects three things:
+
+- How well the agent understands what the caller means.
+- How fast it answers.
+- How consistent it stays across long conversations.
+
+For appointment-focused agents and scheduling flows, **Gemini 2.5** is a solid practical choice.
+
+### Thinking Budget and Temperature
+
+The **LLM** panel also includes these settings. They depend on the model: for example, **Gemini 2.5 Flash** shows both, and **Neuron 1.0** only shows **Temperature**.
+
+- **Thinking Budget** — controls how many internal reasoning tokens the model can use before responding. Off by default. More reasoning can improve complex answers but adds latency, so test it on real calls.
+- **Temperature** — controls how creative or deterministic the responses are (default **0.5**). Lower values make the agent more focused and predictable; higher values make it more creative and less predictable.
+
+For support, appointments, and operational agents, keep temperature low. Save higher temperatures for creative or exploratory use cases.
+
+### Call Direction
+
+**Call Direction** decides how the agent participates in the calling flow:
+
+- **Outbound** — the agent makes outgoing calls (campaigns, reminders, confirmations, follow-ups). This is the default for a new agent.
+- **Inbound** — the agent answers incoming calls (support, reception, customer service).
+- **Both** — the same agent works for incoming and outgoing calls.
+
+<Note>
+  **Ultra-low latency** (Enhanced) agents don’t have the **Call Direction** setting. See [Ultra-low latency agents](/Create-AI-Agent/Ultra-Low-Latency-Agents).
+</Note>
+
+<Warning>
+  **Common mistake:** Leaving a new agent on **Outbound** when it should answer calls. An outbound agent doesn’t answer incoming calls, even with a number assigned. Set it to **Inbound** or **Both**.
+</Warning>
+
+## Knowledge Base
+
+The **Knowledge Base** tab gives your agent extra background information to answer questions. It's best for large or detailed content — like manuals, FAQs, or policies — that doesn't fit in the main prompt.
+
+<Frame caption="Screenshot: the Knowledge Base tab. Add the documents this agent can use to answer questions.">
+  <img
+    src="/images/agentesia4.png"
+    alt="The Knowledge Base tab of an agent with the Add Document button and the list of documents the agent can use." />
+</Frame>
+
+### What this tab is for
+
+This tab connects documents from your global Knowledge Base to a specific agent. It does **not** create content — that's done in the Knowledge Base manager.
+
+Quick access:
+
+- [Open the Knowledge Base manager](https://app.callin.io/knowledge-base)
+
+A useful way to think about it:
+
+- The **prompt** defines how the agent should behave.
+- The **knowledge base** defines the reference content the agent can pull from when answering.
+
+### When to use a knowledge base
+
+Use it when the content is:
+
+- Long (manuals, policies, internal documentation).
+- Frequently updated.
+- Already published as articles or pages.
+- Better kept separate from the prompt for easier maintenance.
+
+Typical sources: FAQs, product guides, support articles, policy documents, internal references.
+
+### Supported content sources
+
+The Knowledge Base manager organizes content in two types of sources:
+
+- **Files** — uploaded documents.
+- **Web** — published pages or online documentation.
+
+### What you see when a base is linked
+
+The tab lists every document the agent can use. If there are none yet, it shows *No documents added*.
+
+### Main actions
+
+Click **Add Document** to open the document picker:
+
+- Use the search box to find a document from your Knowledge Base and select it to make it available to this agent.
+- If the document doesn't exist yet, click **Add Document** at the bottom of the picker. It takes you to the Knowledge Base manager, where you can create it.
+
+### Select Knowledge Base panel
+
+In the Knowledge Base manager you can switch between **Files** and **Web**, search your content, and use **Create Knowledge base** to organize documents into groups. Once a document is there, it appears in the agent's document picker.
+
+### Recommended flow
+
+The cleanest way to work is to keep creation and selection separate:
+
+<Steps>
+  <Step>
+    Create and organize your documents in the Knowledge Base manager.
+  </Step>
+  <Step>
+    Come back to this tab and add the documents the agent needs.
+  </Step>
+</Steps>
+
+<Tip>
+  Keep behavior rules in the prompt and reference content in the Knowledge Base. That separation makes updates much easier later.
+</Tip>
+
+## Conversation
+
+The **Conversation** tab lists every call handled by this agent, incoming and outgoing. It's where you review what happened on each call.
+
+<Frame caption="Screenshot: the Conversation tab. Search and filter the agent's calls.">
+  <img
+    src="/images/ai-agents-conversation.png"
+    alt="The Conversation tab with the Search calls bar and the filters: Phone Number, Call ID, Squad, Status, Direction, Appointment, Call Transfer, Voicemail, Date Range, Call Duration, Origin, Campaign ID, Sentiment, and Ticket ID. Below, the list of calls with their duration, origin, status, goals, and outcomes." />
+</Frame>
+
+### Search and filters
+
+- **Search calls…** — find a call in the list.
+- **Filters** — narrow the list by **Phone Number**, **Call ID**, **Squad**, **Status**, **Direction**, **Appointment**, **Call Transfer**, **Voicemail**, **Date Range**, **Call Duration**, **Origin**, **Campaign ID**, **Sentiment**, or **Ticket ID**.
+
+Until the agent makes or receives its first call, the tab shows *No incoming or outgoing calls yet*.
+
+<Tip>
+  After changing the prompt or the workflow, place a few test calls and review them here. Reading the transcripts is the fastest way to spot where the agent goes off track.
+</Tip>
+
+## Analytics
+
+The **Analytics** tab shows how this agent is performing, compared with the previous period of the same length.
+
+<Frame caption="Screenshot: the Analytics tab. Choose the time range and how to group the data.">
+  <img
+    src="/images/ai-agents-analytics.png"
+    alt="The Analytics tab titled How this agent is doing, with the Time range and Group by selectors." />
+</Frame>
+
+### Time range and grouping
+
+- **Time range** — **Last 24 hours**, **Last 7 days** (default), **Last 30 days**, **Last 90 days**, or **Custom range**.
+- **Group by** — **Hour**, **4 hours**, **Day**, **Week**, or **Month**.
+
+If there are no calls in the selected period, the tab suggests a wider time range or a test call, and offers a **View conversations** button that takes you to the **Conversation** tab.
+
+## Advanced
+
+The **Advanced** tab is where you fine-tune the agent: how it captures audio, how it handles silence and waiting times, how it manages call data, and how it performs in outbound telephony scenarios.
+
+Most agents work fine without touching anything here. Open this tab when you want more precision, or when something specific isn't quite working.
+
+<Frame caption="Screenshot: the Advanced tab. Most agents work well with the default values.">
+  <img
+    src="/images/agentesia8.png"
+    alt="The Advanced tab showing the Memory block with Remember callers, the Voice & Understanding block with Speech Capture Quality and Priority Keywords, and the Conversation Flow block with Eagerness and Spelling patience." />
+</Frame>
+
+The tab is split into seven blocks: **Memory**, **Voice & Understanding**, **Conversation Flow**, **Background sound**, **Soft timeout**, **Privacy & Data**, and **Telephony Extras**.
+
+### Memory
+
+**Remember callers** saves useful details after each call and uses them the next time the agent recognizes the same person. By default, each person is recognized by the phone number they called from. It's off by default.
+
+<Tip>
+  Turn it on for agents that talk to the same customers often, such as support or appointment agents, so callers don't have to repeat themselves.
+</Tip>
+
+### Voice & Understanding
+
+Adjusts how the agent captures audio and how it prioritizes specific terms.
+
+#### Speech Capture Quality
+
+Sets the audio format used to process speech. Options include **PCM 8000 Hz**, **PCM 16000 Hz** (*Recommended*), **PCM 22050 Hz**, **PCM 24000 Hz**, **PCM 44100 Hz**, **PCM 48000 Hz**, and **ulaw 8000 Hz**.
+
+For most setups, leave it on **PCM 16000 Hz**. It's the best balance between audio quality and processing speed. **ulaw 8000 Hz** is specifically designed for telephony scenarios.
+
+#### Priority Keywords
+
+Lets you list, separated by commas, terms the agent should prioritize when recognizing speech. Useful for brand names, product names, technical terms, acronyms, codes, or unusual surnames the model might otherwise mishear — for example *SolarMax, AcmeCorp, 401k, deductible*.
+
+### Conversation Flow
+
+Controls the rhythm of the agent — how fast it joins in, how patient it is with slow speakers, and when it should hang up after silence.
+
+#### Eagerness
+
+How quickly the agent joins the conversation after the caller stops talking:
+
+- **Patient** — waits longer before responding.
+- **Normal** — balanced (default).
+- **Eager** — responds quickly.
+
+**Normal** works for most cases.
+
+#### Spelling patience
+
+Makes the agent more patient when the caller is slowly spelling something — names, emails, ID numbers — so it doesn't cut them off mid-letter. Options:
+
+- **Auto** — the default, recommended when the agent often collects spelled-out information.
+- **Off** — keeps standard timing.
+
+#### Take turn after silence
+
+How many seconds the agent waits for the caller's reply before speaking again (default **7**). If the caller stays silent for that long, the agent re-engages them. Lower values keep the conversation moving; higher values give the caller more room to think.
+
+#### End conversation after silence
+
+How many seconds of silence before the call ends automatically when the caller stops responding. It helps manage costs and keeps your call logs clean. The default, **-1**, means the call never ends because of silence: it keeps running, and using minutes, until someone hangs up or it reaches **Max conversation duration**.
+
+#### Max conversation duration
+
+The maximum length of a single call, in minutes (default **10**). A safety net to keep calls concise and prevent them from running indefinitely.
+
+<Tip>
+  If you're not sure what to set in the silence and duration fields, leave them at their default and only adjust them after testing real calls.
+</Tip>
+
+### Background sound
+
+Plays a continuous background sound during the conversation, mixed with the agent's voice. Turn on **Enable background sound** and set:
+
+- **Sound** — **Office (Quiet)** (default), **Office (Busy)**, **Restaurant**, **City**, **Typing**, and several **Elevator** options. Use the play button to preview it.
+- **Volume** — the volume of the sound relative to the agent's voice (default **60%**).
+- **Crossfade loop** — smooths the point where the sound loops, to avoid audible pops.
+
+### Soft timeout
+
+Gives the caller immediate audio feedback when the model takes longer than expected to generate a response, so the line never feels dead. Turn on **Enable soft timeout** and set:
+
+- **Timeout duration** — how many seconds to wait for the model's response before playing a message (default **3**).
+- **Use LLM Generated Message** — generates a contextual filler phrase with the model.
+- **Message** — the fallback phrase used if no filler is generated in time (default *"Hhmmmm...yeah."*).
+- **Additional filler messages** — use **Add message** to add phrases for the 2nd, 3rd, and later soft timeouts in the same response, so the agent doesn't repeat itself.
+
+### Privacy & Data
+
+#### Record Calls
+
+On by default. Securely stores the transcripts and audio of every call, so you can review the agent's performance and keep a history of your customer interactions. Turn it off only if it's not compatible with your internal privacy, storage, and compliance policies. Customer calls aren't used to train any AI.
+
+### Telephony Extras
+
+Telephony-specific settings, mostly aimed at improving outbound call performance.
+
+#### Number Rotation
+
+Automatically cycles through your available phone numbers. Helps prevent a single number from being flagged as spam, distributes call volume, and improves deliverability. It requires phone numbers in your account: if there are none, a warning asks you to add them first.
+
+#### Select Phone Numbers and Calls Per Number
+
+When **Number Rotation** is on and your account has numbers, you choose:
+
+- **Select Phone Numbers** — which numbers will rotate. At least one is required.
+- **Calls Per Number** — how many calls to make from one number before switching to the next.
+
+#### State-Based Restriction
+
+Increases answer rates by making the agent dial each contact with a phone number from their own state. Currently it supports US local numbers only — confirm your account has compatible local numbering before enabling it.
+
+<Warning>
+  Only change Advanced settings when you have a clear reason and can test the result with real calls. Random tweaks here usually create new problems instead of solving the old one.
+</Warning>

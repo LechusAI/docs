@@ -1,0 +1,139 @@
+---
+title: "Workflow"
+description: "So bauen Sie im Tab Workflow den Weg eines Anrufs auf: Knoten, Übergänge, Bedingungen, Weiterleitungen und Enden."
+icon: "diagram-project"
+---
+
+[Öffnen Sie die Seite KI-Agenten in Callin](https://app.callin.io/agents)
+
+<Note>
+  Den Tab **Workflow** gibt es bei Agenten mit **Premium-Stimme** und **Eigener Stack**. Agenten mit **Ultraniedrige Latenz** und **WhatsApp**-Agenten haben ihn nicht.
+</Note>
+
+Im Tab **Workflow** entscheiden Sie, wie das Gespräch verläuft. Während der Tab **Agent** festlegt, wer der Assistent ist, legt der **Workflow** den Weg fest, den der Anruf nimmt: Verzweigungen je nach Anliegen des Anrufers, Weiterleitungen, Tool-Aufrufe und saubere Abschlüsse.
+
+Sie bauen ihn auf einer visuellen Arbeitsfläche, indem Sie Knoten platzieren und verbinden. Mit den Schaltflächen oben links zoomen Sie hinein, heraus und passen den gesamten Ablauf an den Bildschirm an; mit den Schaltflächen oben rechts wechseln Sie in den Vollbildmodus oder löschen den Workflow.
+
+<Frame caption="Screenshot: ein Workflow mit zwei Pfaden ab dem Start. Der Bereich rechts zeigt, was noch fehlt, und die Einstellungen des ausgewählten Knotens.">
+  <img
+    src="/images/agentesia3.png"
+    alt="Der Tab Workflow mit einem Start-Knoten, der mit einem Subagent und einem Knoten zur Weiterleitung an eine Telefonnummer verbunden ist, einem Ende-Knoten, dem Bereich Workflow-Einrichtung abschließen und den Subagent-Einstellungen rechts." />
+</Frame>
+
+## Was Sie im Arbeitsablauf tun können
+
+Von einem einzigen Startpunkt aus können Sie:
+
+- Mehrere Pfade innerhalb desselben Gesprächs erstellen.
+- Den Anruf für eine spezialisierte Phase an einen **Subagent** senden.
+- Den Anruf an einen anderen Agenten weiterleiten.
+- Den Anruf an eine Telefonnummer weiterleiten.
+- Ein bereits vorhandenes Tool ausführen.
+- Das Gespräch mit einem **Ende**-Knoten beenden.
+- Mit **LLM-Bedingungen** steuern, welcher Pfad gilt.
+
+## Knoten hinzufügen
+
+Um einen Knoten hinzuzufügen, ziehen Sie eine Verbindung von einem vorhandenen Knoten (zum Beispiel von der Unterseite von **Start**) und lassen sie auf einer freien Stelle der Arbeitsfläche los. Sie können auch auf die Schaltfläche **+** unter einem ausgewählten Knoten klicken. Es öffnet sich ein Menü mit den Knotentypen: **Subagent**, **Agentenweiterleitung**, **Weiterleitung an Telefonnummer**, **Tool** und **Ende**.
+
+Der neue Knoten erscheint mit dem vorherigen verbunden, und seine Einstellungen öffnen sich im Bereich rechts.
+
+<Frame caption="Video: Erstellen Sie einen Ablauf mit zwei Routen ab Start: einem Subagenten, der Termine bucht und dann den Anruf beendet, und einer Weiterleitung an eine Telefonnummer.">
+  <video autoPlay muted loop playsInline src="/images/ai-agents-workflow.mp4" />
+</Frame>
+
+## Start
+
+**Start** ist der Einstiegspunkt. Jedes Gespräch beginnt hier. Der Knoten spricht oder handelt nicht — er startet nur den Pfad und leitet den Anruf an den nächsten Knoten weiter.
+
+Der Seitenbereich von **Start** hat zwei Tabs:
+
+- **Übersicht** — erklärt seine Rolle.
+- **Kanten** — listet alle ausgehenden Pfade von **Start** mit Bezeichnung und Ziel auf.
+
+## Übergänge und Bedingungen
+
+Ein Übergang ist die Linie, die einen Knoten mit dem nächsten verbindet. Klicken Sie auf seine Bezeichnung, um seine Einstellungen zu öffnen. Der Tab **Vorwärts** definiert den Übergang:
+
+- **Übergangstyp** — **LLM-Bedingung** (das Modell entscheidet, wann dieser Pfad genommen wird), **Keine** oder **Ausdruck** (in diesem Bereich noch nicht bearbeitbar).
+- **Bezeichnung** — der Name, der auf der Arbeitsfläche angezeigt wird.
+- **LLM-Bedingung** — ein kurzer Text, der dem Modell sagt, wann dieser Pfad gelten soll.
+
+Beispiele für Bedingungen:
+
+- „Verwende diesen Pfad, wenn der Nutzer technische Hilfe zur Plattform braucht.“
+- „Verwende diesen Pfad, wenn der Nutzer mit einer Person sprechen möchte.“
+- „Verwende diesen Pfad, wenn das Anliegen vollständig gelöst ist und das Gespräch enden soll.“
+
+## Vervollständigen Sie Ihr Arbeitsablauf-Setup
+
+Der Bereich **Workflow-Einrichtung abschließen** listet genau auf, was fehlt, bevor der Workflow gespeichert werden kann. Jeder Eintrag zeigt den Knoten oder die Kante, die korrigiert werden muss, und was benötigt wird. Solange die Liste nicht leer ist, bleibt **Speichern** deaktiviert.
+
+Häufig gemeldete Einträge:
+
+- Ein **Agentenweiterleitung**-Knoten ohne Zielagent.
+- Ein **Weiterleitung an Telefonnummer**-Knoten ohne Zieltyp.
+- Ein **Tool**-Knoten ohne ausgewähltes Tool.
+- Ein Übergang ohne Text für die LLM-Bedingung.
+
+## Unteragent
+
+Ein **Subagent** ist eine spezialisierte Phase innerhalb desselben Workflows. Verwenden Sie ihn, wenn ein Teil des Gesprächs ein eigenes Ziel, eine eigene Stimme, ein eigenes Modell oder ein eigenes Verhalten braucht, das sich vom Hauptagenten unterscheidet. Geben Sie ihm oben im Bereich einen Namen und konfigurieren Sie dann seine Tabs:
+
+- **Allgemein** — **Gesprächsziel** (Anweisungen, die den Haupt-Prompt für diese Phase ergänzen), **Prompt überschreiben** (um den Haupt-Prompt zu ersetzen, statt ihn zu ergänzen), **Stimme**, **LLM**, **Reaktionsbereitschaft** und **Geduld beim Buchstabieren**.
+- **Wissensdatenbank** — **Wissensdatenbank erben** ist standardmäßig aktiviert. Deaktivieren Sie es, um eine andere zu verwenden.
+- **Tools** — **Benutzerdefinierte Tools erben** ist standardmäßig aktiviert. Mit **Werkzeug hinzufügen** fügen Sie bestimmte Tools hinzu.
+- **Kanten** — die Pfade, die von diesem Knoten ausgehen.
+
+Tools werden hier nicht erstellt. Sie werden im globalen Bereich **Tools** erstellt und im Workflow nur ausgewählt oder geerbt.
+
+## Tool-Knoten
+
+Der Knoten **Tool** (im Seitenbereich als **Tool-Weiterleitung** angezeigt) führt das Gespräch in eine Phase, in der der Agent ein vorhandenes Tool verwendet. Wählen Sie im Tab **Tools** mit **Werkzeug hinzufügen** mindestens eines aus. Dieser Knoten erstellt keine Tools — er verweist nur auf bereits vorhandene Tools.
+
+## Agentenweiterleitung
+
+**Agentenweiterleitung** übergibt das Gespräch an einen anderen Agenten in Ihrem Konto. Verwenden Sie ihn, wenn der Anruf an einen Assistenten übergehen soll, der auf eine andere Aufgabe, Sprache oder einen anderen Workflow spezialisiert ist.
+
+Sie können konfigurieren:
+
+- **Agent** — den Zielagenten.
+- **Verzögerung (ms)** — wie lange vor der Weiterleitung gewartet wird, in Millisekunden.
+- **Übergabenachricht** — eine optionale Nachricht, die der Agent während der Weiterleitung sagt.
+- **Erste Nachricht aktivieren** — ob der Zielagent nach der Weiterleitung seine Begrüßung spricht.
+
+Beispiele für Übergabenachrichten:
+
+- „Ich verbinde Sie mit dem passenden Agenten für Ihr Anliegen.“
+- „Ich verbinde Sie mit dem Assistenten, der auf diese Art von Fragen spezialisiert ist.“
+
+## Weiterleitung an Telefonnummer
+
+**Weiterleitung an Telefonnummer** leitet den Anruf an eine Telefonnummer weiter. Verwenden Sie ihn, wenn das Gespräch den Agenten verlassen und auf einer bestimmten Leitung weitergehen muss.
+
+Der **Zieltyp** kann sein:
+
+- **Telefonnummer** — eine feste Nummer, ideal für den Empfang, eine Vertriebsleitung oder eine eigene Support-Leitung.
+- **Telefon (dynamische Variable)** — das Ziel stammt aus einer dynamischen Variablen, die während des Anrufs festgelegt wird.
+
+## Ende
+
+Der Knoten **Ende** schließt das Gespräch: Der Anruf endet, wenn dieser Knoten erreicht wird. Verwenden Sie ihn, wenn:
+
+- Das Anliegen vollständig gelöst ist.
+- Ein Zweig sauber abgeschlossen werden soll.
+- Eine Phase beendet ist und nicht fortgesetzt werden soll.
+
+## Duplizieren und Löschen
+
+Wenn Sie einen Knoten auswählen, erscheinen daneben zwei Symbole zum Duplizieren oder Löschen. Duplizieren ist praktisch, um ähnliche Zweige schneller zu erstellen. Prüfen Sie vor dem Löschen die mit dem Knoten verbundenen Übergänge, damit Sie keinen aktiven Pfad unterbrechen.
+
+## Globale Einstellungen
+
+Wenn kein Knoten ausgewählt ist, zeigt der Bereich rechts die **Globalen Einstellungen**. **Endlosschleifen verhindern** verhindert, dass der Workflow ständig in einer Schleife zwischen Knoten wechselt, wenn alle Bedingungen erfüllt sind.
+
+Um einen Workflow zu deaktivieren, ohne ihn zu löschen, trennen Sie den Knoten **Start**. Ohne verbundenen Start hat der Ablauf keinen Einstiegspunkt und wird nicht ausgeführt.
+
+<Warning>
+  **Häufiger Fehler:** Ein Workflow, der auf der Arbeitsfläche vollständig aussieht, kann in der Praxis trotzdem scheitern. Testen Sie jeden Pfad mit einem echten Gespräch, bevor Sie ihn veröffentlichen.
+</Warning>

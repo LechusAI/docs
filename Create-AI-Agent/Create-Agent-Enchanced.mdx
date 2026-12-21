@@ -1,30 +1,77 @@
 ---
 title: "AI Agents"
-description: "How to create an agent in Callin.io and what each of the nine tabs of the agent editor does."
+description: "What an agent is in Callin.io, the four types you can create, and how to find, save, and test your agents."
 icon: "robot"
 ---
 
 [Open the AI Agents page in Callin.io](https://app.callin.io/agents)
 
-The **AI Agents** page is where you create and manage the agents that handle your phone calls and website conversations. From here you can create a new agent, find an existing one, test it, and open its editor.
+The **AI Agents** page is where you create and manage your agents: the ones that handle your phone calls and website conversations, and the ones that chat with your customers in WhatsApp. From here you can create a new agent, find an existing one, test it, and open its editor.
 
-Each agent's editor is organized in nine tabs at the top: **Agent**, **Workflow**, **Knowledge Base**, **Conversation**, **Analytics**, **Tools**, **Call Action**, **Website widget**, and **Advanced**. This page explains how to create an agent and what you can do in each tab.
+## What is an agent
 
-<Frame caption="Video: a quick tour of the nine tabs of the agent editor.">
+An agent is an AI assistant that talks with your customers for you. You decide what it says, which voice and language it uses, what information it knows, and what it can do, such as booking an appointment or transferring a call.
+
+<Frame caption="Video: a quick tour of the nine tabs of the editor of a Premium Voice agent.">
   <video autoPlay muted loop playsInline src="/images/ai-agents-tour.mp4" />
 </Frame>
 
-Everything starts on the AI Agents page, where each row is one of your agents:
+## The four types of agents
 
-<Frame caption="Screenshot: the AI Agents page. Each row is one agent, with quick actions on the right.">
-  <img
-    src="/images/agentesia1.png"
-    alt="The AI Agents page in Callin.io with the Create Agent button, the search bar, the Direction and Sort filters, and the list of agents." />
-</Frame>
+You choose the type when you create the agent:
+
+- **Premium Voice** — natural Callin.io voices, ready to deploy in minutes. This is the default and the right choice for most voice agents.
+- **Ultra-low latency** — near-instant responses for smooth, live conversations. These agents have their own editor tabs and are the only ones that can join a squad. In the agents list they show the **Enhanced** label.
+- **WhatsApp** — replies to customers by chat, directly inside WhatsApp. It doesn't make or answer calls.
+- **Custom Stack** *(Alpha)* — a voice agent where you choose the AI model, the voice, and the speech-to-text separately, and see the estimated cost and latency.
+
+| | Premium Voice | Ultra-low latency | WhatsApp | Custom Stack |
+|---|---|---|---|---|
+| Channel | Phone calls and website widget | Phone calls | WhatsApp chat | Phone calls and website widget |
+| Editor tabs | Nine | Eight | Five | Nine |
+| **Workflow** tab | Yes | No | No | Yes |
+| **Website widget** tab | Yes | No | No | Yes |
+| **Goals** tab | No | Yes | No | No |
+| Choose the AI model | Yes | No | Yes, between two models | Yes |
+| Can join a **Squad** | No | Yes | No | No |
+| How to test it | **Test Call** and **Test AI agent** | **Test AI agent** | Write to its WhatsApp number | **Test Call** and **Test AI agent** |
+| Number it uses | Phone number | Phone number | Connected WhatsApp number | Phone number |
+
+<Tip>
+  Not sure which one to choose? For calls, start with **Premium Voice**. For chats in WhatsApp, choose **WhatsApp**.
+</Tip>
+
+### Create a new agent
+
+Click **Create Agent** at the top right. A short assistant guides you: you start from scratch or from a template, name the agent, and choose its type. See [Create an agent](/Create-AI-Agent/Create-Agent).
+
+## Where to find each setting
+
+Each agent's editor is organized in tabs at the top. For **Premium Voice** and **Custom Stack** agents, each tab is explained here:
+
+| Tab | What you do there | Page |
+|---|---|---|
+| **Agent** | Set the prompt, greeting, voice, language, AI model, and call direction | [Agent settings](/Create-AI-Agent/Agent-Settings#agent) |
+| **Workflow** | Build the path the call follows | [Workflow](/Create-AI-Agent/Agent-Workflow) |
+| **Knowledge Base** | Choose the documents the agent can use to answer | [Agent settings](/Create-AI-Agent/Agent-Settings#knowledge-base) |
+| **Conversation** | Review the agent's calls | [Agent settings](/Create-AI-Agent/Agent-Settings#conversation) |
+| **Analytics** | See how the agent is performing | [Agent settings](/Create-AI-Agent/Agent-Settings#analytics) |
+| **Tools** | Decide what the agent can do during a call | [Agent tools and call actions](/Create-AI-Agent/Agent-Tools-And-Call-Actions#tools) |
+| **Call Action** | Turn on bookings, emails, tickets, and data capture | [Agent tools and call actions](/Create-AI-Agent/Agent-Tools-And-Call-Actions#call-action) |
+| **Website widget** | Publish the agent on your website | [Website widget](/Create-AI-Agent/Website-Widget) |
+| **Advanced** | Fine-tune audio, silences, privacy, and telephony | [Agent settings](/Create-AI-Agent/Agent-Settings#advanced) |
+
+The other two types have their own editor: see [Ultra-low latency agents](/Create-AI-Agent/Ultra-Low-Latency-Agents) and [WhatsApp agents](/Create-AI-Agent/WhatsApp-Agents).
 
 ### The agents list
 
 Every agent in your account appears as a row with its name, the phone number assigned to it (or *No phone number assigned*), its call direction, its language, and the date it was created.
+
+<Frame caption="Screenshot: the AI Agents page. Each row is one agent, with quick actions on the right.">
+  <img
+    src="/images/agentesia1.png"
+    alt="The AI Agents page in Callin.io with the Create Agent button, the search bar, the Direction and Sort filters, and five example agents: three voice agents, one with the Enhanced label, and one with the WhatsApp label and the Assign WhatsApp number link." />
+</Frame>
 
 - **Search agents…** — find an agent by name.
 - **Direction** — show only **Inbound**, **Outbound**, or **Both** agents.
@@ -36,61 +83,14 @@ On the right of each row you have three quick actions:
 - **Test AI agent** — talk to the agent from your browser.
 - **More options** (⋮) — **Copy ID**, **Clone**, **Edit**, **Assign Number**, **View events calendar**, and **Delete**.
 
+The actions depend on the type of agent:
+
+- **Ultra-low latency** agents show the **Enhanced** label and don't have **Test Call**.
+- **WhatsApp** agents show the **WhatsApp** label. Instead of the test buttons, their row has **Assign WhatsApp number**. Their ⋮ menu only has **Copy ID**, **Edit**, the options to manage the WhatsApp number, and **Delete**.
+
 <Tip>
   Use **Clone** to try changes on a copy before touching an agent that's already taking real calls.
 </Tip>
-
-### Create a new agent
-
-Click **Create Agent** at the top right. Callin.io asks how you want to start.
-
-<Frame caption="Screenshot: choose how to start your new agent.">
-  <img
-    src="/images/ai-agents-new-agent.png"
-    alt="The New Agent screen with three options: Start from Scratch, Browse our Templates, and Predefined Templates." />
-</Frame>
-
-**Start from Scratch** builds an agent with a basic prompt and greeting that you then shape in the editor. Choose it when you already know what the agent should do. You only need to enter the **Agent Name** (up to 50 characters) and choose the **Agent stack**.
-
-**Browse our Templates** starts from a ready-made agent designed for a specific business and use case. It's the fastest way to get a working first version:
-
-<Steps>
-  <Step>
-    **Industry** — pick the one that best describes your business: Retail & E-commerce, Healthcare & Medical, Finance & Banking, Real Estate, Education & Training, Hospitality & Travel, Automotive, Professional Services, Technology & Software, Government & Public, Food & Beverage, Manufacturing, Fitness & Wellness, Legal Services, Non-Profit, or Media & Entertainment.
-  </Step>
-  <Step>
-    **Use case** — choose what the agent will help with. The options depend on the industry. For example, Healthcare & Medical offers Customer Support, Appointment Scheduling, Patient Intake, Insurance Verification, Prescription Reminders, and more.
-  </Step>
-  <Step>
-    **Complete your agent** — enter the **Agent Name**, choose the **Agent stack**, and fill in:
-    - **Website** *(optional)* — your website address. Callin.io only reads publicly available information from it to personalize the agent.
-    - **Main Goal** — in up to 300 characters, what the agent should achieve on each call.
-  </Step>
-</Steps>
-
-<Frame caption="Video: Browse our Templates → industry → use case → Complete your agent.">
-  <video autoPlay muted loop playsInline src="/images/ai-agents-create.mp4" />
-</Frame>
-
-<Tip>
-  Write the **Main Goal** as one clear outcome, for example "Book, confirm, or reschedule patient appointments and answer questions about opening hours." The clearer the goal, the better the first version of the prompt.
-</Tip>
-
-**Predefined Templates** *(Beta)* uses templates created by your own organization, so every new agent starts with your company's standard setup. Each card shows the template's name, a short description, and how many fields it pre-fills (for example *Agent Name*, *Prompt*, *Greeting Message*, *Direction*). Select one, review the **Agent Name**, choose the **Agent stack**, and click **Create Agent**. If your organization hasn't created any templates yet, this list is empty.
-
-### Choose the agent stack
-
-The **Agent stack** decides which voice and AI technology powers the agent:
-
-- **Premium Voice** — natural Callin.io voices, ready to deploy in minutes. This is the default and the right choice for most agents.
-- **Custom Stack** *(Alpha)* — bring your own LLM, TTS, and STT for full control over each part of the voice pipeline.
-- **Ultra-low latency** — near-instant responses for smooth, live conversations. These agents have their own editor tabs and are the only ones that can join a squad. See [Ultra-low latency agents](/Create-AI-Agent/Ultra-Low-Latency-Agents).
-
-Click **Create Agent** to finish. The agent opens directly in its editor, on the **Agent** tab.
-
-<Warning>
-  The sections below describe an agent created with the **Premium Voice** stack. Agents on other stacks may show different options. For agents created with **Ultra-low latency**, see [Ultra-low latency agents](/Create-AI-Agent/Ultra-Low-Latency-Agents).
-</Warning>
 
 ### Saving your changes
 
@@ -115,900 +115,31 @@ Use the buttons at the top right of the editor to test without leaving the page:
 - **Test AI agent** — lets you talk to the agent from your browser.
 - **Console** — opens the developer console.
 
+WhatsApp agents don't have **Test Call** or **Test AI agent**. To test one, assign it a number and write to that number from WhatsApp. See [WhatsApp agents](/Create-AI-Agent/WhatsApp-Agents#test-the-agent).
+
 <Tip>
   Walk through the tabs in order the first time, and test after every important change. A good setup must sound right on a real call, not just look right in the editor.
 </Tip>
 
-## Section 1: Agent
+## Custom Stack
 
-The **Agent** tab is where you define the core identity and behavior of your assistant: what it says, which voice and language it uses, which AI model powers it, and whether it answers incoming calls, makes outgoing ones, or both.
+**Custom Stack** *(Alpha)* gives you full control over each part of a voice agent: you choose the AI model (**LLM**), the voice (**TTS**), and the speech-to-text (**STT**) separately. You pick each one from a list inside Callin.io.
 
-<Frame caption="Screenshot: the Agent tab, where you set the prompt, voice, language, model, and call direction.">
+Its editor has the same nine tabs as Premium Voice. What changes is the **Agent** tab:
+
+<Frame caption="Screenshot: the Agent tab of a Custom Stack agent, with the Estimated stack cost block at the top.">
   <img
-    src="/images/agentesia2.png"
-    alt="The Agent tab showing the Conversation Prompt editor on the left and the Voice, Language, AI Intelligence (LLM), and Call Direction panels on the right." />
+    src="/images/custom-stack-agent.png"
+    alt="The Agent tab of a Custom Stack agent. At the top, Estimated stack cost shows about 0.16 dollars per minute and 1,100 ms, split into Hosting, Transcriber, Model, and Voice, with the presets Balanced, High Intelligence, Ultra Fast, and Cost Saver. Below, the prompt, and on the right Voice, Language, and Speech-to-text (STT)." />
 </Frame>
 
-### Conversation Prompt
+- **Estimated stack cost** — the estimated cost per minute and the estimated latency (how long the agent takes to respond) of your combination. The cost adds up hosting, speech-to-text, model, and voice. A new agent starts at about **\$0.16/min** and **1,100 ms**. Long prompts and many tools can increase the real cost of the model.
+- **Presets** — ready-made combinations: **Balanced** (the one a new agent starts with), **High Intelligence**, **Ultra Fast**, and **Cost Saver**.
+- **Speech-to-text (STT)** — how the agent transcribes what the caller says. Each option in the list shows its price and latency.
+- **AI model** — chosen from a longer list than in Premium Voice, also with price and latency.
 
-The **Conversation Prompt** is the main set of instructions your agent follows during a call: the goals it must achieve and the guardrails it must respect to stay on-brand and compliant. Think of it as the agent's playbook.
-
-A new agent starts with a template organized in three sections you should adapt:
-
-- **Personality** — who the agent is and the role it plays.
-- **Environment** — the context it operates in (support call, appointment booking, reception, and so on).
-- **Tone** — how it should sound (calm, friendly, professional, brief).
-
-After those three, add operational rules that guide the agent's decisions during the call. Some that work well for most setups:
-
-- Ask only one clarifying question at a time.
-- Always move the user toward the next useful step.
-- Use the knowledge base for reference answers.
-- Keep responses short unless the user asks for detail.
-- Don't invent answers. If the information is unclear, say so.
-
-<Tip>
-  Write the prompt as if you were briefing a new employee on their first day. Operational and clear, not decorative.
-</Tip>
-
-### Add Variables and Dynamic Variables
-
-The **Add Variables** button below the prompt editor (and below the greeting) inserts placeholders that are replaced with real values during the call. The menu has two groups:
-
-- **System Variables** — values Callin.io fills in automatically: `system__agent_id`, `system__called_number`, `system__time_utc`, `system__time`, `system__timezone`, and `system__call_id`. **Ultra-low latency** agents only have `system__time` and `system__timezone`.
-- **Custom Variables** — your own variables, such as `agent_name`. Click **New Variable** to create one.
-
-Variables appear as chips below the editor and in the **Dynamic Variables** panel at the bottom of the tab, where you set their value. For example, `{{agent_name}}` is set to the agent's name by default.
-
-This is the right approach when you want to reuse the same agent for different brands, locations, or services without rewriting the prompt every time.
-
-### Time zone
-
-Next to **Add Variables** there's a time zone selector (for example, **Rome (GMT+1)**), with a search box to find any city. This is the time reference the agent uses when it talks about *today*, *tomorrow*, *this afternoon*, or any specific time during the call.
-
-Always set it to the real time zone of the business the agent represents. A wrong time zone leads to wrong appointment times.
-
-### Default personality
-
-The gear icon next to the time zone opens the **Default personality** toggle. It's off by default. When you turn it on, Callin.io adds a set of general guidelines to the prompt, for example: don't repeat who you are unless asked, give helpful and informative answers, ask clarifying questions when needed, and be polite, professional, clear, and concise.
-
-Turn it on if your prompt is short and you want these good practices added for you. If your prompt already covers them, leave it off.
-
-### Greeting Message
-
-The **Greeting Message** is the very first thing the agent says when the call starts. A good greeting tells the caller who they're talking to and what kind of help is available, in one short sentence. You can use variables here too, for example `Hi, this is {{agent_name}}—thanks for calling, what can I do for you today?`
-
-A few examples:
-
-- Support: "Hi, I'm the support assistant. Tell me what's going on and I'll help you step by step."
-- Appointments: "Hi, I'm the booking assistant. I can help you schedule, change, or cancel an appointment."
-- Reception: "Hi, thanks for calling. I'm the virtual assistant and I'll help you with your request."
-
-### Allow Interruptions
-
-**Allow Interruptions**, next to the greeting, lets callers interrupt the agent while it's delivering the first message. It's on by default, which feels natural for most support, reception, and customer service flows.
+The **Call Action** tab doesn't have **Smart Opt-Out** or **Issue & Complaint Tracking**.
 
 <Warning>
-  **Common mistake:** Leaving interruptions on when your greeting includes information the caller must hear in full, such as a legal notice or a recording disclaimer. In that case, turn it off.
-</Warning>
-
-### Voice
-
-**Voice** controls how your agent sounds. The voice doesn't change what the agent says, but it heavily affects how callers feel during the call — clarity, trust, and overall impression.
-
-Click the selected voice (marked **Primary**) to open the voice panel:
-
-- **Voice** — click it to open **Select Voice**, which has three tabs:
-  - **Explore** — the catalog of available voices, with a search box and filters by language and gender.
-  - **Cloned** — voices you've cloned in your account.
-  - **Add** — import a voice from ElevenLabs by pasting its VoiceLab share link and giving it a name.
-- **Expressive Mode** — on by default. Lets the agent express speech with audio tags, like an emotion, a speed, or an accent.
-- **Suggested audio tags** — up to 20 tags the voice can use for emotional nuance, such as *Excited*, *Concerned*, *Patient*, *Whispering*, *US accent*, or *Laughing*. Click a tag to add it and describe when the agent should use it, or click **Add** to create your own. The tags are suggestions: the agent can also use tags not listed.
-
-### Add additional voice
-
-Click **Add additional voice** to attach secondary voices, useful when one agent needs to handle several languages or different customer segments. For each one you set:
-
-- **Voice** — the voice to use.
-- **Label** — a unique identifier the model uses to refer to this voice.
-- **Language** — the language for this voice (by default, *Same as agent*).
-- **Description** — when the agent should use this voice, for example "For any Spanish words" or "Whenever Joe is speaking."
-
-Click **Add voice** to save it.
-
-### Common voice settings
-
-The gear icon next to **Voice** opens **Common voice settings**, two audio controls shared by all the agent's voices:
-
-- **TTS output format** — the format of the generated audio: **PCM 8000 Hz**, **PCM 16000 Hz** (*Recommended*), **PCM 22050 Hz**, **PCM 24000 Hz**, **PCM 44100 Hz**, **PCM 48000 Hz**, or **ulaw 8000 Hz** (*Telephony*). PCM 16000 Hz is a good balance between audio quality and processing speed.
-- **Optimize streaming latency** — a scale from **0** to **4** (default **3**). Higher values make the agent start speaking faster, at a slight cost in audio quality.
-
-### Language
-
-**Language** sets the agent's default language (marked **Default**). Click it to choose another one from the searchable list.
-
-Click **Add Additional Languages** to pick the other languages the agent can switch to during the conversation. The panel has a search box and a **Select all languages** option.
-
-Only enable the languages you actually need. Adding extra languages "just in case" tends to make behavior less predictable. To switch languages automatically, the **Language Switching** system tool must also be on (see **Section 6: Tools**).
-
-### AI Intelligence (LLM)
-
-**AI Intelligence (LLM)** is the language model that powers the agent. The **LLM** (Large Language Model) is what understands the caller, follows the rules in your prompt, uses the knowledge base, and generates each response.
-
-Click the selected model to open the **LLM** panel, and click it again to see the list. Each model shows a short description and its approximate latency, like *~179ms*. The models available include **GPT-OSS 120B**, **GLM-4.5 Air**, **GPT-4.1 Nano**, **GPT-5 Nano**, **Gemini 2.5 Flash Lite**, and **Gemini 2.5 Flash** (the default).
-
-The model directly affects three things:
-
-- How well the agent understands what the caller means.
-- How fast it answers.
-- How consistent it stays across long conversations.
-
-For appointment-focused agents and scheduling flows, **Gemini 2.5** is a solid practical choice.
-
-### Thinking Budget and Temperature
-
-The **LLM** panel also includes two settings:
-
-- **Thinking Budget** — controls how many internal reasoning tokens the model can use before responding. Off by default. More reasoning can improve complex answers but adds latency, so test it on real calls.
-- **Temperature** — controls how creative or deterministic the responses are (default **0.5**). Lower values make the agent more focused and predictable; higher values make it more creative and less predictable.
-
-For support, appointments, and operational agents, keep temperature low. Save higher temperatures for creative or exploratory use cases.
-
-### Call Direction
-
-**Call Direction** decides how the agent participates in the calling flow:
-
-- **Outbound** — the agent makes outgoing calls (campaigns, reminders, confirmations, follow-ups). This is the default for a new agent.
-- **Inbound** — the agent answers incoming calls (support, reception, customer service).
-- **Both** — the same agent works for incoming and outgoing calls.
-
-<Note>
-  **Ultra-low latency** (Enhanced) agents don’t have the **Call Direction** setting. See [Ultra-low latency agents](/Create-AI-Agent/Ultra-Low-Latency-Agents).
-</Note>
-
-<Warning>
-  **Common mistake:** Leaving a new agent on **Outbound** when it should answer calls. An outbound agent doesn’t answer incoming calls, even with a number assigned. Set it to **Inbound** or **Both**.
-</Warning>
-
-## Section 2: Workflow
-
-The **Workflow** tab is where you decide how the conversation moves. While the **Agent** tab defines who the assistant is, **Workflow** defines the path the call follows: branches based on what the caller wants, transfers, tool calls, and clean endings.
-
-You build it on a visual canvas by placing nodes and connecting them. Use the buttons at the top left to zoom in, zoom out, and fit the whole flow on screen, and the buttons at the top right to go full screen or delete the workflow.
-
-<Frame caption="Screenshot: a workflow with two routes from Start. The panel on the right shows what's still missing and the settings of the selected node.">
-  <img
-    src="/images/agentesia3.png"
-    alt="The Workflow tab with a Start node connected to a Subagent and a phone number Transfer node, an End node, the Complete your workflow setup panel, and the Subagent settings on the right." />
-</Frame>
-
-### What you can build here
-
-From a single starting point, you can:
-
-- Create multiple routes inside the same conversation.
-- Send the call to a **Subagent** for a specialized stage.
-- Transfer the call to another agent.
-- Transfer the call to a phone number.
-- Run a tool that already exists.
-- End the conversation with an **End** node.
-- Control which route applies using **LLM conditions**.
-
-### Adding nodes
-
-To add a node, drag a connection from an existing node (for example, from the bottom of **Start**) and drop it on an empty part of the canvas. You can also click the **+** button below a selected node. A menu opens with the node types: **Subagent**, **Agent transfer**, **Phone number transfer**, **Tool**, and **End**.
-
-The new node appears connected to the previous one, and its settings open in the panel on the right.
-
-<Frame caption="Video: build a workflow with two routes from Start: a Subagent that books appointments and then ends the call, and a transfer to a phone number.">
-  <video autoPlay muted loop playsInline src="/images/ai-agents-workflow.mp4" />
-</Frame>
-
-### Start
-
-**Start** is the entry point. Every conversation begins here. The node doesn't speak or act — it just launches the route and sends the call to the next node.
-
-The side panel for **Start** has two tabs:
-
-- **Overview** — explains its role.
-- **Edges** — lists every outgoing route from **Start**, with its label and destination.
-
-### Transitions and LLM conditions
-
-A transition is the line that connects one node to the next. Click its label (at first, *Configure condition*) to open its settings. The **Forward** tab defines the transition:
-
-- **Transition type** — **LLM Condition** (the model decides when to take this route), **None**, or **Expression** (not yet editable in this panel).
-- **Label** — the name shown on the canvas.
-- **LLM condition** — a short text that tells the model when this route should apply.
-
-Examples of conditions:
-
-- "Use this route when the user needs technical help with the platform."
-- "Use this route when the user asks to speak with a person."
-- "Use this route when the issue is fully resolved and the conversation should end."
-
-### Complete your workflow setup
-
-The **Complete your workflow setup** panel lists exactly what's missing before the workflow can be saved. Each item shows the node or edge to fix and what it needs. Until the list is empty, **Save** stays disabled.
-
-Common items it flags:
-
-- An **Agent transfer** node without a target agent.
-- A **Phone number transfer** node without a destination type.
-- A **Tool** node without a tool selected.
-- A transition with no LLM condition text.
-
-### Subagent
-
-A **Subagent** is a specialized stage inside the same workflow. Use it when one part of the conversation needs its own goal, voice, model, or behavior, different from the main agent. Give it a name at the top of the panel, then configure its tabs:
-
-- **General** — **Conversation Goal** (instructions that extend the main prompt for this stage), **Override prompt** (to replace the main prompt instead of extending it), **Voice**, **LLM**, **Eagerness**, and **Spelling patience**.
-- **Knowledge Base** — **Inherit knowledge base** is on by default. Turn it off to use a different one.
-- **Tools** — **Inherit custom tools** is on by default. Use **Add Tool** to attach specific tools.
-- **Edges** — the routes that leave this node.
-
-Tools themselves are not created here. They're created in the global **Tools** section and only selected or inherited from inside the workflow.
-
-### Tool node
-
-The **Tool** node (shown as **Tool dispatch** in the side panel) sends the conversation to a stage where the agent uses an existing tool. Use **Add Tool** in its **Tools** tab to select at least one. This node doesn't create new tools — it just points the workflow to tools that already exist.
-
-### Agent transfer
-
-**Agent transfer** hands the conversation over to another agent in your account. Use it when the call should move to an assistant specialized in another task, language, or workflow.
-
-You can configure:
-
-- **Agent** — the target agent.
-- **Delay (ms)** — how long to wait before the transfer, in milliseconds.
-- **Transfer message** — an optional message the agent says during the transfer.
-- **Enable first message** — whether the target agent plays its greeting after the transfer.
-
-Examples of transfer messages:
-
-- "I'm going to transfer you to the right agent for this request."
-- "I'll connect you with the assistant specialized in this type of question."
-
-### Phone number transfer
-
-**Phone number transfer** sends the call out to a phone number. Use it when the conversation has to leave the agent and continue on a specific phone line.
-
-The **Destination type** can be:
-
-- **Phone number** — a fixed number, ideal for reception, a sales line, or a dedicated support line.
-- **Phone (dynamic variable)** — the destination comes from a dynamic variable decided at runtime.
-
-### End
-
-The **End** node closes the conversation: the call ends when this node is reached. Use it when:
-
-- The issue is fully resolved.
-- A branch should close cleanly.
-- A stage is complete and shouldn't continue.
-
-### Duplicate and delete
-
-When you select a node, two icons appear next to it to duplicate or delete it. **Duplicate** is handy for building similar branches faster. Before deleting, check the transitions connected to that node so you don't break a live route.
-
-### Global settings
-
-When no node is selected, the right panel shows **Global settings**. **Prevent infinite loops** stops the workflow from continuously transitioning in a loop when all conditions are true.
-
-To disable a workflow without deleting it, disconnect the **Start** node. Without a connected start, the flow has no entry point and won't run.
-
-<Warning>
-  **Common mistake:** A workflow that looks complete on the canvas can still fail in practice. Test every route with a real conversation before publishing.
-</Warning>
-
-## Section 3: Knowledge Base
-
-The **Knowledge Base** tab gives your agent extra background information to answer questions. It's best for large or detailed content — like manuals, FAQs, or policies — that doesn't fit in the main prompt.
-
-<Frame caption="Screenshot: the Knowledge Base tab. Add the documents this agent can use to answer questions.">
-  <img
-    src="/images/agentesia4.png"
-    alt="The Knowledge Base tab of an agent with the Add Document button and the list of documents the agent can use." />
-</Frame>
-
-### What this tab is for
-
-This tab connects documents from your global Knowledge Base to a specific agent. It does **not** create content — that's done in the Knowledge Base manager.
-
-Quick access:
-
-- [Open the Knowledge Base manager](https://app.callin.io/knowledge-base)
-
-A useful way to think about it:
-
-- The **prompt** defines how the agent should behave.
-- The **knowledge base** defines the reference content the agent can pull from when answering.
-
-### When to use a knowledge base
-
-Use it when the content is:
-
-- Long (manuals, policies, internal documentation).
-- Frequently updated.
-- Already published as articles or pages.
-- Better kept separate from the prompt for easier maintenance.
-
-Typical sources: FAQs, product guides, support articles, policy documents, internal references.
-
-### Supported content sources
-
-The Knowledge Base manager organizes content in two types of sources:
-
-- **Files** — uploaded documents.
-- **Web** — published pages or online documentation.
-
-### What you see when a base is linked
-
-The tab lists every document the agent can use. If there are none yet, it shows *No documents added*.
-
-### Main actions
-
-Click **Add Document** to open the document picker:
-
-- Use the search box to find a document from your Knowledge Base and select it to make it available to this agent.
-- If the document doesn't exist yet, click **Add Document** at the bottom of the picker. It takes you to the Knowledge Base manager, where you can create it.
-
-### Select Knowledge Base panel
-
-In the Knowledge Base manager you can switch between **Files** and **Web**, search your content, and use **Create Knowledge base** to organize documents into groups. Once a document is there, it appears in the agent's document picker.
-
-### Recommended flow
-
-The cleanest way to work is to keep creation and selection separate:
-
-<Steps>
-  <Step>
-    Create and organize your documents in the Knowledge Base manager.
-  </Step>
-  <Step>
-    Come back to this tab and add the documents the agent needs.
-  </Step>
-</Steps>
-
-<Tip>
-  Keep behavior rules in the prompt and reference content in the Knowledge Base. That separation makes updates much easier later.
-</Tip>
-
-## Section 4: Conversation
-
-The **Conversation** tab lists every call handled by this agent, incoming and outgoing. It's where you review what happened on each call. It has two sub-tabs: **Conversations** (phone and web calls) and **Google Meet Sessions**.
-
-<Frame caption="Screenshot: the Conversation tab. Search transcripts and filter the agent's calls.">
-  <img
-    src="/images/ai-agents-conversation.png"
-    alt="The Conversation tab with the Conversations and Google Meet Sessions sub-tabs, the transcript search bar, and the filters: Phone Number, Call ID, Squad, Status, Direction, Appointment, Call Transfer, Voicemail, Date Range, Call Duration, Origin, Campaign ID, Sentiment, and Ticket ID." />
-</Frame>
-
-### Search and filters
-
-- **Search transcripts…** — find calls by what was said during the conversation.
-- **Filters** — narrow the list by **Phone Number**, **Call ID**, **Squad**, **Status**, **Direction**, **Appointment**, **Call Transfer**, **Voicemail**, **Date Range**, **Call Duration**, **Origin**, **Campaign ID**, **Sentiment**, or **Ticket ID**.
-
-Until the agent makes or receives its first call, the tab shows *No incoming or outgoing calls yet*.
-
-### Google Meet Sessions
-
-This sub-tab lists the Google Meet meetings the agent has joined (with the **Join Meet** button at the top of the editor). Search by the meeting URL or join code, and filter the list by **Status**. If the agent hasn't joined any meeting, you'll see *No Google Meet sessions found*.
-
-<Tip>
-  After changing the prompt or the workflow, place a few test calls and review them here. Reading the transcripts is the fastest way to spot where the agent goes off track.
-</Tip>
-
-## Section 5: Analytics
-
-The **Analytics** tab shows how this agent is performing, compared with the previous period of the same length.
-
-<Frame caption="Screenshot: the Analytics tab. Choose the time range and how to group the data.">
-  <img
-    src="/images/ai-agents-analytics.png"
-    alt="The Analytics tab titled How this agent is doing, with the Time range and Group by selectors." />
-</Frame>
-
-### Time range and grouping
-
-- **Time range** — **Last 24 hours**, **Last 7 days** (default), **Last 30 days**, **Last 90 days**, or **Custom range**.
-- **Group by** — **Hour**, **4 hours**, **Day**, **Week**, or **Month**.
-
-If there are no calls in the selected period, the tab suggests a wider time range or a test call, and offers a **View conversations** button that takes you to the **Conversation** tab.
-
-## Section 6: Tools
-
-The **Tools** tab decides what your agent can actually *do* during a call beyond having a conversation. While the prompt defines how it talks and the workflow defines how the call moves, tools let the agent take action at the right moment.
-
-The tab has two sub-tabs: **Tools**, for your custom tools and the built-in **System Tools**, and **MCP**, for MCP servers.
-
-<Frame caption="Screenshot: the Tools tab. Attach custom tools on the left and turn system tools on or off on the right.">
-  <img
-    src="/images/agentesia5.png"
-    alt="The Tools tab with the Add Tool button on the left and the System Tools list on the right: Smart Hang-up, Language Switching, Intelligent Listening, Transfer to agent, Transfer to number, Voicemail Intelligence, and Access Property Data." />
-</Frame>
-
-Quick access:
-
-- [Open the global Tools section](https://app.callin.io/tools)
-
-### Custom tools
-
-**Custom tools** are tools your team builds for specific use cases. They're not created inside the agent — first you build them in the global **Tools** section, and then you come back here to attach them.
-
-Typical things a custom tool can do:
-
-- Query an external system.
-- Run an automation.
-- Send or receive data through a **webhook** (a URL your tool calls when something happens).
-- Trigger business-specific logic.
-- Connect the agent to another service.
-
-The **Add Tool** button opens a picker where you can search your tools and select one. If your account has no tools yet, the picker offers **Add Webhook Tool** to create one.
-
-### MCP servers
-
-The **MCP** sub-tab lets you connect MCP (Model Context Protocol) servers to give your agent additional tools and integrations without building them one by one.
-
-<Frame caption="Screenshot: the MCP sub-tab. Connect MCP servers to the agent.">
-  <img
-    src="/images/ai-agents-mcp.png"
-    alt="The MCP sub-tab of the Tools tab with the Add MCP button." />
-</Frame>
-
-Click **Add MCP** to search the MCP servers available in your account and connect one to the agent. If there are none yet, click **Manage MCPs** to set them up.
-
-### System Tools
-
-**System Tools** are built-in tools that handle common call situations without you having to build anything. Each one can be turned on or off. A new agent starts with three of them on — **Smart Hang-up**, **Language Switching**, and **Voicemail Intelligence** — and the counter at the top of the list shows how many are active.
-
-Active tools with extra settings show a gear icon. Every tool's settings panel includes:
-
-- **Description** *(optional)* — explains to the model how and when to use the tool. Leave it blank to use the default optimized prompt.
-- **Disable interruption** — prevents the caller from interrupting while the tool is running.
-
-#### Smart Hang-up
-
-Lets the agent politely end the call once the conversation goal is met or the caller says goodbye. Its description already includes examples of explicit endings ("bye", "that's all", "no thanks") and implicit ones (minimal answers once the caller's needs are met, "I need to go"). This avoids keeping the line open longer than needed.
-
-#### Language Switching
-
-Lets the agent recognize and switch to the caller's preferred language during the call. It only works with the languages you added under **Language** in the **Agent** tab.
-
-#### Intelligent Listening
-
-Keeps the agent quiet when the caller says things like "give me a second" or "hold on", preventing awkward interruptions while they check something.
-
-#### Transfer to agent
-
-Hands the call off to a more specialized AI agent when the caller's request falls outside the current agent's expertise — for example, from a generic assistant to a sales agent.
-
-When you turn it on, its panel includes **Transfer Rules**. Click **Add Rule** to define each one:
-
-- **Agent** — the agent to transfer to.
-- **Condition** — when this transfer should happen.
-- **Delay before transfer (milliseconds)** — how long to wait before transferring.
-- **Transfer message** — the exact phrase spoken before transferring.
-- **Enable First Message** — whether the target agent plays its greeting after the transfer.
-
-#### Transfer to number
-
-Connects the caller with a live team member when a human touch is needed or the caller asks for it — reception, a switchboard, sales, or a specific office.
-
-#### Human Transfer Rules
-
-The **Transfer to number** panel includes **Human Transfer Rules**, where you define the conditions for transferring to human operators. Click **Add Rule** for each one:
-
-- **Destination Type** — a fixed **Phone Number** or a number provided through a dynamic variable.
-- **Phone Number** — the number to transfer to.
-- **Condition** — when this rule should apply.
-
-Use **Remove Rule** to delete one. Use a fixed number when the destination is always the same, and a dynamic variable when it depends on the conversation context.
-
-#### Voicemail Intelligence
-
-Recognizes when a call reaches an automated inbox and acts accordingly. This is critical for outbound agents, where calls often end up at voicemail.
-
-In its settings, **Voicemail Message** *(optional)* decides what happens:
-
-- Leave it blank to end the call immediately when voicemail is detected.
-- Write a message (for example, "Hello, this is an automated call. Please call us back at your convenience. Thank you.") to play it before ending the call.
-
-The gear icon only appears while **Voicemail Intelligence** is on. Click it to open **Edit Voicemail Detection Tool**, where you'll find **Voicemail Message**.
-
-<Warning>
-  **Common mistake:** Writing the voicemail message in the **Conversation Prompt** and leaving **Voicemail Message** empty. The agent hangs up as soon as it detects voicemail and doesn't say the message in your prompt. Write the message in **Voicemail Message**, or turn **Voicemail Intelligence** off if you want the agent to follow your prompt instead.
-</Warning>
-
-#### Access Property Data
-
-Lets the agent use configured HTTPS XML feed URLs with property listings during the conversation. It's designed for real estate agents that need to answer questions about available properties. It's off by default.
-
-#### Description and Disable interruption
-
-As mentioned above, every system tool's panel includes **Description** and **Disable interruption**. Write a description only when you need the tool to behave differently from the default — for example, to tell **Smart Hang-up** not to end the call until a booking is confirmed.
-
-### Choosing the right tools
-
-Don't enable everything. Pick what fits your use case:
-
-- An inbound support agent often uses **Smart Hang-up**, **Language Switching**, and **Intelligent Listening**.
-- An agent that escalates to humans uses **Transfer to number** with clear transfer rules.
-- An outbound agent often uses **Voicemail Intelligence**, **Smart Hang-up**, and **Language Switching**.
-
-<Warning>
-  **Common mistake:** Enabling too many tools at once. It makes behavior harder to predict, harder to test, and harder to maintain.
-</Warning>
-
-## Section 7: Call Action
-
-The **Call Action** tab is where the agent stops being just a voice and starts producing useful outcomes: bookings, follow-up emails, tickets, structured data, and synced records — during and after the call.
-
-<Frame caption="Screenshot: the Call Action tab. Turn on the actions your team will actually use.">
-  <img
-    src="/images/agentesia6.png"
-    alt="The Call Action tab with toggles for Appointment Scheduling, Post-Call Summary Email, Smart Opt-Out, and Issue & Complaint Tracking, the Data Sync webhook field, and the Summary Language selector." />
-</Frame>
-
-Quick access:
-
-- [Set up Google Calendar](https://app.callin.io/actions/google-calendar)
-- [Set up Cal.com](https://app.callin.io/actions/cal)
-
-### Appointment Scheduling
-
-Lets the agent book meetings directly into your calendar during the call. Especially useful for sales, onboarding, and any flow where booking on the spot saves you from chasing the customer afterwards.
-
-When you turn it on, the **Scheduling Configuration** panel asks for a **Scheduling Provider**:
-
-- **Google Calendar** — best when you want to book directly into a connected Google calendar.
-- **Cal.com** — best when your booking operation already runs on Cal.com.
-
-Then select the calendar and the booking template the agent should use. You can create several booking templates per calendar and assign templates from different calendars to different agents.
-
-<Warning>
-  The agent's time zone and the calendar's time zone must match. If they don't, the agent will offer or confirm wrong times.
-</Warning>
-
-### Post-Call Summary Email
-
-Automatically sends the call details to the email addresses you choose as soon as the conversation ends, so owners or teams stay in the loop without manual follow-up.
-
-When you turn it on, the **Post Call Email Configuration** panel opens. Choose a template type:
-
-- **Default template** — fill in **Recipients** (type an address and press Enter or click **Add**), **Subject**, and **Message**.
-- **Custom template** — write the whole email in HTML in **Template body**. Use **Add Variables** to insert call data such as `userName`, `phoneNumber`, `direction`, `agent_name`, `duration`, `extractedDataHtml`, `keyMomentsHtml`, `transcriptHtml`, and `rawDataHtml`. **Format HTML** tidies the code and **Preview Email** shows the result.
-
-You can also set:
-
-- **Email Language** — the language of the email.
-- **Include Call Data** — adds the call data to the email.
-- **Include Extracted Fields** — adds the data captured with *Information Capture* (see below).
-
-Once configured, a gear icon next to the toggle reopens the panel.
-
-### WhatsApp after the call
-
-Sends an approved WhatsApp template when the call ends. First connect WhatsApp in **Integrations → Actions**; until then, the agent shows **Connect in Integrations**.
-
-When you turn it on, the **WhatsApp after the call** panel asks for:
-
-- **Sender** — the WhatsApp number the message is sent from.
-- **Template** — the approved message WhatsApp sends when the call ends.
-- **Recipient** — **The caller** (the person who just called) or **Another number** (a number you type in, in international format, like `+14155552671`).
-- **Template variables** — for each variable, choose **Caller number**, **Caller name**, **Agent name**, **Call summary** or **Custom text**.
-
-See the full guide: [WhatsApp](/integrations/whatsapp).
-
-### Smart Opt-Out
-
-Gives callers a polite way to decline future contact. Important for outbound flows: it keeps your lead lists clean. On its own, it doesn’t make your campaigns compliant with the rules of your country.
-
-### Issue and Complaint Tracking
-
-Detects issues or complaints during the call and automatically creates a ticket, so your team can review, follow up, or escalate it from the **Tickets** section. Turn it on when you want each conversation to be able to create a case worth handling afterwards.
-
-### Data Sync (Post-Call Webhook)
-
-Sends the call details and captured data to another system the moment the call ends. The right choice when you work with a CRM, an automation platform, or any internal tool that needs the data without manual copy-paste.
-
-To set it up, enter the webhook URL that should receive the data, and confirm in advance which system will receive it and how it will process it.
-
-### Summary Language
-
-Sets the language of the conversation summaries. The default, **Auto (infer from conversation)**, writes each summary in the language the call was held in. Pick a fixed language from the searchable list if your team always needs summaries in the same one.
-
-### Information Capture (Data Extraction)
-
-Turns the conversation into structured data — names, dates, preferences, cities, products of interest, contact reasons, and so on.
-
-Click **Add Entity** to define each piece of data to capture. The **Configure Data Extraction** panel asks for:
-
-- **Data Type** — **String**, **Boolean**, **Number**, or **Integer**.
-- **Identifier** — the internal name used to store it.
-- **Description** — exactly what the system should extract. It's passed to the model, so describe in detail how to find it in the transcript.
-- **Enum Values** *(optional)* — a closed list of values the model can choose from. If you don't add any, the model can use any value.
-
-The counter above the button shows how many entities you've defined.
-
-### Capture and Store Contact Data
-
-When this is on, the extracted information gets saved into the contact's profile. Useful when you want to reuse this data on future calls or keep richer records of each contact.
-
-### Call Retry
-
-**Persistence & Connection (Call Retry)** sets up automatic retries when a call reaches voicemail. Mostly used in outbound agents.
-
-<Note>
-  **Call Retry** only runs on voicemail, even though the text in the app also mentions unanswered calls. For busy or unanswered calls, use **Follow-up Calls** in [Campaigns](/Create-AI-Agent/Campaign).
-</Note>
-
-You can configure:
-
-- **Retry Attempts (Retry Count)** — how many times the system should try again before stopping (default **0**, no retries).
-- **Wait Time Between Tries (Retry Delay)** — how many minutes to wait between attempts (default **30**).
-
-<Tip>
-  Only enable the actions that your team will actually use. Each automation you turn on is a small commitment to maintain. Fewer, well-chosen actions beat a long list of half-used ones.
-</Tip>
-
-## Section 8: Website widget
-
-The **Website widget** tab lets you publish your agent on a web page. Visitors can talk to it by voice, by chat, or both, directly from your site, landing page, support page, or client portal.
-
-On the left you set up the widget: the embed snippet, how it behaves, how it looks, and its texts. On the right, the **Preview** shows the widget live, so you see every change as you make it.
-
-<Frame caption="Screenshot: the Website widget tab. Copy the snippet, set up the widget, and check the live Preview on the right.">
-  <img
-    src="/images/agentesia7.png"
-    alt="The Website widget tab showing the Embed snippet with the Copy button and the Published switch, the Layout & behavior options (Widget mode, Conversation mode, Realtime transcript), and the live Preview on the right." />
-</Frame>
-
-Changes aren't applied until you save them. When you change something, a bar appears at the bottom: click **Save** to keep the changes, or **Clear** to discard them.
-
-### Embed snippet
-
-The **Embed snippet** is the code fragment you copy into your site's HTML to make the widget appear. It already includes your agent's ID. The **Copy** button copies it so you can paste it directly.
-
-Where to paste the snippet depends on the widget mode:
-
-- **Inline embed** — paste it exactly where you want the widget to render on the page.
-- **Floating launcher** — paste it near the end of the page body (`<body>`) so it sits as a floating entry point.
-
-The **Published** switch turns the widget on or off on your site. Turn it off to hide the widget without touching your website: the snippet can stay where it is, and the widget comes back when you turn it on again.
-
-<Tip>
-  Use **Published** to take the widget offline for a while, for example during maintenance, instead of removing the snippet from your site.
-</Tip>
-
-### Layout & behavior
-
-This block decides how the widget gets embedded and how visitors interact with it.
-
-#### Widget mode
-
-How the widget appears on your site:
-
-- **Inline embed** — renders the full widget directly inside the page, where you placed the snippet.
-- **Floating launcher** — shows a small orb that opens the widget in a sheet when clicked.
-
-<Frame caption="Screenshot: with Floating launcher, the tab adds Launcher position and Widget variant. The Preview shows the closed launcher.">
-  <img
-    src="/images/website-widget-floating-launcher.png"
-    alt="The Website widget tab with Floating launcher selected, showing Conversation mode, Launcher position set to Bottom right, Realtime transcript, Embed widget theme and Widget variant with Tiny, Compact and Full. The Preview shows the closed launcher with Need help? and Start a call." />
-</Frame>
-
-#### Conversation mode
-
-How visitors can interact:
-
-- **Voice only** — voice interaction only.
-- **Chat only** — text only.
-- **Voice + Chat** — both.
-
-#### Launcher position
-
-Only with **Floating launcher**. Chooses the corner of the page where the floating orb appears: **Bottom right**, **Bottom left**, **Top right**, or **Top left**.
-
-#### Realtime transcript
-
-Shows a live text transcript while the conversation is running. It's available with **Voice only** and **Voice + Chat**. With **Chat only** the option doesn't appear, because the conversation is already written.
-
-### Appearance
-
-Controls the theme, the colors, and the closed button of the widget.
-
-#### Embed widget theme
-
-Controls whether the public widget uses a light or dark look:
-
-- **Match app theme** — follows whatever theme your site uses.
-- **Light** — light mode.
-- **Dark** — dark mode.
-
-Pick the option that fits your site's design. Readability and brand consistency come first.
-
-#### Widget variant
-
-Only with **Floating launcher**. Sets the size of the closed button: **Tiny**, **Compact**, or **Full**.
-
-#### Orb colors
-
-The orb is the animated sphere in the center of the widget. Three colors define it:
-
-- **Orb primary color** and **Orb secondary color** — the main colors of the orb.
-- **Orb depth color** — the darker color that gives the orb its sense of depth.
-
-Type a hex code (for example, `#06B6D4`) or click the color dot to pick one. Use brand colors but keep enough contrast for readability.
-
-<Frame caption="Screenshot: the Appearance block with the theme and the three orb colors, and the first Labels.">
-  <img
-    src="/images/website-widget-appearance.png"
-    alt="The Appearance block with Embed widget theme set to Match app theme and the Orb primary color, Orb secondary color and Orb depth color fields, followed by the Labels block with Header title and Header subtitle." />
-</Frame>
-
-### Labels
-
-The texts on the launcher and in the open panel. Any field you leave empty uses the default text, shown in grey inside the field.
-
-- **Launcher** (only with **Floating launcher**):
-  - **Main label** — the text next to the closed button. By default, *Need help?*
-  - **Start call** — the text of the button that opens the widget. By default, *Start a call*.
-- **Open panel**:
-  - **Header title** — the title at the top of the open widget. By default, *Talk to our AI agent*.
-  - **Header subtitle** — the line below the title. By default, *Ask questions, get answers in real time.*
-
-### Orb labels
-
-The text shown in the center of the orb, depending on the conversation state:
-
-- **Center (idle)** — before the conversation starts. By default, *Call AI agent*.
-- **Center (connecting)** — while the call connects. By default, *Connecting…*
-- **Center (listening)** — while the agent listens. By default, *Listening*.
-- **Center (speaking)** — while the agent speaks. By default, *Talk to interrupt*.
-
-### Text labels
-
-Hints in the message box, and the text on the conversation chips (the short notices that mark when a call or chat starts and ends). Any field you leave empty uses the default:
-
-- **Chat input placeholder (idle)** and **Chat input placeholder (active)** — the hint in the message box before and during a chat.
-- **Call started** and **Chat started**
-- **Call ended** and **Chat ended**
-- **Copy conversation ID**
-- **Start a new call**
-
-<Frame caption="Screenshot: the Orb labels and Text labels blocks. Empty fields use the default text shown in grey.">
-  <img
-    src="/images/website-widget-labels.png"
-    alt="The Orb labels block with Center (connecting), Center (listening) and Center (speaking), and the Text labels block with Chat input placeholder (idle), Chat input placeholder (active), Call started, Chat started, Call ended, Chat ended and Copy conversation ID." />
-</Frame>
-
-### Adapting the widget to your use case
-
-A few combinations that work well:
-
-- **Commercial landing page** — **Inline embed**, light or matched theme, **Voice + Chat**, and a header title and subtitle that invite visitors to ask.
-- **Website support** — **Floating launcher** in a bottom corner, **Chat only** or **Voice + Chat**, **Compact** variant, and help-oriented texts such as *Need help?*
-- **Voice-first experience** — **Inline embed**, **Voice only**, **Realtime transcript** on, and short, direct orb labels.
-
-<Tip>
-  Check the **Preview** before you save, and then the widget on the real page. Sizes, colors, and labels often feel different outside the editor.
-</Tip>
-
-## Section 9: Advanced
-
-The **Advanced** tab is where you fine-tune the agent: how it captures audio, how it handles silence and waiting times, how it manages call data, and how it performs in outbound telephony scenarios.
-
-Most agents work fine without touching anything here. Open this tab when you want more precision, or when something specific isn't quite working.
-
-<Frame caption="Screenshot: the Advanced tab. Most agents work well with the default values.">
-  <img
-    src="/images/agentesia8.png"
-    alt="The Advanced tab showing the Memory block with Remember callers, the Voice & Understanding block with Speech Capture Quality and Priority Keywords, and the Conversation Flow block with Eagerness and Spelling patience." />
-</Frame>
-
-The tab is split into seven blocks: **Memory**, **Voice & Understanding**, **Conversation Flow**, **Background sound**, **Soft timeout**, **Privacy & Data**, and **Telephony Extras**.
-
-### Memory
-
-**Remember callers** saves useful details after each call and uses them the next time the agent recognizes the same person. By default, each person is recognized by the phone number they called from. It's off by default.
-
-<Tip>
-  Turn it on for agents that talk to the same customers often, such as support or appointment agents, so callers don't have to repeat themselves.
-</Tip>
-
-### Voice & Understanding
-
-Adjusts how the agent captures audio and how it prioritizes specific terms.
-
-#### Speech Capture Quality
-
-Sets the audio format used to process speech. Options include **PCM 8000 Hz**, **PCM 16000 Hz** (*Recommended*), **PCM 22050 Hz**, **PCM 24000 Hz**, **PCM 44100 Hz**, **PCM 48000 Hz**, and **ulaw 8000 Hz**.
-
-For most setups, leave it on **PCM 16000 Hz**. It's the best balance between audio quality and processing speed. **ulaw 8000 Hz** is specifically designed for telephony scenarios.
-
-#### Priority Keywords
-
-Lets you list, separated by commas, terms the agent should prioritize when recognizing speech. Useful for brand names, product names, technical terms, acronyms, codes, or unusual surnames the model might otherwise mishear — for example *SolarMax, AcmeCorp, 401k, deductible*.
-
-### Conversation Flow
-
-Controls the rhythm of the agent — how fast it joins in, how patient it is with slow speakers, and when it should hang up after silence.
-
-#### Eagerness
-
-How quickly the agent joins the conversation after the caller stops talking:
-
-- **Patient** — waits longer before responding.
-- **Normal** — balanced (default).
-- **Eager** — responds quickly.
-
-**Normal** works for most cases.
-
-#### Spelling patience
-
-Makes the agent more patient when the caller is slowly spelling something — names, emails, ID numbers — so it doesn't cut them off mid-letter. Options:
-
-- **Auto** — the default, recommended when the agent often collects spelled-out information.
-- **Off** — keeps standard timing.
-
-#### Take turn after silence
-
-How many seconds the agent waits for the caller's reply before speaking again (default **7**). If the caller stays silent for that long, the agent re-engages them. Lower values keep the conversation moving; higher values give the caller more room to think.
-
-#### End conversation after silence
-
-How many seconds of silence before the call ends automatically when the caller stops responding. It helps manage costs and keeps your call logs clean. The default, **-1**, means the call never ends because of silence: it keeps running, and using minutes, until someone hangs up or it reaches **Max conversation duration**.
-
-#### Max conversation duration
-
-The maximum length of a single call, in minutes (default **10**). A safety net to keep calls concise and prevent them from running indefinitely.
-
-<Tip>
-  If you're not sure what to set in the silence and duration fields, leave them at their default and only adjust them after testing real calls.
-</Tip>
-
-### Background sound
-
-Plays a continuous background sound during the conversation, mixed with the agent's voice. Turn on **Enable background sound** and set:
-
-- **Sound** — **Office (Quiet)** (default), **Office (Busy)**, **Restaurant**, **City**, **Typing**, and several **Elevator** options. Use the play button to preview it.
-- **Volume** — the volume of the sound relative to the agent's voice (default **60%**).
-- **Crossfade loop** — smooths the point where the sound loops, to avoid audible pops.
-
-### Soft timeout
-
-Gives the caller immediate audio feedback when the model takes longer than expected to generate a response, so the line never feels dead. Turn on **Enable soft timeout** and set:
-
-- **Timeout duration** — how many seconds to wait for the model's response before playing a message (default **3**).
-- **Use LLM Generated Message** — generates a contextual filler phrase with the model.
-- **Message** — the fallback phrase used if no filler is generated in time (default *"Hhmmmm...yeah."*).
-- **Additional filler messages** — use **Add message** to add phrases for the 2nd, 3rd, and later soft timeouts in the same response, so the agent doesn't repeat itself.
-
-### Privacy & Data
-
-#### Record Calls
-
-On by default. Securely stores the transcripts and audio of every call, so you can review the agent's performance and keep a history of your customer interactions. Turn it off only if it's not compatible with your internal privacy, storage, and compliance policies. Customer calls aren't used to train any AI.
-
-### Telephony Extras
-
-Telephony-specific settings, mostly aimed at improving outbound call performance.
-
-#### Number Rotation
-
-Automatically cycles through your available phone numbers. Helps prevent a single number from being flagged as spam, distributes call volume, and improves deliverability. It requires phone numbers in your account: if there are none, a warning asks you to add them first.
-
-#### Select Phone Numbers and Calls Per Number
-
-When **Number Rotation** is on and your account has numbers, you choose:
-
-- **Select Phone Numbers** — which numbers will rotate. At least one is required.
-- **Calls Per Number** — how many calls to make from one number before switching to the next.
-
-#### State-Based Restriction
-
-Increases answer rates by making the agent dial each contact with a phone number from their own state. Currently it supports US local numbers only — confirm your account has compatible local numbering before enabling it.
-
-<Warning>
-  Only change Advanced settings when you have a clear reason and can test the result with real calls. Random tweaks here usually create new problems instead of solving the old one.
+  Custom Stack is in **Alpha**. If you don't need to choose each part yourself, use **Premium Voice**.
 </Warning>

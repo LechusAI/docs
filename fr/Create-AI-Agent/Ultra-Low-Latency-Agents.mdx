@@ -8,12 +8,12 @@ icon: "bolt"
 
 ## Qu'est-ce qu'un agent à ultra-faible latence
 
-Un agent **Ultra-faible latence** répond presque instantanément : la conversation est fluide et naturelle. C'est l'une des options de **Stack de l'agent** que vous choisissez en créant un agent. Dans la liste des agents, ces agents portent l'étiquette **Amélioré**.
+Un agent **Ultra-faible latence** répond presque instantanément : la conversation est fluide et naturelle. C'est l'un des [quatre types d'agents](/fr/Create-AI-Agent/Create-Agent-Enchanced#les-quatre-types-d’agents) que vous pouvez choisir quand vous en créez un. Dans la liste des agents, ces agents portent l'étiquette **Amélioré**.
 
 Ce sont aussi les seuls agents qui peuvent travailler ensemble dans une [Squad](/fr/Create-AI-Agent/Squads), où ils se transfèrent l'appel.
 
 <Note>
-  Cette page présente ce qui change dans un agent à ultra-faible latence. Pour tout ce que les deux stacks ont en commun, elle renvoie à la page [Agents IA](/fr/Create-AI-Agent/Create-Agent-Enchanced), qui décrit les agents créés avec la stack **Voix premium**.
+  Cette page présente ce qui change dans un agent à ultra-faible latence. Pour tout ce qu'il a en commun avec les agents **Voix premium**, elle renvoie à [Réglages de l'agent](/fr/Create-AI-Agent/Agent-Settings) et à [Outils et actions d'appel](/fr/Create-AI-Agent/Agent-Tools-And-Call-Actions).
 </Note>
 
 ## Ultra-faible latence ou Voix premium
@@ -28,12 +28,13 @@ L'éditeur d'un agent à ultra-faible latence est plus simple. Il compte huit on
 | Choix du modèle d'IA (**Intelligence IA (LLM)**) | Oui | Non |
 | Réglage **Direction d’appel** | Oui | Non |
 | Voix supplémentaires | Oui | Non |
-| Outils système | Sept | Deux : **Raccrochage intelligent** et **Messagerie intelligente** |
+| Invite différente pour les appels entrants et sortants | Non | Oui |
+| Outils système | Six | Trois : **Raccrochage intelligent**, **Transfert vers un numéro** et **Messagerie intelligente** |
 | Numéro de **Secours entrant** | Non | Oui |
 | Peut rejoindre une **Squad** | Non | Oui |
 
 <Tip>
-  Si vous ne trouvez pas un réglage décrit sur la page [Agents IA](/fr/Create-AI-Agent/Create-Agent-Enchanced), vérifiez d'abord la stack de l'agent. Beaucoup de ces réglages n'existent que dans les agents Voix premium.
+  Si vous ne trouvez pas un réglage décrit dans [Réglages de l'agent](/fr/Create-AI-Agent/Agent-Settings), vérifiez d'abord le type d'agent : dans la liste des agents, ceux-ci portent l'étiquette **Amélioré**. Beaucoup de ces réglages n'existent que dans les agents Voix premium.
 </Tip>
 
 ## Créer un agent à ultra-faible latence
@@ -43,13 +44,13 @@ L'éditeur d'un agent à ultra-faible latence est plus simple. Il compte huit on
     Allez dans **Agents IA** et cliquez sur **Créer un agent**.
   </Step>
   <Step>
-    Choisissez comment commencer (de zéro, à partir d'un modèle ou d'un des modèles de votre organisation), comme expliqué dans [Créer un nouvel agent](/fr/Create-AI-Agent/Create-Agent-Enchanced#créer-un-nouvel-agent).
+    Choisissez comment commencer : **Partir de zéro**, **Parcourir les modèles** ou **Vos modèles**. Donnez ensuite un nom à l'agent et cliquez sur **Continuer**. Voir [Créer un agent](/fr/Create-AI-Agent/Create-Agent).
   </Step>
   <Step>
-    Dans **Stack de l'agent**, sélectionnez **Ultra-faible latence**.
+    À la dernière étape, sélectionnez **Ultra-faible latence**.
   </Step>
   <Step>
-    Cliquez sur **Créer un agent**. L'agent s'ouvre dans son éditeur, sur l'onglet **Agent**.
+    Cliquez sur **Créer l’agent**. L'agent s'ouvre dans son éditeur, sur l'onglet **Agent**.
   </Step>
 </Steps>
 
@@ -62,51 +63,63 @@ L'onglet **Agent** regroupe ce que dit l'agent et la façon dont il parle.
 <Frame caption="Capture d'écran : l'onglet Agent d'un agent à ultra-faible latence.">
   <img
     src="/images/ultra-low-latency-agent.png"
-    alt="L'onglet Agent avec l'éditeur de l'Invite de conversation et le fuseau horaire à gauche, et les panneaux Voix et Langue à droite." />
+    alt="L'onglet Agent avec l'éditeur de l'Invite de conversation, ses versions Par défaut, Entrant et Sortant et le fuseau horaire à gauche, et les panneaux Voix et Langue à droite." />
 </Frame>
 
 - **Invite de conversation** — les instructions de l'agent : ses objectifs et les règles qu'il doit suivre. Sous l'éditeur, **Ajouter des variables** insère des variables et le menu de droite définit le fuseau horaire de l'agent.
+- **Par défaut**, **Entrant** et **Sortant** — les versions de l'invite. Voir [Invites pour les appels entrants et sortants](#invites-pour-les-appels-entrants-et-sortants).
 - **Message d’accueil** — les tout premiers mots de l'agent.
 - **Variables dynamiques** — des espaces réservés comme `{{agent_name}}`, remplacés par de vraies valeurs pendant l'appel.
 - **Voix** — la voix de l'agent. Cliquez dessus pour choisir une autre voix et régler la **Vitesse** et le **Volume**.
 - **Langue** — la langue par défaut. Utilisez **Ajouter des langues** pour que l'agent puisse changer de langue en cours de conversation.
 
-L'invite, l'accueil et les variables fonctionnent comme expliqué dans [Section 1 : Agent](/fr/Create-AI-Agent/Create-Agent-Enchanced#section-1-%3A-agent).
+L'invite, l'accueil et les variables fonctionnent comme expliqué dans [Réglages de l'agent](/fr/Create-AI-Agent/Agent-Settings#agent).
 
 <Note>
   Cet onglet n'a pas de réglage **Direction d’appel**. La liste des agents affiche ces agents comme **Entrant & Sortant**.
 </Note>
 
+### Invites pour les appels entrants et sortants
+
+Les boutons au-dessus de l'invite permettent à l'agent de suivre des instructions différentes selon l'appel :
+
+- **Par défaut** — utilisée pour les appels du widget et les appels de test, et pour tout appel téléphonique que vous n'avez pas personnalisé.
+- **Entrant** — utilisée quand l'agent répond à un appel.
+- **Sortant** — utilisée quand l'agent passe un appel.
+
+**Entrant** et **Sortant** sont au départ identiques à **Par défaut**. Modifiez l'une d'elles seulement si vous voulez que l'agent dise autre chose pendant ces appels.
+
 ## Base de connaissances, Conversation et Analyses
 
 Ces trois onglets fonctionnent comme dans un agent Voix premium :
 
-- **Base de connaissances** — les documents que l'agent peut utiliser pour répondre. Voir [Section 3 : Base de connaissances](/fr/Create-AI-Agent/Create-Agent-Enchanced#section-3-%3A-base-de-connaissances).
-- **Conversation** — les appels de l'agent, avec des filtres. Le filtre **Squad** retrouve les appels traités par une squad. Voir [Section 4 : Conversation](/fr/Create-AI-Agent/Create-Agent-Enchanced#section-4-%3A-conversation).
-- **Analyses** — les résultats de l'agent sur une période. Voir [Section 5 : Analyses](/fr/Create-AI-Agent/Create-Agent-Enchanced#section-5-%3A-analyses).
+- **Base de connaissances** — les documents que l'agent peut utiliser pour répondre. Voir [Base de connaissances](/fr/Create-AI-Agent/Agent-Settings#base-de-connaissances).
+- **Conversation** — les appels de l'agent, avec des filtres. Le filtre **Squad** retrouve les appels traités par une squad. Voir [Conversation](/fr/Create-AI-Agent/Agent-Settings#conversation).
+- **Analyses** — les résultats de l'agent sur une période. Voir [Analyses](/fr/Create-AI-Agent/Agent-Settings#analyses).
 
 ## Outils
 
 L'onglet **Outils** comporte deux parties :
 
-- **Outils** et **MCP** — cliquez sur **Ajouter un outil** pour ajouter vos propres outils, ou connectez des serveurs MCP. Voir [Section 6 : Outils](/fr/Create-AI-Agent/Create-Agent-Enchanced#section-6-%3A-outils).
-- **Outils système** — il n'y en a que deux : [Raccrochage intelligent](/fr/Create-AI-Agent/Create-Agent-Enchanced#raccrochage-intelligent) et [Messagerie intelligente](/fr/Create-AI-Agent/Create-Agent-Enchanced#messagerie-intelligente). L'icône en forme d'engrenage à côté de chacun ouvre ses réglages.
+- **Outils** et **MCP** — cliquez sur **Ajouter un outil** pour ajouter vos propres outils, ou connectez des serveurs MCP. Voir [Outils](/fr/Create-AI-Agent/Agent-Tools-And-Call-Actions#outils).
+- **Outils système** — il y en a trois : [Raccrochage intelligent](/fr/Create-AI-Agent/Agent-Tools-And-Call-Actions#raccrochage-intelligent), [Transfert vers un numéro](/fr/Create-AI-Agent/Agent-Tools-And-Call-Actions#transfert-vers-un-numéro) et [Messagerie intelligente](/fr/Create-AI-Agent/Agent-Tools-And-Call-Actions#messagerie-intelligente). **Transfert vers un numéro** est désactivé par défaut ; les deux autres sont activés. L'icône en forme d'engrenage à côté d'un outil activé ouvre ses réglages.
 
-<Frame caption="Capture d'écran : l'onglet Outils. Les agents à ultra-faible latence ont deux outils système.">
+<Frame caption="Capture d'écran : l'onglet Outils. Les agents à ultra-faible latence ont trois outils système.">
   <img
     src="/images/ultra-low-latency-tools.png"
-    alt="L'onglet Outils avec les boutons Outils et MCP, le bouton Ajouter un outil et la liste des Outils système avec Raccrochage intelligent et Messagerie intelligente." />
+    alt="L'onglet Outils avec les boutons Outils et MCP, le bouton Ajouter un outil et la liste des Outils système avec Raccrochage intelligent, Transfert vers un numéro et Messagerie intelligente." />
 </Frame>
 
 <Note>
-  **Transfert vers un agent** et **Transfert vers un numéro** ne figurent pas dans cette liste. Pour passer l'appel à un autre agent, utilisez une [Squad](/fr/Create-AI-Agent/Squads).
+  **Transfert vers un agent** ne figure pas dans cette liste. Pour passer l'appel à un autre agent, utilisez une [Squad](/fr/Create-AI-Agent/Squads).
 </Note>
 
 ## Action d’appel
 
-L'onglet **Action d’appel** propose quatre actions :
+L'onglet **Action d’appel** propose cinq actions :
 
 - **E-mail récapitulatif post-appel** — envoie les détails de l'appel aux adresses e-mail de votre choix à la fin de l'appel.
+- **WhatsApp après l'appel** — envoie un modèle WhatsApp approuvé à la fin de l'appel. Voir [WhatsApp](/fr/integrations/whatsapp).
 - **Synchronisation des données (webhook post-appel)** — envoie les détails de l'appel et les données collectées à un autre système, comme un CRM. Saisissez l'URL du webhook.
 - **Capture d'informations (extraction de données)** — cliquez sur **Ajouter une entité** pour chaque donnée que l'agent doit repérer et enregistrer, comme des noms ou des dates.
 - **Persistance et connexion (nouvelle tentative d'appel)** — **Tentatives de rappel (nombre)** fixe le nombre de nouvelles tentatives quand l'appel tombe sur la messagerie, et **Délai entre les tentatives (en minutes)** fixe les minutes entre deux tentatives.
@@ -114,10 +127,10 @@ L'onglet **Action d’appel** propose quatre actions :
 <Frame caption="Capture d'écran : l'onglet Action d’appel d'un agent à ultra-faible latence.">
   <img
     src="/images/ultra-low-latency-call-action.png"
-    alt="L'onglet Action d’appel avec l'interrupteur E-mail récapitulatif post-appel, le champ du webhook de Synchronisation des données, le bloc Capture d'informations avec Ajouter une entité et les champs des nouvelles tentatives d'appel." />
+    alt="L'onglet Action d’appel avec les interrupteurs E-mail récapitulatif post-appel et WhatsApp après l'appel, le champ du webhook de Synchronisation des données, le bloc Capture d'informations avec Ajouter une entité et les champs des nouvelles tentatives d'appel." />
 </Frame>
 
-Chacune fonctionne comme expliqué dans [Section 7 : Action d'appel](/fr/Create-AI-Agent/Create-Agent-Enchanced#section-7-%3A-action-d’appel). **Prise de rendez-vous**, **Opt-out intelligent** et **Suivi des problèmes et réclamations** ne sont pas disponibles dans les agents à ultra-faible latence.
+Chacune fonctionne comme expliqué dans [Action d'appel](/fr/Create-AI-Agent/Agent-Tools-And-Call-Actions#action-d’appel). **Prise de rendez-vous**, **Opt-out intelligent** et **Suivi des problèmes et réclamations** ne sont pas disponibles dans les agents à ultra-faible latence.
 
 ## Objectifs
 
@@ -154,7 +167,7 @@ Cliquez sur **Enregistrer** pour conserver vos objectifs.
 
 ## Avancé
 
-L'onglet **Avancé** comporte cinq blocs.
+L'onglet **Avancé** comporte six blocs.
 
 <Frame caption="Capture d'écran : la fin de l'onglet Avancé, avec Confidentialité et données et Secours entrant.">
   <img
@@ -162,6 +175,7 @@ L'onglet **Avancé** comporte cinq blocs.
     alt="L'onglet Avancé avec l'interrupteur Son d'ambiance, l'interrupteur Enregistrer les appels et le bloc Secours entrant avec le champ Numéro de secours." />
 </Frame>
 
+- **Mémoire** — **Se souvenir des appelants** enregistre les informations utiles après chaque appel et les utilise la prochaine fois que l'agent reconnaît la même personne. Désactivé par défaut.
 - **Voix et compréhension** — **Mots-clés prioritaires** : des termes que l'agent doit mieux reconnaître, séparés par des virgules.
 - **Flux de conversation** — **Prendre la parole après le silence** (secondes pendant lesquelles l'agent attend la réponse de l'appelant avant de reprendre la parole), **Terminer la conversation après le silence** (secondes de silence avant la fin de l'appel ; **-1** signifie jamais) et **Durée maximale de conversation** (minutes).
 - **Son d'ambiance** — **Activer le son d'ambiance** diffuse un son continu mélangé à la voix de l'agent.
@@ -182,8 +196,8 @@ Si vous le laissez vide, l'appel se termine alors par une erreur.
 
 ### « Je ne trouve pas l'onglet Workflow (ni Widget de site web) »
 
-**Cause :** L'agent utilise la stack **Ultra-faible latence**, qui n'a pas ces onglets.\
-**Solution :** Utilisez un agent **Voix premium** si vous avez besoin d'un workflow ou d'un widget de site web. La stack se choisit à la création de l'agent.
+**Cause :** C'est un agent **Ultra-faible latence**, qui n'a pas ces onglets.\
+**Solution :** Utilisez un agent **Voix premium** si vous avez besoin d'un workflow ou d'un widget de site web. Le type se choisit à la création de l'agent.
 
 ### « Je ne peux pas choisir le modèle d'IA ni la direction d'appel »
 
@@ -197,4 +211,4 @@ Utilisez **Secours entrant** dans l'onglet **Avancé** : saisissez le **Numéro 
 ### « Je n'arrive pas à ajouter mon agent à une squad »
 
 **Cause :** Seuls les agents à ultra-faible latence peuvent rejoindre une squad.\
-**Solution :** Vérifiez la stack de l'agent dans la liste des agents (étiquette **Amélioré**). Voir [Squads](/fr/Create-AI-Agent/Squads).
+**Solution :** Vérifiez le type d'agent dans la liste des agents (étiquette **Amélioré**). Voir [Squads](/fr/Create-AI-Agent/Squads).

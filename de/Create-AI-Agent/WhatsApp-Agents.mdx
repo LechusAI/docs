@@ -1,0 +1,217 @@
+---
+title: "WhatsApp-Agenten"
+description: "So erstellen Sie einen Agenten, der auf WhatsApp mit Ihren Kunden chattet, weisen ihm eine WhatsApp-Nummer zu, wählen einen Plan und richten Sprachnachrichten, PDFs und Dateien ein."
+icon: "comment-dots"
+---
+
+[Öffnen Sie die Seite KI-Agenten in Callin](https://app.callin.io/agents)
+
+Ein **WhatsApp-Agent** beantwortet die Nachrichten, die Ihre Kunden an Ihre WhatsApp-Nummer senden. Er arbeitet per Chat, direkt in WhatsApp: Er tätigt keine Telefonanrufe und nimmt keine entgegen.
+
+<Note>
+  Das ist nicht dasselbe wie **WhatsApp nach dem Anruf**, bei dem ein Sprachagent nach dem Ende eines Anrufs eine einzelne Nachricht mit einer genehmigten Vorlage sendet. Dafür siehe [WhatsApp](/de/integrations/whatsapp).
+</Note>
+
+<Frame caption="Video: die Tabs eines WhatsApp-Agenten und das Fenster zum Zuweisen seiner Nummer.">
+  <video autoPlay muted loop playsInline src="/images/whatsapp-agents-tour.mp4" />
+</Frame>
+
+## WhatsApp-Agenten und Sprachagenten
+
+| | Sprachagent (Premium-Stimme) | WhatsApp-Agent |
+|---|---|---|
+| Kanal | Telefonanrufe und Website-Widget | WhatsApp-Chat |
+| Nummer | Eine Telefonnummer | Eine verbundene WhatsApp-Nummer |
+| So wird die Nutzung gezählt | Minuten | Nachrichten, mit einem Monatsplan pro WhatsApp-Nummer |
+| KI-Modelle | Neun Modelle | **Claude Haiku 5.5** und **Claude Sonnet 5.5** |
+| Editor | Neun Tabs | Fünf Tabs: **Agent**, **Unterhaltungen**, **Wissensdatenbank**, **Tools** und **Erweitert** |
+| Begrüßung und Anrufrichtung | Ja | Nein |
+| So testen Sie ihn | **Testanruf** und **KI-Agent testen** | Mit einer WhatsApp-Nachricht an seine Nummer |
+
+## Einen WhatsApp-Agenten erstellen
+
+<Steps>
+  <Step>
+    Verbinden Sie Ihr WhatsApp-Business-Konto unter **Integrationen → Aktionen**, falls Sie das noch nicht getan haben. Siehe [WhatsApp verbinden](/de/integrations/whatsapp#whatsapp-verbinden).
+  </Step>
+  <Step>
+    Öffnen Sie **KI-Agenten**, klicken Sie auf **Agent erstellen** und wählen Sie, wie Sie beginnen möchten. Siehe [Einen Agenten erstellen](/de/Create-AI-Agent/Create-Agent).
+  </Step>
+  <Step>
+    Wählen Sie im letzten Schritt **WhatsApp** und klicken Sie auf **Agent erstellen**.
+  </Step>
+  <Step>
+    Schreiben Sie die Anweisungen im Tab **Agent** und klicken Sie auf **Speichern**.
+  </Step>
+  <Step>
+    Klicken Sie auf **WhatsApp-Nummer zuweisen** und wählen Sie die Nummer, auf der der Agent antworten soll (siehe unten).
+  </Step>
+</Steps>
+
+## Eine WhatsApp-Nummer zuweisen
+
+Der Agent antwortet nur, wenn er eine WhatsApp-Nummer hat. Sie können sie oben rechts im Editor oder in der Zeile des Agenten unter **KI-Agenten** zuweisen.
+
+<Steps>
+  <Step>
+    Klicken Sie auf **WhatsApp-Nummer zuweisen**. Das Fenster listet die mit Ihrem Konto verbundenen WhatsApp-Nummern mit ihrem Status auf: **Verfügbar** oder **Auf diesem Agenten**.
+  </Step>
+  <Step>
+    Klicken Sie neben der Nummer auf **Zuweisen** und bestätigen Sie. Das gilt sofort: Sie müssen nicht auf **Speichern** klicken.
+  </Step>
+</Steps>
+
+<Frame caption="Screenshot: Wählen Sie, auf welcher WhatsApp-Nummer der Agent antwortet.">
+  <img
+    src="/images/whatsapp-agent-assign-number.png"
+    alt="Das Fenster WhatsApp-Nummer zuweisen mit dem Link WhatsApp-Pläne, der Suche und einer Nummer mit dem Status Verfügbar und der Schaltfläche Zuweisen." />
+</Frame>
+
+Sobald eine Nummer zugewiesen ist, heißt die Schaltfläche **WhatsApp-Nummer verwalten**. Um die Nummer zu entfernen, klicken Sie auf **Trennen** und bestätigen Sie.
+
+<Warning>
+  Wenn Sie die Nummer trennen, antwortet der Agent nicht mehr auf Nachrichten, die dort eingehen.
+</Warning>
+
+## WhatsApp-Pläne
+
+Jeder Plan ist ein Monatspaket für **eine WhatsApp-Nummer**. Um die Pläne zu sehen, klicken Sie oben im Editor des Agenten auf **WhatsApp-Pläne**.
+
+| Plan | Preis pro Monat | Mit Claude Haiku 5.5 | Mit Claude Sonnet 5.5 | Sprachnachrichten |
+|---|---|---|---|---|
+| **Kostenlos** | 0 \$ | 100 | 100 | 100 |
+| **WhatsApp Basic** | 50 \$ | 20.000 | 2.000 | 1.000 |
+| **WhatsApp Advanced** | 100 \$ | 45.000 | 4.500 | 2.000 |
+| **WhatsApp Pro** | 200 \$ | 100.000 | 10.000 | 4.000 |
+
+- Es zählen sowohl die Nachrichten, die Sie erhalten, als auch die Antworten des Agenten.
+- Die drei Mengen werden **nicht addiert**. Es sind drei Arten, dasselbe Paket zu nutzen: Wie lange es reicht, hängt vom gewählten Modell und von den Sprachnachrichten ab.
+
+<Frame caption="Screenshot: die WhatsApp-Pläne mit den monatlich enthaltenen Nachrichten.">
+  <img
+    src="/images/whatsapp-agent-plans.png"
+    alt="Die Seite WhatsApp-Preise mit den Plänen Kostenlos, WhatsApp Basic, WhatsApp Advanced und WhatsApp Pro und den jeweils enthaltenen Nachrichten mit Claude Haiku 5.5, Claude Sonnet 5.5 und Sprachnachrichten." />
+</Frame>
+
+<Tip>
+  In den kostenpflichtigen Plänen erhalten Sie mit **Claude Haiku 5.5** etwa zehnmal so viele Nachrichten wie mit **Claude Sonnet 5.5**. Beginnen Sie mit Haiku und wechseln Sie nur zu Sonnet, wenn Sie ausführlichere Antworten brauchen.
+</Tip>
+
+## Agent
+
+Der Tab **Agent** enthält die Anweisungen, die Stimme, die Sprache und das KI-Modell.
+
+<Frame caption="Screenshot: der Tab Agent eines WhatsApp-Agenten mit Beispielanweisungen.">
+  <img
+    src="/images/whatsapp-agent-editor.png"
+    alt="Der Tab Agent mit Beispielanweisungen für eine Zahnarztpraxis im Konversations-Prompt, der Schaltfläche Variablen hinzufügen und der Zeitzone darunter sowie den Bereichen Stimme, Sprache und KI-Intelligenz (LLM) rechts." />
+</Frame>
+
+- **Konversations-Prompt** — die Anweisungen des Agenten: wer er ist, was er erreichen soll und welche Regeln er befolgen muss. Unter dem Editor fügt **Variablen hinzufügen** Variablen ein.
+- **Zeitzone** — das Menü rechts unter dem Prompt. Stellen Sie die tatsächliche Zeitzone Ihres Unternehmens ein, damit der Agent *heute* oder *morgen* richtig versteht.
+- **Dynamische Variablen** — Platzhalter wie `{{agent_name}}`, die im Chat durch echte Werte ersetzt werden.
+- **Stimme** — die Stimme, die der Agent nutzt, wenn er auf eine Sprachnachricht mit einer Sprachnachricht antwortet.
+- **Sprache** — die Standardsprache. Mit **Weitere Sprachen hinzufügen** kann der Agent die Sprache wechseln. Für jede zusätzliche Sprache legen Sie mit **Stimme zuweisen** eine eigene Stimme fest.
+- **KI-Intelligenz (LLM)** — **Claude Haiku 5.5** (das Standardmodell: schnelle Antworten zu geringen Kosten) oder **Claude Sonnet 5.5** (ausführlichere Antworten, die aber jeweils mehr kosten).
+
+<Tip>
+  Schreiben Sie die Anweisungen für einen Chat, nicht für einen Anruf. Erklären Sie, dass die Kunden über WhatsApp schreiben, verlangen Sie kurze Nachrichten mit zwei oder drei Sätzen und weisen Sie den Agenten an, immer nur eine Frage auf einmal zu stellen.
+</Tip>
+
+Es gibt keine Begrüßung: Die Unterhaltung beginnt, wenn der Kunde schreibt. Auch eine **Anrufrichtung** gibt es nicht.
+
+## Unterhaltungen
+
+Der Tab **Unterhaltungen** zeigt die Chats mit diesem Agenten. Suchen Sie nach Name, Nummer oder Nachricht und filtern Sie mit **Datumsbereich**. Solange niemand an die Nummer des Agenten geschrieben hat, sehen Sie *Noch keine Unterhaltungen*.
+
+## Wissensdatenbank
+
+Der Tab **Wissensdatenbank** enthält die Informationen, die der Agent während eines Chats nutzen kann. Klicken Sie auf **Hinzufügen**, um ein vorhandenes Element zu suchen oder ein neues zu erstellen:
+
+- **URL hinzufügen** — eine Webseite.
+- **Dateien hinzufügen** — Dokumente.
+- **Ordner erstellen** — um Ihre Elemente geordnet zu halten.
+- **Text erstellen** — ein Text, den Sie selbst schreiben.
+
+Mit der Suche, **Typ** und **Sortieren** finden Sie ein Element in der Liste.
+
+## Tools
+
+Klicken Sie auf **Werkzeug hinzufügen**, um eines Ihrer Tools hinzuzufügen, oder auf **Webhook-Tool hinzufügen**, um eines zu erstellen. Siehe [Tools](/de/Create-AI-Agent/Create-Tools).
+
+WhatsApp-Agenten haben weder MCP-Server noch **System-Tools**.
+
+## Erweitert
+
+Der Tab **Erweitert** legt fest, was der Agent im Chat außer Schreiben tun kann. Sprachnachrichten, PDFs und Websuche sind standardmäßig ausgeschaltet.
+
+<Frame caption="Screenshot: der Tab Erweitert mit eingeschalteten Sprachnachrichten und eingeschalteter PDF-Erstellung.">
+  <img
+    src="/images/whatsapp-agent-advanced.png"
+    alt="Der Tab Erweitert mit eingeschalteten Optionen Sprache zu Text, Text zu Sprache und PDF-Erstellung und einer Beispiel-PDF-Anleitung." />
+</Frame>
+
+### Sprachnachrichten
+
+- **Sprache zu Text** — der Agent versteht die Sprachnachrichten Ihrer Kunden. Ist die Option ausgeschaltet, bittet der Agent stattdessen um eine Textnachricht.
+- **Text zu Sprache** — der Agent beantwortet eine Sprachnachricht mit einer Sprachnachricht. Ist die Option ausgeschaltet, antwortet er schriftlich. Geschriebene Nachrichten erhalten immer eine Textantwort.
+
+### PDFs
+
+Schalten Sie **PDF-Erstellung** ein, damit der Agent ein PDF erstellen und im Chat senden kann.
+
+Die **PDF-Anleitung** *(optional)* sagt ihm, wann er ein PDF erstellen soll, was hineingehört und wie es aussehen soll: Markenname, Hauptfarbe und ein Link zu Ihrem Logo. Zum Beispiel: „Sende eine einseitige Preisliste, wenn jemand die Preise schriftlich haben möchte.“
+
+### Dateien
+
+Laden Sie Dateien hoch, die der Agent senden kann, zum Beispiel eine Broschüre oder eine Preisliste. Klicken Sie auf **Datei hinzufügen**, wählen Sie die Datei und ergänzen Sie einen Namen und eine Notiz, wann sie gesendet werden soll. Sie können PDF-, Word-, PowerPoint-, Excel- oder Textdateien bis 20 MB hochladen.
+
+### Websuche
+
+Schalten Sie **Browserbase** ein, damit der Agent während des Chats Webseiten suchen und öffnen kann.
+
+## Den Agenten testen
+
+WhatsApp-Agenten haben weder **Testanruf** noch **KI-Agent testen**. So testen Sie einen:
+
+<Steps>
+  <Step>
+    Klicken Sie auf **Speichern**, um Ihre Änderungen zu behalten.
+  </Step>
+  <Step>
+    Prüfen Sie, ob dem Agenten eine WhatsApp-Nummer zugewiesen ist.
+  </Step>
+  <Step>
+    Schreiben Sie dieser Nummer von Ihrem Telefon aus über WhatsApp, wie es ein Kunde tun würde.
+  </Step>
+  <Step>
+    Prüfen Sie den Chat im Tab **Unterhaltungen**.
+  </Step>
+</Steps>
+
+## Fehlerbehebung
+
+### „Der Agent antwortet nicht auf WhatsApp“
+
+**Ursache:** Der Agent hat möglicherweise keine WhatsApp-Nummer.\
+**Lösung:** Öffnen Sie den Agenten. Wenn auf der Schaltfläche oben **WhatsApp-Nummer zuweisen** steht, hat er noch keine Nummer: Weisen Sie ihm eine zu.
+
+### „Meine Nummer erscheint nicht im Fenster WhatsApp-Nummer zuweisen“
+
+**Ursache:** Das Fenster listet nur WhatsApp-Nummern auf, die mit Ihrem Konto verbunden sind.\
+**Lösung:** Verbinden Sie die Nummer unter **Integrationen → Aktionen**. Siehe [WhatsApp verbinden](/de/integrations/whatsapp#whatsapp-verbinden).
+
+### „Der Agent bittet um eine Textnachricht, wenn ich eine Sprachnachricht sende“
+
+**Ursache:** **Sprache zu Text** ist ausgeschaltet.\
+**Lösung:** Schalten Sie die Option im Tab **Erweitert** ein und klicken Sie auf **Speichern**.
+
+### „Der Agent versteht meine Sprachnachrichten, antwortet aber schriftlich“
+
+**Ursache:** **Text zu Sprache** ist ausgeschaltet.\
+**Lösung:** Schalten Sie die Option im Tab **Erweitert** ein und klicken Sie auf **Speichern**.
+
+### „Ich finde weder Testanruf noch KI-Agent testen“
+
+**Ursache:** WhatsApp-Agenten haben diese Schaltflächen nicht.\
+**Lösung:** Schreiben Sie der Nummer des Agenten über WhatsApp. Siehe [Den Agenten testen](#den-agenten-testen).

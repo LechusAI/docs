@@ -1,0 +1,245 @@
+---
+title: "Herramientas y acciones de llamada"
+description: "Qué hacen las pestañas Herramientas y Acción de llamada de un agente de voz: herramientas personalizadas, servidores MCP, herramientas del sistema, reservas, correos, tickets y captura de datos."
+icon: "screwdriver-wrench"
+---
+
+[Abrir la página de Agentes de IA en Callin.io](https://app.callin.io/agents)
+
+Un agente puede hacer más que hablar. En su editor, la pestaña **Herramientas** decide qué puede hacer durante la llamada, y la pestaña **Acción de llamada** decide qué genera durante la llamada y después de ella.
+
+<Note>
+  Esta página describe los agentes creados con **Voz premium**. Los agentes de **Ultra baja latencia** tienen menos herramientas del sistema y acciones de llamada: consulta [Agentes de ultra baja latencia](/es/Create-AI-Agent/Ultra-Low-Latency-Agents). Los agentes de **WhatsApp** solo tienen herramientas personalizadas: consulta [Agentes de WhatsApp](/es/Create-AI-Agent/WhatsApp-Agents).
+</Note>
+
+## Herramientas
+
+La pestaña **Herramientas** decide lo que tu agente puede *hacer* durante la llamada, más allá de conversar. Mientras el prompt define cómo habla y el flujo define cómo avanza la llamada, las herramientas permiten al agente actuar en el momento adecuado.
+
+La pestaña tiene dos subpestañas: **Herramientas**, para tus herramientas personalizadas y las **Herramientas del sistema**, y **MCP**, para servidores MCP.
+
+<Frame caption="Captura: la pestaña Herramientas. Añade herramientas personalizadas a la izquierda y activa o desactiva las del sistema a la derecha.">
+  <img
+    src="/images/agentesia5.png"
+    alt="La pestaña Herramientas con el botón Agregar herramienta a la izquierda y la lista de Herramientas del sistema a la derecha: Colgado inteligente, Cambio de idioma, Escucha inteligente, Transferir a agente, Transferir a número y Detección de buzón." />
+</Frame>
+
+Acceso rápido:
+
+- [Abrir la sección global de Herramientas](https://app.callin.io/tools)
+
+### Herramientas personalizadas
+
+Las **herramientas personalizadas** son herramientas que crea tu equipo para casos concretos. No se crean dentro del agente: primero las creas en la sección global **Herramientas** y luego vuelves aquí para añadirlas.
+
+Cosas típicas que puede hacer una herramienta personalizada:
+
+- Consultar un sistema externo.
+- Ejecutar una automatización.
+- Enviar o recibir datos mediante un **webhook** (una URL a la que llama tu herramienta cuando ocurre algo).
+- Lanzar lógica propia de tu negocio.
+- Conectar el agente con otro servicio.
+
+El botón **Agregar herramienta** abre un selector donde puedes buscar tus herramientas y elegir una. Si tu cuenta todavía no tiene herramientas, el selector ofrece **Añadir herramienta webhook** para crear una.
+
+### Servidores MCP
+
+La subpestaña **MCP** te permite conectar servidores MCP (Model Context Protocol) para dar a tu agente herramientas e integraciones adicionales sin tener que crearlas una a una.
+
+<Frame caption="Captura: la subpestaña MCP. Conecta servidores MCP al agente.">
+  <img
+    src="/images/ai-agents-mcp.png"
+    alt="La subpestaña MCP de la pestaña Herramientas con el botón para agregar un MCP." />
+</Frame>
+
+Haz clic en **Agregar MCP** para buscar los servidores MCP disponibles en tu cuenta y conectar uno al agente. Si todavía no hay ninguno, haz clic en **Gestionar MCP** para configurarlos.
+
+### Herramientas del sistema
+
+Las **Herramientas del sistema** son herramientas integradas que resuelven situaciones habituales de las llamadas sin que tengas que crear nada. Cada una se puede activar o desactivar. Un agente nuevo empieza con tres activadas —**Colgado inteligente**, **Cambio de idioma** y **Detección de buzón**— y el contador de la parte superior de la lista indica cuántas están activas.
+
+Las herramientas activas con ajustes adicionales muestran un icono de engranaje. El panel de ajustes de cada herramienta incluye:
+
+- **Descripción** *(opcional)* — le explica al modelo cómo y cuándo usar la herramienta. Déjala en blanco para usar el prompt optimizado por defecto.
+- **Desactivar interrupciones** — impide que el llamante interrumpa mientras la herramienta se está ejecutando.
+
+#### Colgado inteligente
+
+Permite al agente terminar la llamada con educación cuando se ha cumplido el objetivo de la conversación o el llamante se despide. Su descripción ya incluye ejemplos de despedidas explícitas ("adiós", "eso es todo", "no, gracias") e implícitas (respuestas mínimas cuando ya se ha resuelto lo que necesitaba, "tengo que irme"). Así se evita mantener la línea abierta más de lo necesario.
+
+#### Cambio de idioma
+
+Permite al agente reconocer el idioma preferido del llamante y cambiar a él durante la llamada. Solo funciona con los idiomas que has añadido en **Idioma**, en la pestaña **Agente**.
+
+#### Escucha inteligente
+
+Hace que el agente se quede en silencio cuando el llamante dice cosas como "dame un segundo" o "espera", para evitar interrupciones incómodas mientras consulta algo.
+
+#### Transferir a agente
+
+Pasa la llamada a un agente de IA más especializado cuando lo que pide el llamante queda fuera del ámbito del agente actual; por ejemplo, de un asistente general a un agente comercial.
+
+Al activarla, su panel incluye **Reglas de transferencia**. Haz clic en **Añadir regla** para definir cada una:
+
+- **Agente** — el agente al que se transfiere.
+- **Condición** — cuándo debe producirse esta transferencia.
+- **Retraso antes de transferir (ms)** — cuánto esperar antes de transferir.
+- **Mensaje de transferencia** — la frase exacta que se dice antes de transferir.
+- **Activar primer mensaje** — si el agente de destino dice su saludo después de la transferencia.
+
+#### Transferir a número
+
+Conecta al llamante con una persona del equipo cuando hace falta el trato humano o el llamante lo pide: recepción, centralita, ventas o una oficina concreta.
+
+#### Reglas de transferencia humana
+
+El panel de **Transferir a número** incluye **Reglas de transferencia humana**, donde defines las condiciones para transferir a operadores humanos. Haz clic en **Añadir regla** para cada una:
+
+- **Tipo de destino** — un **Número de teléfono** fijo o un número que llega a través de una variable dinámica.
+- **Número de teléfono** — el número al que se transfiere.
+- **Condición** — cuándo debe aplicarse esta regla.
+
+Usa **Quitar regla** para eliminar una. Usa un número fijo cuando el destino es siempre el mismo, y una variable dinámica cuando depende del contexto de la conversación.
+
+#### Detección de buzón
+
+Reconoce cuándo una llamada llega a un buzón de voz automático y actúa en consecuencia. Es clave en los agentes salientes, donde muchas llamadas acaban en el buzón.
+
+En sus ajustes, **Mensaje de buzón (opcional)** decide qué pasa:
+
+- Déjalo en blanco para colgar en cuanto se detecte el buzón.
+- Escribe un mensaje (por ejemplo, "Hola, esta es una llamada automática. Llámenos cuando le venga bien. Gracias.") para que se reproduzca antes de colgar.
+
+El icono de engranaje solo aparece cuando **Detección de buzón** está activada. Haz clic en él para abrir **Editar herramienta Detección de buzón**, donde está **Mensaje de buzón (opcional)**.
+
+<Warning>
+  **Error común:** Escribir el mensaje del buzón en el **Prompt de conversación** y dejar vacío **Mensaje de buzón (opcional)**. El agente cuelga en cuanto detecta el buzón y no dice el mensaje de tu prompt. Escribe el mensaje en **Mensaje de buzón (opcional)**, o desactiva **Detección de buzón** si quieres que el agente siga tu prompt.
+</Warning>
+
+#### Descripción y desactivar interrupciones
+
+Como hemos visto, el panel de todas las herramientas del sistema incluye **Descripción** y **Desactivar interrupciones**. Escribe una descripción solo cuando necesites que la herramienta se comporte de forma distinta a la predeterminada; por ejemplo, para indicar a **Colgado inteligente** que no cuelgue hasta confirmar una reserva.
+
+### Cómo elegir las herramientas
+
+No actives todo. Elige lo que encaja con tu caso:
+
+- Un agente de soporte entrante suele usar **Colgado inteligente**, **Cambio de idioma** y **Escucha inteligente**.
+- Un agente que deriva a personas usa **Transferir a número** con reglas de transferencia claras.
+- Un agente saliente suele usar **Detección de buzón**, **Colgado inteligente** y **Cambio de idioma**.
+
+<Warning>
+  **Error común:** Activar demasiadas herramientas a la vez. El comportamiento se vuelve más difícil de predecir, de probar y de mantener.
+</Warning>
+
+## Acción de llamada
+
+La pestaña **Acción de llamada** es donde el agente deja de ser solo una voz y empieza a producir resultados útiles: reservas, correos de seguimiento, tickets, datos estructurados y registros sincronizados, durante y después de la llamada.
+
+<Frame caption="Captura: la pestaña Acción de llamada. Activa solo las acciones que tu equipo vaya a usar.">
+  <img
+    src="/images/agentesia6.png"
+    alt="La pestaña Acción de llamada con los interruptores de Programación de citas, Correo de resumen tras la llamada, Exclusión inteligente, Seguimiento de incidencias y quejas y WhatsApp después de la llamada, el campo del webhook y el selector de Idioma del resumen." />
+</Frame>
+
+Acceso rápido:
+
+- [Configurar Google Calendar](https://app.callin.io/actions/google-calendar)
+- [Configurar Cal.com](https://app.callin.io/actions/cal)
+
+### Programación de citas
+
+Permite al agente reservar reuniones directamente en tu calendario durante la llamada. Es especialmente útil en ventas, onboarding y cualquier flujo en el que reservar en el momento te ahorra perseguir al cliente después.
+
+Al activarla, el panel **Configuración de citas** te pide un **Proveedor de citas**:
+
+- **Google Calendar** — lo mejor si quieres reservar directamente en un calendario de Google conectado.
+- **Cal.com** — lo mejor si tus reservas ya funcionan con Cal.com.
+
+Después, elige el calendario y la plantilla de reserva que debe usar el agente. Puedes crear varias plantillas de reserva por calendario y asignar plantillas de distintos calendarios a distintos agentes.
+
+<Warning>
+  La zona horaria del agente y la del calendario deben coincidir. Si no, el agente ofrecerá o confirmará horas incorrectas.
+</Warning>
+
+### Correo de resumen tras la llamada
+
+Envía automáticamente los detalles de la llamada a las direcciones de correo que elijas en cuanto termina la conversación, para que los responsables o los equipos estén al día sin seguimiento manual.
+
+Al activarlo, se abre el panel **Configuración de correo tras la llamada**. Elige un tipo de plantilla:
+
+- **Plantilla predeterminada** — rellena **Destinatarios** (escribe una dirección y pulsa Enter o haz clic en **Añadir**), **Asunto** y **Mensaje**.
+- **Plantilla personalizada** — escribe el correo completo en HTML en **Cuerpo de la plantilla**. Usa **Agregar variables** para insertar datos de la llamada como `userName`, `phoneNumber`, `direction`, `agent_name`, `duration`, `extractedDataHtml`, `keyMomentsHtml`, `transcriptHtml` y `rawDataHtml`. **Formatear HTML** ordena el código y **Vista previa del correo** muestra el resultado.
+
+También puedes configurar:
+
+- **Idioma del correo** — el idioma del correo.
+- **Incluir datos de la llamada** — añade los datos de la llamada al correo.
+- **Incluir campos extraídos** — añade los datos capturados con la *Captura de información* (ver más abajo).
+
+Una vez configurado, el icono de engranaje junto al interruptor vuelve a abrir el panel.
+
+### WhatsApp después de la llamada
+
+Envía una plantilla aprobada de WhatsApp al terminar la llamada. Primero conecta WhatsApp en **Integraciones → Acciones**; hasta entonces, el agente muestra **Conectar en Integraciones**.
+
+Al activarlo, el panel **WhatsApp después de la llamada** pide:
+
+- **Remitente**: el número de WhatsApp desde el que se envía el mensaje.
+- **Plantilla**: el mensaje aprobado que WhatsApp envía al terminar la llamada.
+- **Destinatario**: **Quien llamó** (la persona que acaba de llamar) u **Otro número** (un número que tú escribes, en formato internacional, como `+14155552671`).
+- **Variables de la plantilla**: para cada variable, elige **Número de quien llamó**, **Nombre de quien llamó**, **Nombre del agente**, **Resumen de la llamada** o **Texto personalizado**.
+
+Consulta la guía completa: [WhatsApp](/es/integrations/whatsapp). Para tener un agente que chatee con tus clientes en WhatsApp, consulta [Agentes de WhatsApp](/es/Create-AI-Agent/WhatsApp-Agents).
+
+### Exclusión inteligente
+
+**Exclusión inteligente** ofrece a los llamantes una forma educada de rechazar futuros contactos. Es importante en los flujos salientes: mantiene limpias tus listas de leads. Por sí sola, no hace que tus campañas cumplan la normativa de tu país.
+
+### Registro de incidencias y quejas
+
+**Seguimiento de incidencias y quejas** detecta problemas o quejas durante la llamada y crea automáticamente un ticket, para que tu equipo pueda revisarlo, hacer seguimiento o escalarlo desde la sección **Tickets**. Actívalo cuando quieras que cada conversación pueda generar un caso que gestionar después.
+
+### Sincronización de datos (webhook tras llamada)
+
+Envía los detalles de la llamada y los datos capturados a otro sistema en cuanto termina la llamada. Es la opción adecuada si trabajas con un CRM, una plataforma de automatización o cualquier herramienta interna que necesite los datos sin copiar y pegar.
+
+Para configurarla, escribe la URL del webhook que debe recibir los datos y confirma antes qué sistema los recibirá y cómo los procesará.
+
+### Idioma del resumen
+
+Define el idioma de los resúmenes de la conversación. La opción por defecto, **Automático (inferir de la conversación)**, escribe cada resumen en el idioma en que se hizo la llamada. Elige un idioma fijo de la lista con buscador si tu equipo siempre necesita los resúmenes en el mismo idioma.
+
+### Captura de información (extracción de datos)
+
+Convierte la conversación en datos estructurados: nombres, fechas, preferencias, ciudades, productos de interés, motivos de contacto, etc.
+
+Haz clic en **Añadir entidad** para definir cada dato que quieres capturar. El panel **Configurar extracción de datos** te pide:
+
+- **Tipo de dato** — **Cadena**, **Booleano**, **Número** o **Entero**.
+- **Identificador** — el nombre interno con el que se guarda.
+- **Descripción** — exactamente qué debe extraer el sistema. Se pasa al modelo, así que describe con detalle cómo encontrarlo en la transcripción.
+- **Valores enum (opcional)** — una lista cerrada de valores entre los que puede elegir el modelo. Si no añades ninguno, el modelo puede usar cualquier valor.
+
+El contador encima del botón indica cuántas entidades has definido.
+
+### Guardar datos en el contacto
+
+Cuando **Capturar y Guardar Datos de Contacto** está activado, la información extraída se guarda en el perfil del contacto. Es útil si quieres reutilizar estos datos en próximas llamadas o tener un registro más completo de cada contacto.
+
+### Reintento de llamada
+
+**Persistencia y conexión (reintento de llamada)** configura reintentos automáticos cuando una llamada llega al buzón de voz. Se usa sobre todo en agentes salientes.
+
+<Note>
+  **Reintento de llamada** solo funciona con el buzón de voz, aunque el texto de la app también mencione las llamadas sin respuesta. Para llamadas ocupadas o sin respuesta, usa **Llamadas de seguimiento** en [Campañas](/es/Create-AI-Agent/Campaign).
+</Note>
+
+Puedes configurar:
+
+- **Intentos de reintento (número de reintentos)** — cuántas veces debe volver a intentarlo el sistema antes de parar (por defecto **0**, sin reintentos).
+- **Tiempo de espera entre intentos (retardo de reintento)** — cuántos minutos esperar entre intentos (por defecto **30**).
+
+<Tip>
+  Activa solo las acciones que tu equipo vaya a usar de verdad. Cada automatización que activas es un pequeño compromiso de mantenimiento. Pocas acciones bien elegidas son mejores que una larga lista a medio usar.
+</Tip>

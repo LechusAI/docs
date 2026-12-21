@@ -1,0 +1,245 @@
+---
+title: "Agent tools and call actions"
+description: "What the Tools and Call Action tabs of a voice agent do: custom tools, MCP servers, system tools, bookings, emails, tickets, and data capture."
+icon: "screwdriver-wrench"
+---
+
+[Open the AI Agents page in Callin.io](https://app.callin.io/agents)
+
+An agent can do more than talk. In its editor, the **Tools** tab decides what it can do during the call, and the **Call Action** tab decides what it produces during and after the call.
+
+<Note>
+  This page describes agents created with **Premium Voice**. **Ultra-low latency** agents have fewer system tools and call actions: see [Ultra-low latency agents](/Create-AI-Agent/Ultra-Low-Latency-Agents). **WhatsApp** agents only have custom tools: see [WhatsApp agents](/Create-AI-Agent/WhatsApp-Agents).
+</Note>
+
+## Tools
+
+The **Tools** tab decides what your agent can actually *do* during a call beyond having a conversation. While the prompt defines how it talks and the workflow defines how the call moves, tools let the agent take action at the right moment.
+
+The tab has two sub-tabs: **Tools**, for your custom tools and the built-in **System Tools**, and **MCP**, for MCP servers.
+
+<Frame caption="Screenshot: the Tools tab. Attach custom tools on the left and turn system tools on or off on the right.">
+  <img
+    src="/images/agentesia5.png"
+    alt="The Tools tab with the Add Tool button on the left and the System Tools list on the right: Smart Hang-up, Language Switching, Intelligent Listening, Transfer to agent, Transfer to number, and Voicemail Intelligence." />
+</Frame>
+
+Quick access:
+
+- [Open the global Tools section](https://app.callin.io/tools)
+
+### Custom tools
+
+**Custom tools** are tools your team builds for specific use cases. They're not created inside the agent — first you build them in the global **Tools** section, and then you come back here to attach them.
+
+Typical things a custom tool can do:
+
+- Query an external system.
+- Run an automation.
+- Send or receive data through a **webhook** (a URL your tool calls when something happens).
+- Trigger business-specific logic.
+- Connect the agent to another service.
+
+The **Add Tool** button opens a picker where you can search your tools and select one. If your account has no tools yet, the picker offers **Add Webhook Tool** to create one.
+
+### MCP servers
+
+The **MCP** sub-tab lets you connect MCP (Model Context Protocol) servers to give your agent additional tools and integrations without building them one by one.
+
+<Frame caption="Screenshot: the MCP sub-tab. Connect MCP servers to the agent.">
+  <img
+    src="/images/ai-agents-mcp.png"
+    alt="The MCP sub-tab of the Tools tab with the Add MCP button." />
+</Frame>
+
+Click **Add MCP** to search the MCP servers available in your account and connect one to the agent. If there are none yet, click **Manage MCPs** to set them up.
+
+### System Tools
+
+**System Tools** are built-in tools that handle common call situations without you having to build anything. Each one can be turned on or off. A new agent starts with three of them on — **Smart Hang-up**, **Language Switching**, and **Voicemail Intelligence** — and the counter at the top of the list shows how many are active.
+
+Active tools with extra settings show a gear icon. Every tool's settings panel includes:
+
+- **Description** *(optional)* — explains to the model how and when to use the tool. Leave it blank to use the default optimized prompt.
+- **Disable interruption** — prevents the caller from interrupting while the tool is running.
+
+#### Smart Hang-up
+
+Lets the agent politely end the call once the conversation goal is met or the caller says goodbye. Its description already includes examples of explicit endings ("bye", "that's all", "no thanks") and implicit ones (minimal answers once the caller's needs are met, "I need to go"). This avoids keeping the line open longer than needed.
+
+#### Language Switching
+
+Lets the agent recognize and switch to the caller's preferred language during the call. It only works with the languages you added under **Language** in the **Agent** tab.
+
+#### Intelligent Listening
+
+Keeps the agent quiet when the caller says things like "give me a second" or "hold on", preventing awkward interruptions while they check something.
+
+#### Transfer to agent
+
+Hands the call off to a more specialized AI agent when the caller's request falls outside the current agent's expertise — for example, from a generic assistant to a sales agent.
+
+When you turn it on, its panel includes **Transfer Rules**. Click **Add Rule** to define each one:
+
+- **Agent** — the agent to transfer to.
+- **Condition** — when this transfer should happen.
+- **Delay before transfer (milliseconds)** — how long to wait before transferring.
+- **Transfer message** — the exact phrase spoken before transferring.
+- **Enable First Message** — whether the target agent plays its greeting after the transfer.
+
+#### Transfer to number
+
+Connects the caller with a live team member when a human touch is needed or the caller asks for it — reception, a switchboard, sales, or a specific office.
+
+#### Human Transfer Rules
+
+The **Transfer to number** panel includes **Human Transfer Rules**, where you define the conditions for transferring to human operators. Click **Add Rule** for each one:
+
+- **Destination Type** — a fixed **Phone Number** or a number provided through a dynamic variable.
+- **Phone Number** — the number to transfer to.
+- **Condition** — when this rule should apply.
+
+Use **Remove Rule** to delete one. Use a fixed number when the destination is always the same, and a dynamic variable when it depends on the conversation context.
+
+#### Voicemail Intelligence
+
+Recognizes when a call reaches an automated inbox and acts accordingly. This is critical for outbound agents, where calls often end up at voicemail.
+
+In its settings, **Voicemail Message** *(optional)* decides what happens:
+
+- Leave it blank to end the call immediately when voicemail is detected.
+- Write a message (for example, "Hello, this is an automated call. Please call us back at your convenience. Thank you.") to play it before ending the call.
+
+The gear icon only appears while **Voicemail Intelligence** is on. Click it to open **Edit Voicemail Detection Tool**, where you'll find **Voicemail Message**.
+
+<Warning>
+  **Common mistake:** Writing the voicemail message in the **Conversation Prompt** and leaving **Voicemail Message** empty. The agent hangs up as soon as it detects voicemail and doesn't say the message in your prompt. Write the message in **Voicemail Message**, or turn **Voicemail Intelligence** off if you want the agent to follow your prompt instead.
+</Warning>
+
+#### Description and Disable interruption
+
+As mentioned above, every system tool's panel includes **Description** and **Disable interruption**. Write a description only when you need the tool to behave differently from the default — for example, to tell **Smart Hang-up** not to end the call until a booking is confirmed.
+
+### Choosing the right tools
+
+Don't enable everything. Pick what fits your use case:
+
+- An inbound support agent often uses **Smart Hang-up**, **Language Switching**, and **Intelligent Listening**.
+- An agent that escalates to humans uses **Transfer to number** with clear transfer rules.
+- An outbound agent often uses **Voicemail Intelligence**, **Smart Hang-up**, and **Language Switching**.
+
+<Warning>
+  **Common mistake:** Enabling too many tools at once. It makes behavior harder to predict, harder to test, and harder to maintain.
+</Warning>
+
+## Call Action
+
+The **Call Action** tab is where the agent stops being just a voice and starts producing useful outcomes: bookings, follow-up emails, tickets, structured data, and synced records — during and after the call.
+
+<Frame caption="Screenshot: the Call Action tab. Turn on the actions your team will actually use.">
+  <img
+    src="/images/agentesia6.png"
+    alt="The Call Action tab with toggles for Appointment Scheduling, Post-Call Summary Email, Smart Opt-Out, Issue & Complaint Tracking, and WhatsApp after the call, the Data Sync webhook field, and the Summary Language selector." />
+</Frame>
+
+Quick access:
+
+- [Set up Google Calendar](https://app.callin.io/actions/google-calendar)
+- [Set up Cal.com](https://app.callin.io/actions/cal)
+
+### Appointment Scheduling
+
+Lets the agent book meetings directly into your calendar during the call. Especially useful for sales, onboarding, and any flow where booking on the spot saves you from chasing the customer afterwards.
+
+When you turn it on, the **Scheduling Configuration** panel asks for a **Scheduling Provider**:
+
+- **Google Calendar** — best when you want to book directly into a connected Google calendar.
+- **Cal.com** — best when your booking operation already runs on Cal.com.
+
+Then select the calendar and the booking template the agent should use. You can create several booking templates per calendar and assign templates from different calendars to different agents.
+
+<Warning>
+  The agent's time zone and the calendar's time zone must match. If they don't, the agent will offer or confirm wrong times.
+</Warning>
+
+### Post-Call Summary Email
+
+Automatically sends the call details to the email addresses you choose as soon as the conversation ends, so owners or teams stay in the loop without manual follow-up.
+
+When you turn it on, the **Post Call Email Configuration** panel opens. Choose a template type:
+
+- **Default template** — fill in **Recipients** (type an address and press Enter or click **Add**), **Subject**, and **Message**.
+- **Custom template** — write the whole email in HTML in **Template body**. Use **Add Variables** to insert call data such as `userName`, `phoneNumber`, `direction`, `agent_name`, `duration`, `extractedDataHtml`, `keyMomentsHtml`, `transcriptHtml`, and `rawDataHtml`. **Format HTML** tidies the code and **Preview Email** shows the result.
+
+You can also set:
+
+- **Email Language** — the language of the email.
+- **Include Call Data** — adds the call data to the email.
+- **Include Extracted Fields** — adds the data captured with *Information Capture* (see below).
+
+Once configured, a gear icon next to the toggle reopens the panel.
+
+### WhatsApp after the call
+
+Sends an approved WhatsApp template when the call ends. First connect WhatsApp in **Integrations → Actions**; until then, the agent shows **Connect in Integrations**.
+
+When you turn it on, the **WhatsApp after the call** panel asks for:
+
+- **Sender** — the WhatsApp number the message is sent from.
+- **Template** — the approved message WhatsApp sends when the call ends.
+- **Recipient** — **The caller** (the person who just called) or **Another number** (a number you type in, in international format, like `+14155552671`).
+- **Template variables** — for each variable, choose **Caller number**, **Caller name**, **Agent name**, **Call summary** or **Custom text**.
+
+See the full guide: [WhatsApp](/integrations/whatsapp). To have an agent that chats with your customers inside WhatsApp, see [WhatsApp agents](/Create-AI-Agent/WhatsApp-Agents).
+
+### Smart Opt-Out
+
+Gives callers a polite way to decline future contact. Important for outbound flows: it keeps your lead lists clean. On its own, it doesn’t make your campaigns compliant with the rules of your country.
+
+### Issue and Complaint Tracking
+
+Detects issues or complaints during the call and automatically creates a ticket, so your team can review, follow up, or escalate it from the **Tickets** section. Turn it on when you want each conversation to be able to create a case worth handling afterwards.
+
+### Data Sync (Post-Call Webhook)
+
+Sends the call details and captured data to another system the moment the call ends. The right choice when you work with a CRM, an automation platform, or any internal tool that needs the data without manual copy-paste.
+
+To set it up, enter the webhook URL that should receive the data, and confirm in advance which system will receive it and how it will process it.
+
+### Summary Language
+
+Sets the language of the conversation summaries. The default, **Auto (infer from conversation)**, writes each summary in the language the call was held in. Pick a fixed language from the searchable list if your team always needs summaries in the same one.
+
+### Information Capture (Data Extraction)
+
+Turns the conversation into structured data — names, dates, preferences, cities, products of interest, contact reasons, and so on.
+
+Click **Add Entity** to define each piece of data to capture. The **Configure Data Extraction** panel asks for:
+
+- **Data Type** — **String**, **Boolean**, **Number**, or **Integer**.
+- **Identifier** — the internal name used to store it.
+- **Description** — exactly what the system should extract. It's passed to the model, so describe in detail how to find it in the transcript.
+- **Enum Values** *(optional)* — a closed list of values the model can choose from. If you don't add any, the model can use any value.
+
+The counter above the button shows how many entities you've defined.
+
+### Capture and Store Contact Data
+
+When this is on, the extracted information gets saved into the contact's profile. Useful when you want to reuse this data on future calls or keep richer records of each contact.
+
+### Call Retry
+
+**Persistence & Connection (Call Retry)** sets up automatic retries when a call reaches voicemail. Mostly used in outbound agents.
+
+<Note>
+  **Call Retry** only runs on voicemail, even though the text in the app also mentions unanswered calls. For busy or unanswered calls, use **Follow-up Calls** in [Campaigns](/Create-AI-Agent/Campaign).
+</Note>
+
+You can configure:
+
+- **Retry Attempts (Retry Count)** — how many times the system should try again before stopping (default **0**, no retries).
+- **Wait Time Between Tries (Retry Delay)** — how many minutes to wait between attempts (default **30**).
+
+<Tip>
+  Only enable the actions that your team will actually use. Each automation you turn on is a small commitment to maintain. Fewer, well-chosen actions beat a long list of half-used ones.
+</Tip>

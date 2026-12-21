@@ -1,0 +1,245 @@
+---
+title: "Tools und Anrufaktionen"
+description: "Was die Tabs Tools und Anrufaktion eines Sprachagenten bewirken: eigene Tools, MCP-Server, System-Tools, Buchungen, E-Mails, Tickets und Datenerfassung."
+icon: "screwdriver-wrench"
+---
+
+[Öffnen Sie die Seite KI-Agenten in Callin](https://app.callin.io/agents)
+
+Ein Agent kann mehr als sprechen. In seinem Editor legt der Tab **Tools** fest, was er während des Anrufs tun kann, und der Tab **Anrufaktion**, was er während des Anrufs und danach erzeugt.
+
+<Note>
+  Diese Seite beschreibt Agenten, die mit **Premium-Stimme** erstellt wurden. Agenten mit **Ultraniedrige Latenz** haben weniger System-Tools und weniger Anrufaktionen: siehe [Agenten mit ultraniedriger Latenz](/de/Create-AI-Agent/Ultra-Low-Latency-Agents). **WhatsApp**-Agenten haben nur eigene Tools: siehe [WhatsApp-Agenten](/de/Create-AI-Agent/WhatsApp-Agents).
+</Note>
+
+## Tools
+
+Der Tab **Tools** legt fest, was Ihr Agent während eines Anrufs über das Gespräch hinaus tatsächlich *tun* kann. Während der Prompt bestimmt, wie er spricht, und der Workflow, wie der Anruf verläuft, ermöglichen Tools dem Agenten, im richtigen Moment zu handeln.
+
+Der Tab hat zwei Untertabs: **Tools** für Ihre benutzerdefinierten Tools und die integrierten **System-Tools**, und **MCP** für MCP-Server.
+
+<Frame caption="Screenshot: der Tab Tools. Fügen Sie links benutzerdefinierte Tools hinzu und schalten Sie rechts System-Tools ein oder aus.">
+  <img
+    src="/images/agentesia5.png"
+    alt="Der Tab Tools mit der Schaltfläche Werkzeug hinzufügen links und der Liste der System-Tools rechts: Smartes Auflegen, Sprachwechsel, Intelligentes Zuhören, An Agent übergeben, An Nummer übergeben und Voicemail-Erkennung." />
+</Frame>
+
+Schnellzugriff:
+
+- [Globalen Bereich Tools öffnen](https://app.callin.io/tools)
+
+### Benutzerdefinierte Tools
+
+**Benutzerdefinierte Tools** sind Tools, die Ihr Team für bestimmte Anwendungsfälle erstellt. Sie werden nicht im Agenten erstellt — Sie erstellen sie zuerst im globalen Bereich **Tools** und fügen sie dann hier hinzu.
+
+Typische Aufgaben eines benutzerdefinierten Tools:
+
+- Ein externes System abfragen.
+- Eine Automatisierung ausführen.
+- Daten über einen **Webhook** senden oder empfangen (eine URL, die Ihr Tool aufruft, wenn etwas passiert).
+- Geschäftsspezifische Logik auslösen.
+- Den Agenten mit einem anderen Dienst verbinden.
+
+Die Schaltfläche **Werkzeug hinzufügen** öffnet eine Auswahl, in der Sie Ihre Tools durchsuchen und eines auswählen können. Wenn Ihr Konto noch keine Tools hat, bietet die Auswahl **Webhook-Tool hinzufügen** an, um eines zu erstellen.
+
+### MCP-Server
+
+Mit dem Untertab **MCP** verbinden Sie MCP-Server (Model Context Protocol), um Ihrem Agenten zusätzliche Tools und Integrationen zu geben, ohne sie einzeln zu erstellen.
+
+<Frame caption="Screenshot: der Untertab MCP. Verbinden Sie MCP-Server mit dem Agenten.">
+  <img
+    src="/images/ai-agents-mcp.png"
+    alt="Der Untertab MCP im Tab Tools mit der Schaltfläche zum Hinzufügen eines MCP." />
+</Frame>
+
+Klicken Sie auf **MCP hinzufügen**, um die in Ihrem Konto verfügbaren MCP-Server zu durchsuchen und einen mit dem Agenten zu verbinden. Wenn noch keine vorhanden sind, klicken Sie auf **MCPs verwalten**, um sie einzurichten.
+
+### System-Tools
+
+**System-Tools** sind integrierte Tools, die häufige Anrufsituationen abdecken, ohne dass Sie etwas erstellen müssen. Jedes lässt sich ein- oder ausschalten. Ein neuer Agent startet mit drei aktivierten Tools — **Smartes Auflegen**, **Sprachwechsel** und **Voicemail-Erkennung** —, und der Zähler oben in der Liste zeigt, wie viele aktiv sind.
+
+Aktive Tools mit zusätzlichen Einstellungen zeigen ein Zahnradsymbol. Der Einstellungsbereich jedes Tools enthält:
+
+- **Beschreibung** *(optional)* — erklärt dem Modell, wie und wann das Tool verwendet werden soll. Lassen Sie sie leer, um den optimierten Standard-Prompt zu verwenden.
+- **Unterbrechungen deaktivieren** — verhindert, dass der Anrufer unterbricht, während das Tool ausgeführt wird.
+
+#### Intelligentes Auflegen
+
+**Smartes Auflegen** ermöglicht es dem Agenten, den Anruf höflich zu beenden, sobald das Gesprächsziel erreicht ist oder der Anrufer sich verabschiedet. Seine Beschreibung enthält bereits Beispiele für ausdrückliche Verabschiedungen („Tschüss“, „das war's“, „nein danke“) und indirekte (knappe Antworten, sobald das Anliegen erledigt ist, „ich muss los“). So bleibt die Leitung nicht länger offen als nötig.
+
+#### Sprachwechsel
+
+Ermöglicht es dem Agenten, die bevorzugte Sprache des Anrufers zu erkennen und während des Anrufs zu ihr zu wechseln. Es funktioniert nur mit den Sprachen, die Sie unter **Sprache** im Tab **Agent** hinzugefügt haben.
+
+#### Intelligentes Zuhören
+
+Sorgt dafür, dass der Agent still bleibt, wenn der Anrufer etwa „einen Moment“ oder „warten Sie kurz“ sagt, und verhindert so unangenehme Unterbrechungen, während er etwas nachschaut.
+
+#### An Agenten weiterleiten
+
+**An Agent übergeben** übergibt den Anruf an einen spezialisierteren KI-Agenten, wenn das Anliegen des Anrufers außerhalb des Fachgebiets des aktuellen Agenten liegt — zum Beispiel von einem allgemeinen Assistenten an einen Vertriebsagenten.
+
+Wenn Sie es aktivieren, enthält sein Bereich **Übergaberegeln**. Klicken Sie auf **Regel hinzufügen**, um jede Regel festzulegen:
+
+- **Agent** — der Agent, an den übergeben wird.
+- **Bedingung** — wann diese Übergabe erfolgen soll.
+- **Verzögerung vor Übergabe (ms)** — wie lange vor der Übergabe gewartet wird.
+- **Übergabenachricht** — der genaue Satz, der vor der Übergabe gesprochen wird.
+- **Erste Nachricht aktivieren** — ob der Zielagent nach der Übergabe seine Begrüßung spricht.
+
+#### An Nummer weiterleiten
+
+**An Nummer übergeben** verbindet den Anrufer mit einem Teammitglied, wenn ein persönlicher Kontakt nötig ist oder der Anrufer danach fragt — Empfang, Zentrale, Vertrieb oder ein bestimmtes Büro.
+
+#### Regeln für menschliche Weiterleitung
+
+Der Bereich von **An Nummer übergeben** enthält die **Regeln für menschliche Übergabe**, in denen Sie die Bedingungen für die Übergabe an menschliche Mitarbeitende festlegen. Klicken Sie für jede Regel auf **Regel hinzufügen**:
+
+- **Zieltyp** — eine feste **Telefonnummer** oder eine Nummer aus einer dynamischen Variablen.
+- **Telefonnummer** — die Nummer, an die übergeben wird.
+- **Bedingung** — wann diese Regel gelten soll.
+
+Mit **Regel entfernen** löschen Sie eine Regel. Verwenden Sie eine feste Nummer, wenn das Ziel immer gleich ist, und eine dynamische Variable, wenn es vom Gesprächskontext abhängt.
+
+#### Mailbox-Intelligenz
+
+**Voicemail-Erkennung** erkennt, wenn ein Anruf bei einer automatischen Mailbox landet, und reagiert entsprechend. Das ist für ausgehende Agenten entscheidend, bei denen viele Anrufe auf der Mailbox enden.
+
+In den Einstellungen bestimmt **Voicemail-Nachricht (optional)**, was passiert:
+
+- Lassen Sie das Feld leer, um den Anruf sofort zu beenden, sobald die Mailbox erkannt wird.
+- Schreiben Sie eine Nachricht (zum Beispiel „Hallo, dies ist ein automatischer Anruf. Bitte rufen Sie uns zurück, wann es Ihnen passt. Vielen Dank.“), damit sie vor dem Auflegen abgespielt wird.
+
+Das Zahnradsymbol erscheint nur, wenn **Voicemail-Erkennung** eingeschaltet ist. Klicken Sie darauf, um **Tool „Voicemail-Erkennung“ bearbeiten** zu öffnen, wo Sie **Voicemail-Nachricht (optional)** finden.
+
+<Warning>
+  **Häufiger Fehler:** Die Mailbox-Nachricht in den **Konversations-Prompt** schreiben und **Voicemail-Nachricht (optional)** leer lassen. Der Agent legt auf, sobald er die Mailbox erkennt, und sagt die Nachricht aus Ihrem Prompt nicht. Schreiben Sie die Nachricht in **Voicemail-Nachricht (optional)**, oder schalten Sie **Voicemail-Erkennung** aus, wenn der Agent Ihrem Prompt folgen soll.
+</Warning>
+
+#### Beschreibung und Unterbrechung deaktivieren
+
+Wie oben erwähnt, enthält der Bereich jedes System-Tools **Beschreibung** und **Unterbrechungen deaktivieren**. Schreiben Sie nur dann eine Beschreibung, wenn sich das Tool anders als standardmäßig verhalten soll — zum Beispiel, damit **Smartes Auflegen** erst auflegt, wenn eine Buchung bestätigt ist.
+
+### So wählen Sie die richtigen Tools aus
+
+Aktivieren Sie nicht alles. Wählen Sie, was zu Ihrem Anwendungsfall passt:
+
+- Ein eingehender Support-Agent verwendet oft **Smartes Auflegen**, **Sprachwechsel** und **Intelligentes Zuhören**.
+- Ein Agent, der an Menschen weiterleitet, verwendet **An Nummer übergeben** mit klaren Übergaberegeln.
+- Ein ausgehender Agent verwendet oft **Voicemail-Erkennung**, **Smartes Auflegen** und **Sprachwechsel**.
+
+<Warning>
+  **Häufiger Fehler:** Zu viele Tools gleichzeitig aktivieren. Das Verhalten wird schwerer vorherzusagen, zu testen und zu pflegen.
+</Warning>
+
+## Anrufaktion
+
+Im Tab **Anruf-Aktion** wird der Agent mehr als nur eine Stimme und liefert nützliche Ergebnisse: Buchungen, Folge-E-Mails, Tickets, strukturierte Daten und synchronisierte Datensätze — während und nach dem Anruf.
+
+<Frame caption="Screenshot: der Tab Anruf-Aktion. Aktivieren Sie nur die Aktionen, die Ihr Team tatsächlich nutzt.">
+  <img
+    src="/images/agentesia6.png"
+    alt="Der Tab Anrufaktion mit den Schaltern für Terminplanung, E-Mail-Zusammenfassung nach dem Anruf, Intelligenter Opt-Out, Problem- und Beschwerdeverfolgung und WhatsApp nach dem Anruf, dem Webhook-Feld und der Auswahl der Zusammenfassungssprache." />
+</Frame>
+
+Schnellzugriff:
+
+- [Google Kalender einrichten](https://app.callin.io/actions/google-calendar)
+- [Cal.com einrichten](https://app.callin.io/actions/cal)
+
+### Terminplanung
+
+**Terminplanung** ermöglicht es dem Agenten, während des Anrufs Termine direkt in Ihrem Kalender zu buchen. Das ist besonders nützlich für Vertrieb, Onboarding und jeden Ablauf, in dem eine sofortige Buchung Ihnen erspart, dem Kunden später hinterherzulaufen.
+
+Wenn Sie sie aktivieren, fragt der Bereich **Terminplanungs-Konfiguration** nach einem **Terminplanungs-Anbieter**:
+
+- **Google Kalender** — am besten, wenn Sie direkt in einen verbundenen Google-Kalender buchen möchten.
+- **Cal.com** — am besten, wenn Ihre Buchungen bereits über Cal.com laufen.
+
+Wählen Sie dann den Kalender und die Buchungsvorlage, die der Agent verwenden soll. Sie können mehrere Buchungsvorlagen pro Kalender erstellen und verschiedenen Agenten Vorlagen aus unterschiedlichen Kalendern zuweisen.
+
+<Warning>
+  Die Zeitzone des Agenten und die des Kalenders müssen übereinstimmen. Andernfalls bietet oder bestätigt der Agent falsche Uhrzeiten.
+</Warning>
+
+### Zusammenfassungs-E-Mail nach dem Anruf
+
+**E-Mail-Zusammenfassung nach dem Anruf** sendet die Anrufdetails automatisch an die von Ihnen gewählten E-Mail-Adressen, sobald das Gespräch endet, damit Verantwortliche oder Teams ohne manuelles Nachfassen informiert bleiben.
+
+Wenn Sie sie aktivieren, öffnet sich der Bereich **E-Mail-Konfiguration nach Anruf**. Wählen Sie einen Vorlagentyp:
+
+- **Standardvorlage** — füllen Sie **Empfänger** (Adresse eingeben und Enter drücken oder auf **Hinzufügen** klicken), **Betreff** und **Nachricht** aus.
+- **Benutzerdefinierte Vorlage** — schreiben Sie die gesamte E-Mail in HTML im Feld **Vorlagentext**. Mit **Variablen hinzufügen** fügen Sie Anrufdaten ein, etwa `userName`, `phoneNumber`, `direction`, `agent_name`, `duration`, `extractedDataHtml`, `keyMomentsHtml`, `transcriptHtml` und `rawDataHtml`. **HTML formatieren** räumt den Code auf, und **E-Mail-Vorschau** zeigt das Ergebnis.
+
+Außerdem können Sie festlegen:
+
+- **E-Mail-Sprache** — die Sprache der E-Mail.
+- **Anrufdaten einbeziehen** — fügt die Anrufdaten in die E-Mail ein.
+- **Extrahierte Felder einbeziehen** — fügt die mit der *Informationserfassung* erfassten Daten hinzu (siehe unten).
+
+Nach der Einrichtung öffnet das Zahnradsymbol neben dem Schalter den Bereich erneut.
+
+### WhatsApp nach dem Anruf
+
+Sendet eine genehmigte WhatsApp-Vorlage, wenn der Anruf endet. Verbinden Sie zuerst WhatsApp unter **Integrationen → Aktionen**; bis dahin zeigt der Agent **In Integrationen verbinden**.
+
+Wenn Sie es aktivieren, fragt das Fenster **WhatsApp nach dem Anruf** nach:
+
+- **Absender** — die WhatsApp-Nummer, von der die Nachricht gesendet wird.
+- **Vorlage** — die genehmigte Nachricht, die WhatsApp sendet, wenn der Anruf endet.
+- **Empfänger** — **Anrufende Person** (die Person, die gerade angerufen hat) oder **Andere Nummer** (eine Nummer, die Sie eingeben, im internationalen Format, zum Beispiel `+14155552671`).
+- **Vorlagenvariablen** — wählen Sie für jede Variable **Nummer der anrufenden Person**, **Name der anrufenden Person**, **Name des Agenten**, **Anrufzusammenfassung** oder **Eigener Text**.
+
+Zur vollständigen Anleitung: [WhatsApp](/de/integrations/whatsapp). Wenn ein Agent auf WhatsApp mit Ihren Kunden chatten soll, siehe [WhatsApp-Agenten](/de/Create-AI-Agent/WhatsApp-Agents).
+
+### Intelligentes Opt-out
+
+**Intelligenter Opt-Out** bietet Anrufern eine höfliche Möglichkeit, künftige Kontakte abzulehnen. Das ist wichtig für ausgehende Abläufe: Ihre Lead-Listen bleiben sauber. Allein macht das Ihre Kampagnen aber nicht konform mit den Regeln Ihres Landes.
+
+### Problem- und Beschwerdeverfolgung
+
+**Problem- und Beschwerdeverfolgung** erkennt während des Anrufs Probleme oder Beschwerden und erstellt automatisch ein Ticket, damit Ihr Team es im Bereich **Tickets** prüfen, nachverfolgen oder eskalieren kann. Aktivieren Sie sie, wenn jedes Gespräch einen Fall erzeugen können soll, der später bearbeitet wird.
+
+### Daten-Sync (Webhook nach Anruf)
+
+Sendet die Anrufdetails und erfassten Daten in dem Moment an ein anderes System, in dem der Anruf endet. Die richtige Wahl, wenn Sie mit einem CRM, einer Automatisierungsplattform oder einem internen Tool arbeiten, das die Daten ohne manuelles Kopieren braucht.
+
+Geben Sie zur Einrichtung die Webhook-URL ein, die die Daten empfangen soll, und klären Sie vorab, welches System sie empfängt und wie es sie verarbeitet.
+
+### Zusammenfassungssprache
+
+Legt die Sprache der Gesprächszusammenfassungen fest. Die Standardoption **Automatisch (aus dem Gespräch ableiten)** schreibt jede Zusammenfassung in der Sprache, in der der Anruf geführt wurde. Wählen Sie eine feste Sprache aus der durchsuchbaren Liste, wenn Ihr Team die Zusammenfassungen immer in derselben Sprache braucht.
+
+### Informationserfassung (Datenextraktion)
+
+Verwandelt das Gespräch in strukturierte Daten — Namen, Termine, Vorlieben, Städte, interessante Produkte, Kontaktgründe und mehr.
+
+Klicken Sie auf **Entität hinzufügen**, um jede zu erfassende Information festzulegen. Der Bereich **Datenextraktion konfigurieren** fragt nach:
+
+- **Datentyp** — **Zeichenkette**, **Boolesch**, **Zahl** oder **Ganzzahl**.
+- **Kennung** — der interne Name, unter dem der Wert gespeichert wird.
+- **Beschreibung** — genau, was das System extrahieren soll. Sie wird an das Modell übergeben; beschreiben Sie also ausführlich, wie der Wert im Transkript zu finden ist.
+- **Enum-Werte (optional)** — eine geschlossene Liste von Werten, aus denen das Modell wählen kann. Wenn Sie keine hinzufügen, kann das Modell jeden Wert verwenden.
+
+Der Zähler über der Schaltfläche zeigt, wie viele Entitäten Sie festgelegt haben.
+
+### Kontaktdaten erfassen und speichern
+
+Wenn **Kontaktdaten Erfassen und Speichern** aktiviert ist, werden die extrahierten Informationen im Kontaktprofil gespeichert. Das ist nützlich, wenn Sie diese Daten in künftigen Anrufen wiederverwenden oder umfassendere Aufzeichnungen zu jedem Kontakt führen möchten.
+
+### Anrufwiederholung
+
+**Wiederholung & Verbindung (Anruf-Wiederholung)** richtet automatische Wiederholungen ein, wenn ein Anruf auf der Mailbox landet. Das wird vor allem bei ausgehenden Agenten genutzt.
+
+<Note>
+  Die **Anruf-Wiederholung** greift nur bei der Mailbox, auch wenn der Text in der App unbeantwortete Anrufe erwähnt. Für besetzte oder unbeantwortete Anrufe nutzen Sie **Folgeanrufe** unter [Kampagnen](/de/Create-AI-Agent/Campaign).
+</Note>
+
+Sie können konfigurieren:
+
+- **Wiederholungsversuche (Anzahl)** — wie oft das System es erneut versuchen soll, bevor es aufhört (Standard **0**, keine Wiederholung).
+- **Wartezeit zwischen Versuchen (Wiederholungsverzögerung)** — wie viele Minuten zwischen den Versuchen gewartet wird (Standard **30**).
+
+<Tip>
+  Aktivieren Sie nur die Aktionen, die Ihr Team tatsächlich nutzt. Jede aktivierte Automatisierung ist ein kleiner Pflegeaufwand. Wenige, gut gewählte Aktionen sind besser als eine lange Liste halb genutzter.
+</Tip>

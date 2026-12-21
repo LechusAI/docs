@@ -1,0 +1,217 @@
+---
+title: "Agentes de WhatsApp"
+description: "Cómo crear un agente que chatea con tus clientes en WhatsApp, asignarle un número de WhatsApp, elegir un plan y configurar notas de voz, PDF y archivos."
+icon: "comment-dots"
+---
+
+[Abrir la página de Agentes de IA en Callin.io](https://app.callin.io/agents)
+
+Un **agente de WhatsApp** responde a los mensajes que tus clientes envían a tu número de WhatsApp. Funciona por chat, directamente en WhatsApp: no hace ni contesta llamadas de teléfono.
+
+<Note>
+  No es lo mismo que **WhatsApp después de la llamada**, donde un agente de voz envía un único mensaje de plantilla aprobada cuando termina una llamada. Para eso, consulta [WhatsApp](/es/integrations/whatsapp).
+</Note>
+
+<Frame caption="Vídeo: las pestañas de un agente de WhatsApp y la ventana para asignar su número.">
+  <video autoPlay muted loop playsInline src="/images/whatsapp-agents-tour.mp4" />
+</Frame>
+
+## Agentes de WhatsApp y agentes de voz
+
+| | Agente de voz (Voz premium) | Agente de WhatsApp |
+|---|---|---|
+| Canal | Llamadas de teléfono y widget para sitio web | Chat de WhatsApp |
+| Número | Un número de teléfono | Un número de WhatsApp conectado |
+| Cómo se cuenta el uso | Minutos | Mensajes, con un plan mensual por número de WhatsApp |
+| Modelos de IA | Nueve modelos | **Claude Haiku 5.5** y **Claude Sonnet 5.5** |
+| Editor | Nueve pestañas | Cinco pestañas: **Agente**, **Conversaciones**, **Base de conocimiento**, **Herramientas** y **Avanzado** |
+| Saludo y dirección de la llamada | Sí | No |
+| Cómo se prueba | **Probar llamada** y **Probar agente de IA** | Escribiendo a su número desde WhatsApp |
+
+## Crear un agente de WhatsApp
+
+<Steps>
+  <Step>
+    Conecta tu cuenta de WhatsApp Business en **Integraciones → Acciones**, si todavía no lo has hecho. Consulta [Conectar WhatsApp](/es/integrations/whatsapp#conectar-whatsapp).
+  </Step>
+  <Step>
+    Ve a **Agentes de IA**, haz clic en **Crear agente** y elige cómo empezar. Consulta [Crear un agente](/es/Create-AI-Agent/Create-Agent).
+  </Step>
+  <Step>
+    En el último paso, selecciona **WhatsApp** y haz clic en **Crear agente**.
+  </Step>
+  <Step>
+    Escribe las instrucciones en la pestaña **Agente** y haz clic en **Guardar**.
+  </Step>
+  <Step>
+    Haz clic en **Asignar número de WhatsApp** y elige el número que atenderá el agente (se explica a continuación).
+  </Step>
+</Steps>
+
+## Asignar un número de WhatsApp
+
+El agente solo responde cuando tiene un número de WhatsApp. Puedes asignarlo desde el editor, arriba a la derecha, o desde la fila del agente en **Agentes de IA**.
+
+<Steps>
+  <Step>
+    Haz clic en **Asignar número de WhatsApp**. La ventana lista los números de WhatsApp conectados a tu cuenta, con su estado: **Disponible** o **En este agente**.
+  </Step>
+  <Step>
+    Haz clic en **Asignar** junto al número y confirma. Se aplica al momento: no hace falta hacer clic en **Guardar**.
+  </Step>
+</Steps>
+
+<Frame caption="Captura: elige qué número de WhatsApp atiende el agente.">
+  <img
+    src="/images/whatsapp-agent-assign-number.png"
+    alt="La ventana Asignar número de WhatsApp con el enlace Planes de WhatsApp, el buscador y un número con el estado Disponible y el botón Asignar." />
+</Frame>
+
+Cuando ya tiene un número, el botón cambia a **Gestionar número de WhatsApp**. Para quitar el número, haz clic en **Desvincular** y confirma.
+
+<Warning>
+  Cuando desvinculas el número, el agente deja de responder a los mensajes que llegan a él.
+</Warning>
+
+## Planes de WhatsApp
+
+Cada plan es un paquete mensual para **un número de WhatsApp**. Para ver los planes, haz clic en **Planes de WhatsApp**, en la parte superior del editor del agente.
+
+| Plan | Precio al mes | Con Claude Haiku 5.5 | Con Claude Sonnet 5.5 | Notas de voz |
+|---|---|---|---|---|
+| **Gratis** | 0 \$ | 100 | 100 | 100 |
+| **WhatsApp Basic** | 50 \$ | 20.000 | 2.000 | 1.000 |
+| **WhatsApp Advanced** | 100 \$ | 45.000 | 4.500 | 2.000 |
+| **WhatsApp Pro** | 200 \$ | 100.000 | 10.000 | 4.000 |
+
+- Cuentan tanto los mensajes que recibes como las respuestas que envía el agente.
+- Las tres cantidades **no se suman**. Son tres formas de gastar el mismo paquete: lo que dure depende del modelo que elijas y de las notas de voz.
+
+<Frame caption="Captura: los planes de WhatsApp, con los mensajes incluidos al mes.">
+  <img
+    src="/images/whatsapp-agent-plans.png"
+    alt="La página Precios de WhatsApp con los planes Gratis, WhatsApp Basic, WhatsApp Advanced y WhatsApp Pro, y los mensajes que incluye cada uno con Claude Haiku 5.5, Claude Sonnet 5.5 y notas de voz." />
+</Frame>
+
+<Tip>
+  **Claude Haiku 5.5** te da unas diez veces más mensajes que **Claude Sonnet 5.5** en los planes de pago. Empieza con Haiku y cambia a Sonnet solo si necesitas respuestas más elaboradas.
+</Tip>
+
+## Agente
+
+La pestaña **Agente** contiene las instrucciones, la voz, el idioma y el modelo de IA.
+
+<Frame caption="Captura: la pestaña Agente de un agente de WhatsApp, con instrucciones de ejemplo.">
+  <img
+    src="/images/whatsapp-agent-editor.png"
+    alt="La pestaña Agente con instrucciones de ejemplo para una clínica dental en Prompt de conversación, el botón Agregar variables y la zona horaria debajo, y los paneles Voz, Idioma e Inteligencia de IA (LLM) a la derecha." />
+</Frame>
+
+- **Prompt de conversación** — las instrucciones del agente: quién es, qué debe conseguir y qué reglas debe seguir. Debajo del editor, **Agregar variables** inserta variables.
+- **Zona horaria** — el menú de la derecha, debajo del prompt. Pon la zona horaria real de tu negocio, para que el agente entienda bien *hoy* o *mañana*.
+- **Variables Dinámicas** — marcadores como `{{agent_name}}` que se sustituyen por valores reales en el chat.
+- **Voz** — la voz que usa el agente cuando responde a una nota de voz con otra nota de voz.
+- **Idioma** — el idioma por defecto. Usa **Añadir idiomas adicionales** para que el agente pueda cambiar de idioma. Para cada idioma adicional, **Asignar voz** le da su propia voz.
+- **Inteligencia de IA (LLM)** — **Claude Haiku 5.5** (el modelo por defecto: respuestas rápidas a bajo costo) o **Claude Sonnet 5.5** (respuestas más elaboradas, pero cada una cuesta más).
+
+<Tip>
+  Escribe las instrucciones para un chat, no para una llamada. Explica que los clientes escriben por WhatsApp, pide mensajes cortos de dos o tres frases y dile al agente que haga una sola pregunta cada vez.
+</Tip>
+
+No hay saludo: la conversación empieza cuando escribe el cliente. Tampoco hay **Dirección de la llamada**.
+
+## Conversaciones
+
+La pestaña **Conversaciones** muestra los chats con este agente. Busca por nombre, número o mensaje, y usa **Rango de fechas** para filtrarlos. Hasta que alguien escriba al número del agente, verás *Aún no hay conversaciones*.
+
+## Base de conocimiento
+
+La pestaña **Base de conocimiento** contiene la información que el agente puede usar durante un chat. Haz clic en **Agregar** para buscar un elemento que ya tienes o para crear uno nuevo:
+
+- **Agregar URL** — una página web.
+- **Agregar archivos** — documentos.
+- **Crear carpeta** — para tener tus elementos ordenados.
+- **Crear texto** — un texto que escribes tú.
+
+Usa el buscador, **Tipo** y **Ordenar** para encontrar un elemento en la lista.
+
+## Herramientas
+
+Haz clic en **Agregar herramienta** para añadir una de tus herramientas, o en **Añadir herramienta webhook** para crear una. Consulta [Herramientas](/es/Create-AI-Agent/Create-Tools).
+
+Los agentes de WhatsApp no tienen servidores MCP ni **Herramientas del sistema**.
+
+## Avanzado
+
+La pestaña **Avanzado** define lo que el agente puede hacer en el chat además de escribir. Las notas de voz, los PDF y la navegación web vienen desactivados.
+
+<Frame caption="Captura: la pestaña Avanzado con las notas de voz y la generación de PDF activadas.">
+  <img
+    src="/images/whatsapp-agent-advanced.png"
+    alt="La pestaña Avanzado con Voz a texto, Texto a voz y Generación de PDF activados, y una guía de PDF de ejemplo." />
+</Frame>
+
+### Notas de voz
+
+- **Voz a texto** — el agente entiende las notas de voz que envían los clientes. Si está desactivado, el agente responde pidiendo un mensaje de texto.
+- **Texto a voz** — el agente responde a una nota de voz con otra nota de voz. Si está desactivado, responde por escrito. Los mensajes escritos siempre reciben una respuesta de texto.
+
+### PDF
+
+Activa **Generación de PDF** para que el agente pueda crear un PDF y enviarlo en el chat.
+
+**Guía de PDF** *(opcional)* le dice cuándo crear un PDF, qué incluir y qué aspecto debe tener: nombre de la marca, color principal y un enlace a tu logo. Por ejemplo: "Envía una lista de precios de una página cuando alguien pida los precios por escrito."
+
+### Archivos
+
+Sube archivos que el agente pueda enviar, como un folleto o una lista de precios. Haz clic en **Añadir archivo**, elige el archivo y añade un nombre y una nota que diga cuándo enviarlo. Puedes subir archivos PDF, Word, PowerPoint, Excel o de texto de hasta 20 MB.
+
+### Navegación web
+
+Activa **Browserbase** para que el agente pueda buscar y abrir páginas web durante el chat.
+
+## Probar el agente
+
+Los agentes de WhatsApp no tienen **Probar llamada** ni **Probar agente de IA**. Para probar uno:
+
+<Steps>
+  <Step>
+    Haz clic en **Guardar** para conservar los cambios.
+  </Step>
+  <Step>
+    Comprueba que el agente tiene un número de WhatsApp asignado.
+  </Step>
+  <Step>
+    Desde tu teléfono, escribe a ese número por WhatsApp, como lo haría un cliente.
+  </Step>
+  <Step>
+    Revisa el chat en la pestaña **Conversaciones**.
+  </Step>
+</Steps>
+
+## Solución de problemas
+
+### "El agente no responde en WhatsApp"
+
+**Causa:** Puede que el agente no tenga un número de WhatsApp.\
+**Solución:** Abre el agente. Si el botón de arriba dice **Asignar número de WhatsApp**, todavía no tiene número: asígnale uno.
+
+### "Mi número no aparece en la ventana Asignar número de WhatsApp"
+
+**Causa:** La ventana solo lista los números de WhatsApp conectados a tu cuenta.\
+**Solución:** Conecta el número en **Integraciones → Acciones**. Consulta [Conectar WhatsApp](/es/integrations/whatsapp#conectar-whatsapp).
+
+### "El agente pide un mensaje de texto cuando envío una nota de voz"
+
+**Causa:** **Voz a texto** está desactivado.\
+**Solución:** Actívalo en la pestaña **Avanzado** y haz clic en **Guardar**.
+
+### "El agente entiende mis notas de voz, pero responde por escrito"
+
+**Causa:** **Texto a voz** está desactivado.\
+**Solución:** Actívalo en la pestaña **Avanzado** y haz clic en **Guardar**.
+
+### "No encuentro Probar llamada ni Probar agente de IA"
+
+**Causa:** Los agentes de WhatsApp no tienen esos botones.\
+**Solución:** Escribe al número del agente desde WhatsApp. Consulta [Probar el agente](#probar-el-agente).

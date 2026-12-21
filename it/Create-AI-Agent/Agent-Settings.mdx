@@ -1,0 +1,414 @@
+---
+title: "Impostazioni dell'agente"
+description: "Come impostare il prompt, il saluto, la voce, la lingua, il modello AI, la base di conoscenza e le opzioni avanzate di un agente vocale, e come controllare le sue chiamate e i suoi risultati."
+icon: "sliders"
+---
+
+[Apri la pagina degli Agenti AI in Callin.io](https://app.callin.io/agents)
+
+Questa pagina spiega le impostazioni che definiscono come si comporta un agente vocale: le schede **Agente**, **Base di conoscenza**, **Conversazione**, **Analisi** e **Avanzate** del suo editor.
+
+Le altre schede hanno una pagina dedicata: [Flusso di lavoro](/it/Create-AI-Agent/Agent-Workflow), [Strumenti e azioni di chiamata](/it/Create-AI-Agent/Agent-Tools-And-Call-Actions) e [Widget del sito web](/it/Create-AI-Agent/Website-Widget).
+
+<Note>
+  Questa pagina descrive gli agenti creati con **Voce premium**. Gli altri tipi possono mostrare opzioni diverse. Vedi [Agenti a latenza ultra-bassa](/it/Create-AI-Agent/Ultra-Low-Latency-Agents), [Agenti WhatsApp](/it/Create-AI-Agent/WhatsApp-Agents) e [Stack personalizzato](/it/Create-AI-Agent/Create-Agent-Enchanced#stack-personalizzato).
+</Note>
+
+## Agente
+
+La scheda **Agente** è dove definisci l'identità e il comportamento principale del tuo assistente: cosa dice, quale voce e lingua usa, quale modello di AI lo alimenta e se risponde alle chiamate in entrata, fa chiamate in uscita o entrambe.
+
+<Frame caption="Schermata: la scheda Agente, dove imposti il prompt, la voce, la lingua, il modello e la direzione della chiamata.">
+  <img
+    src="/images/agentesia2.png"
+    alt="La scheda Agente con l'editor del Prompt conversazionale a sinistra e i pannelli Voce, Lingua, Intelligenza IA (LLM) e Direzione chiamata a destra." />
+</Frame>
+
+### Prompt conversazionale
+
+Il **Prompt conversazionale** è l'insieme principale di istruzioni che il tuo agente segue durante la chiamata: gli obiettivi da raggiungere e i limiti da rispettare per restare in linea con il tuo brand e con le norme. Pensalo come il manuale dell'agente.
+
+Un nuovo agente parte con un modello organizzato in tre sezioni da adattare:
+
+- **Personalità** — chi è l'agente e che ruolo ha.
+- **Contesto** — il contesto in cui lavora (chiamata di supporto, prenotazione di appuntamenti, reception e così via).
+- **Tono** — come deve suonare (calmo, cordiale, professionale, breve).
+
+Dopo queste tre, aggiungi regole operative che guidino le decisioni dell'agente durante la chiamata. Alcune che funzionano bene nella maggior parte dei casi:
+
+- Fai una sola domanda di chiarimento alla volta.
+- Porta sempre l'utente verso il passo utile successivo.
+- Usa la base di conoscenza per le risposte di riferimento.
+- Rispondi in modo breve, a meno che l'utente non chieda più dettagli.
+- Non inventare risposte. Se l'informazione non è chiara, dillo.
+
+<Tip>
+  Scrivi il prompt come se stessi spiegando il lavoro a un nuovo collega al primo giorno. Operativo e chiaro, non decorativo.
+</Tip>
+
+### Aggiungi variabili e variabili dinamiche
+
+Il pulsante **Aggiungi variabili**, sotto l'editor del prompt (e sotto il saluto), inserisce segnaposto che vengono sostituiti con valori reali durante la chiamata. Il menu ha due gruppi:
+
+- **Variabili di sistema** — valori che Callin.io compila automaticamente: `system__agent_id`, `system__called_number`, `system__time_utc`, `system__time`, `system__timezone` e `system__call_id`. Gli agenti a **Latenza ultra-bassa** hanno solo `system__time` e `system__timezone`.
+- **Variabili personalizzate** — le tue variabili, come `agent_name`. Clicca su **Nuova variabile** per crearne una.
+
+Le variabili compaiono come chip sotto l'editor e nel pannello **Variabili Dinamiche**, in fondo alla scheda, dove ne imposti il valore. Per esempio, `{{agent_name}}` prende per impostazione predefinita il nome dell'agente.
+
+È l'approccio giusto quando vuoi riutilizzare lo stesso agente per brand, sedi o servizi diversi senza riscrivere il prompt ogni volta.
+
+### Fuso orario
+
+Accanto ad **Aggiungi variabili** c'è il selettore del fuso orario (per esempio **Roma (GMT+1)**), con una ricerca per trovare qualsiasi città. È il riferimento orario che l'agente usa quando parla di *oggi*, *domani*, *questo pomeriggio* o di qualsiasi orario durante la chiamata.
+
+Imposta sempre il fuso orario reale dell'attività che l'agente rappresenta. Un fuso orario sbagliato porta a orari di appuntamento sbagliati.
+
+### Personalità predefinita
+
+L'icona a ingranaggio accanto al fuso orario apre l'interruttore **Personalità predefinita**. È disattivato per impostazione predefinita. Se lo attivi, Callin.io aggiunge al prompt alcune linee guida generali, per esempio: non ripetere chi sei se non te lo chiedono, dare risposte utili e informative, fare domande di chiarimento quando serve ed essere cortese, professionale, chiaro e conciso.
+
+Attivalo se il tuo prompt è breve e vuoi aggiungere queste buone pratiche. Se il tuo prompt le copre già, lascialo disattivato.
+
+### Messaggio di benvenuto
+
+Il **Messaggio di benvenuto** è la prima cosa che l'agente dice quando inizia la chiamata. Un buon saluto dice a chi chiama con chi sta parlando e che tipo di aiuto può ricevere, in una frase breve. Puoi usare anche le variabili, per esempio `Ciao, sono {{agent_name}}. Grazie per aver chiamato, come posso aiutarti?`
+
+Alcuni esempi:
+
+- Supporto: "Ciao, sono l'assistente di supporto. Raccontami cosa succede e ti aiuto passo dopo passo."
+- Appuntamenti: "Ciao, sono l'assistente prenotazioni. Posso aiutarti a fissare, spostare o annullare un appuntamento."
+- Reception: "Ciao, grazie per aver chiamato. Sono l'assistente virtuale e ti aiuto con la tua richiesta."
+
+### Consenti interruzioni
+
+**Consenti interruzioni**, accanto al saluto, permette a chi chiama di interrompere l'agente mentre pronuncia il primo messaggio. È attivato per impostazione predefinita, cosa che risulta naturale nella maggior parte dei flussi di supporto, reception e assistenza clienti.
+
+<Warning>
+  **Errore comune:** Lasciare attive le interruzioni quando il saluto contiene informazioni che chi chiama deve sentire per intero, come un avviso legale o l'avviso di registrazione. In questo caso, disattivale.
+</Warning>
+
+### Voce
+
+La **Voce** controlla come suona il tuo agente. Non cambia ciò che dice, ma influisce molto su come si sente chi chiama: chiarezza, fiducia e impressione generale.
+
+Clicca sulla voce selezionata (indicata come **Principale**) per aprire il pannello della voce:
+
+- **Voce** — clicca per aprire **Seleziona voce**, che ha tre schede:
+  - **Esplora** — il catalogo delle voci disponibili, con ricerca e filtri per lingua e genere.
+  - **Clonato** — le voci che hai clonato nel tuo account.
+  - **Aggiungi** — importa una voce da ElevenLabs incollando il suo link di condivisione di VoiceLab e dandole un nome.
+- **Modalità espressiva** — attiva per impostazione predefinita. Permette all'agente di esprimersi con tag audio, come un'emozione, una velocità o un accento.
+- **Tag audio suggeriti** — fino a 20 tag che la voce può usare per le sfumature emotive, come *entusiasta*, *preoccupato*, *paziente*, *sussurrando*, *accento americano* o *ridendo*. Clicca su un tag per aggiungerlo e indica quando l'agente deve usarlo, oppure clicca su **Aggiungi** per crearne uno tuo. Sono suggerimenti: l'agente può usare anche tag non presenti nell'elenco.
+
+Quando la **Modalità espressiva** è disattivata, il pannello mostra al suo posto tre cursori:
+
+- **Velocità** — quanto parla veloce l'agente, da **Più lento** a **Più veloce** (predefinito **1**).
+- **Stabilità** — da **Più espressivo** a **Più costante** (predefinito **50%**).
+- **Somiglianza** — quanto il parlato somiglia alla voce originale, da **Basso** ad **Alto** (predefinito **75%**).
+
+<Frame caption="Schermata: il pannello della voce con la Modalità espressiva disattivata.">
+  <img
+    src="/images/agent-settings-voice.png"
+    alt="Il pannello Voce con la voce selezionata, la Modalità espressiva disattivata e i cursori Velocità, Stabilità e Somiglianza." />
+</Frame>
+
+### Aggiungi voce aggiuntiva
+
+Clicca su **Aggiungi voce aggiuntiva** per aggiungere voci secondarie, utili quando lo stesso agente gestisce più lingue o segmenti di clienti diversi. Per ognuna imposti:
+
+- **Voce** — la voce da usare.
+- **Etichetta** — un identificatore unico che il modello usa per riferirsi a questa voce.
+- **Lingua** — la lingua di questa voce (per impostazione predefinita, *Come agente*).
+- **Descrizione** — quando l'agente deve usare questa voce, per esempio "Per qualsiasi parola in spagnolo" o "Ogni volta che parla Joe".
+
+Clicca su **Aggiungi voce** per salvarla.
+
+### Impostazioni voce comuni
+
+L'icona a ingranaggio accanto a **Voce** apre le **Impostazioni voce comuni**, due controlli audio condivisi da tutte le voci dell'agente:
+
+- **Formato di output TTS** — il formato dell'audio generato: **PCM 8000 Hz**, **PCM 16000 Hz** (*consigliato*), **PCM 22050 Hz**, **PCM 24000 Hz**, **PCM 44100 Hz**, **PCM 48000 Hz** o **ulaw 8000 Hz** (*telefonia*). PCM 16000 Hz è un buon equilibrio tra qualità audio e velocità di elaborazione.
+- **Ottimizza latenza streaming** — una scala da **0** a **4** (predefinito: **3**). I valori più alti fanno iniziare a parlare l'agente prima, con una qualità audio leggermente inferiore.
+
+### Lingua
+
+**Lingua** imposta la lingua predefinita dell'agente (indicata come **Predefinito**). Clicca per sceglierne un'altra dall'elenco con ricerca.
+
+Clicca su **Aggiungi altre lingue** per scegliere le altre lingue in cui l'agente può passare durante la conversazione. Il pannello ha una ricerca e l'opzione **Seleziona tutte le lingue**.
+
+Attiva solo le lingue che ti servono davvero. Aggiungere lingue "per sicurezza" rende di solito il comportamento meno prevedibile. Per cambiare lingua automaticamente deve essere attivo anche lo strumento di sistema **Cambio lingua** (vedi [Cambio lingua](/it/Create-AI-Agent/Agent-Tools-And-Call-Actions#cambio-lingua)).
+
+### Intelligenza IA (LLM)
+
+**Intelligenza IA (LLM)** è il modello linguistico che alimenta l'agente. L'**LLM** (Large Language Model) è ciò che capisce chi chiama, segue le regole del prompt, usa la base di conoscenza e genera ogni risposta.
+
+Clicca sul modello selezionato per aprire il pannello **LLM**, e clicca di nuovo per vedere l'elenco. Ogni modello mostra una breve descrizione e la latenza approssimativa, come *~179ms*. Puoi scegliere tra nove modelli: **Neuron 1.0**, **Neuron 2.0**, **Neuron 3.0**, **GPT-OSS 120B**, **GLM-4.5 Air**, **GPT-4.1 Nano**, **GPT-5 Nano**, **Gemini 2.5 Flash Lite** e **Gemini 2.5 Flash** (il modello predefinito).
+
+<Frame caption="Schermata: l'elenco dei modelli, con la latenza approssimativa di ognuno.">
+  <img
+    src="/images/agent-settings-llm.png"
+    alt="Il pannello LLM con i nove modelli e la loro latenza: Neuron 1.0, Neuron 2.0, Neuron 3.0, GPT-OSS 120B, GLM-4.5 Air, GPT-4.1 Nano, GPT-5 Nano, Gemini 2.5 Flash Lite e Gemini 2.5 Flash." />
+</Frame>
+
+Il modello influisce direttamente su tre cose:
+
+- Quanto bene l'agente capisce cosa intende chi chiama.
+- Quanto velocemente risponde.
+- Quanto resta coerente nelle conversazioni lunghe.
+
+Per gli agenti dedicati agli appuntamenti e ai flussi di prenotazione, **Gemini 2.5** è una scelta pratica e solida.
+
+### Budget di ragionamento e temperatura
+
+Il pannello **LLM** include anche queste impostazioni. Dipendono dal modello: per esempio, **Gemini 2.5 Flash** le mostra entrambe, mentre **Neuron 1.0** mostra solo **Temperatura**.
+
+- **Budget di ragionamento** — controlla quanti token di ragionamento interno può usare il modello prima di rispondere. È disattivato per impostazione predefinita. Più ragionamento può migliorare le risposte complesse ma aggiunge latenza, quindi provalo in chiamate reali.
+- **Temperatura** — controlla quanto sono creative o deterministiche le risposte (predefinito: **0.5**). I valori bassi rendono l'agente più concentrato e prevedibile; quelli alti più creativo e meno prevedibile.
+
+Per gli agenti di supporto, appuntamenti e operativi, tieni la temperatura bassa. Riserva le temperature alte ai casi creativi o esplorativi.
+
+### Direzione chiamata
+
+**Direzione chiamata** decide come partecipa l'agente al flusso delle chiamate:
+
+- **In uscita** — l'agente fa le chiamate (campagne, promemoria, conferme, follow-up). È l'opzione predefinita di un nuovo agente.
+- **In entrata** — l'agente risponde alle chiamate in arrivo (supporto, reception, assistenza clienti).
+- **Entrambi** — lo stesso agente gestisce chiamate in entrata e in uscita.
+
+<Note>
+  Gli agenti a **Latenza ultra-bassa** (Avanzato) non hanno l'impostazione **Direzione chiamata**. Vedi [Agenti a latenza ultra-bassa](/it/Create-AI-Agent/Ultra-Low-Latency-Agents).
+</Note>
+
+<Warning>
+  **Errore comune:** Lasciare un nuovo agente **In uscita** quando deve rispondere alle chiamate. Un agente in uscita non risponde alle chiamate in entrata, anche se ha un numero assegnato. Impostalo su **In entrata** o **Entrambi**.
+</Warning>
+
+## Base di conoscenza
+
+La scheda **Base di conoscenza** dà al tuo agente informazioni aggiuntive per rispondere alle domande. È ideale per contenuti lunghi o dettagliati —come manuali, FAQ o policy— che non entrano nel prompt principale.
+
+<Frame caption="Schermata: la scheda Base di conoscenza. Aggiungi i documenti che questo agente può usare per rispondere.">
+  <img
+    src="/images/agentesia4.png"
+    alt="La scheda Base di conoscenza di un agente con il pulsante per aggiungere documenti e l'elenco dei documenti che l'agente può usare." />
+</Frame>
+
+### A cosa serve questa scheda
+
+Questa scheda collega i documenti della tua Base di conoscenza globale a un agente specifico. **Non** crea contenuti: questo si fa nel gestore della Base di conoscenza.
+
+Accesso rapido:
+
+- [Apri il gestore della Base di conoscenza](https://app.callin.io/knowledge-base)
+
+Un modo utile di vederla:
+
+- Il **prompt** definisce come deve comportarsi l'agente.
+- La **base di conoscenza** definisce il contenuto di riferimento che l'agente può consultare quando risponde.
+
+### Quando usare una base di conoscenza
+
+Usala quando il contenuto è:
+
+- Lungo (manuali, policy, documentazione interna).
+- Aggiornato spesso.
+- Già pubblicato come articoli o pagine.
+- Più facile da mantenere separato dal prompt.
+
+Fonti tipiche: FAQ, guide di prodotto, articoli di supporto, policy, riferimenti interni.
+
+### Fonti di contenuto supportate
+
+Il gestore della Base di conoscenza organizza i contenuti in due tipi di fonti:
+
+- **File** — documenti caricati.
+- **Web** — pagine pubblicate o documentazione online.
+
+### Cosa vedi quando una base è collegata
+
+La scheda elenca tutti i documenti che l'agente può usare. Se non ce ne sono ancora, mostra *Nessun documento aggiunto*.
+
+### Azioni principali
+
+Clicca su **Aggiungi documento** per aprire il selettore dei documenti:
+
+- Usa la ricerca per trovare un documento della tua Base di conoscenza e selezionalo per renderlo disponibile a questo agente.
+- Se il documento non esiste ancora, clicca su **Aggiungi documento** in fondo al selettore. Ti porta al gestore della Base di conoscenza, dove puoi crearlo.
+
+### Pannello di selezione della base di conoscenza
+
+Nel gestore della Base di conoscenza puoi passare da **File** a **Web**, cercare i tuoi contenuti e usare **Crea base di conoscenza** per organizzare i documenti in gruppi. Una volta che un documento è lì, compare nel selettore dei documenti dell'agente.
+
+### Flusso consigliato
+
+Il modo più ordinato di lavorare è separare la creazione dalla selezione:
+
+<Steps>
+  <Step>
+    Crea e organizza i tuoi documenti nel gestore della Base di conoscenza.
+  </Step>
+  <Step>
+    Torna in questa scheda e aggiungi i documenti di cui l'agente ha bisogno.
+  </Step>
+</Steps>
+
+<Tip>
+  Tieni le regole di comportamento nel prompt e i contenuti di riferimento nella Base di conoscenza. Questa separazione rende gli aggiornamenti molto più semplici.
+</Tip>
+
+## Conversazione
+
+La scheda **Conversazione** elenca tutte le chiamate gestite da questo agente, in entrata e in uscita. È qui che controlli cosa è successo in ogni chiamata.
+
+<Frame caption="Schermata: la scheda Conversazione. Cerca e filtra le chiamate dell'agente.">
+  <img
+    src="/images/ai-agents-conversation.png"
+    alt="La scheda Conversazione con la barra Cerca chiamate e i filtri: numero di telefono, ID chiamata, squad, stato, direzione, appuntamento, trasferimento di chiamata, segreteria, intervallo di date, durata, origine, ID campagna, sentiment e ID ticket. Sotto, l'elenco delle chiamate con durata, origine, stato, obiettivi ed esiti." />
+</Frame>
+
+### Ricerca e filtri
+
+- **Cerca chiamate...** — trova una chiamata nell'elenco.
+- **Filtri** — restringi l'elenco per **Numero di telefono**, **ID chiamata**, **Squad**, **Stato**, **Direzione**, **Appuntamento**, **Trasferimento di chiamata**, **Segreteria telefonica**, **Intervallo di date**, **Durata chiamata**, **Origine**, **ID campagna**, **Sentimento** o **ID ticket**.
+
+Finché l'agente non fa o riceve la sua prima chiamata, la scheda mostra *Nessuna chiamata in entrata o in uscita*.
+
+<Tip>
+  Dopo aver modificato il prompt o il flusso, fai qualche chiamata di prova e controllala qui. Leggere le trascrizioni è il modo più veloce per capire dove l'agente esce dal percorso.
+</Tip>
+
+## Analisi
+
+La scheda **Analisi** mostra come sta andando questo agente, rispetto al periodo precedente della stessa durata.
+
+<Frame caption="Schermata: la scheda Analisi. Scegli il periodo e come raggruppare i dati.">
+  <img
+    src="/images/ai-agents-analytics.png"
+    alt="La scheda Analisi con i selettori del periodo e del raggruppamento." />
+</Frame>
+
+### Periodo e raggruppamento
+
+- **Periodo** — **Ultime 24 ore**, **Ultimi 7 giorni** (predefinito), **Ultimi 30 giorni**, **Ultimi 90 giorni** o **Intervallo personalizzato**.
+- **Raggruppa per** — **Ora**, **4 ore**, **Giorno**, **Settimana** o **Mese**.
+
+Se non ci sono chiamate nel periodo selezionato, la scheda suggerisce un periodo più ampio o una chiamata di prova e offre il pulsante **Vedi conversazioni**, che ti porta alla scheda **Conversazione**.
+
+## Avanzate
+
+La scheda **Avanzate** è dove affini l'agente: come acquisisce l'audio, come gestisce i silenzi e i tempi di attesa, come tratta i dati delle chiamate e come funziona negli scenari di telefonia in uscita.
+
+La maggior parte degli agenti funziona bene senza toccare nulla qui. Apri questa scheda quando vuoi più precisione o quando qualcosa di specifico non va del tutto bene.
+
+<Frame caption="Schermata: la scheda Avanzate. La maggior parte degli agenti funziona bene con i valori predefiniti.">
+  <img
+    src="/images/agentesia8.png"
+    alt="La scheda Avanzate con il blocco Memoria (Ricorda chi chiama), il blocco Voce e comprensione e il blocco Flusso di conversazione." />
+</Frame>
+
+La scheda è divisa in sette blocchi: **Memoria**, **Voce e comprensione**, **Flusso di conversazione**, **Suono di sottofondo**, **Timeout soft**, **Privacy e dati** ed **Extra telefonia**.
+
+### Memoria
+
+**Ricorda chi chiama** salva i dettagli utili dopo ogni chiamata e li usa la volta successiva in cui l’agente riconosce la stessa persona. Per impostazione predefinita, ogni persona viene riconosciuta dal numero da cui chiama. È disattivato per impostazione predefinita.
+
+<Tip>
+  Attivalo negli agenti che parlano spesso con gli stessi clienti, come quelli di assistenza o di appuntamenti, così chi chiama non deve ripetere i propri dati.
+</Tip>
+
+### Voce e comprensione
+
+Regola come l'agente acquisisce l'audio e quali termini privilegia.
+
+#### Qualità di cattura vocale
+
+Imposta il formato audio usato per elaborare il parlato. Le opzioni sono **PCM 8000 Hz**, **PCM 16000 Hz** (*consigliato*), **PCM 22050 Hz**, **PCM 24000 Hz**, **PCM 44100 Hz**, **PCM 48000 Hz** e **ulaw 8000 Hz**.
+
+Nella maggior parte dei casi, lascia **PCM 16000 Hz**. È il miglior equilibrio tra qualità audio e velocità di elaborazione. **ulaw 8000 Hz** è pensato specificamente per la telefonia.
+
+#### Parole chiave prioritarie
+
+Ti permette di elencare, separati da virgole, i termini che l'agente deve privilegiare nel riconoscimento vocale. È utile per nomi di brand, prodotti, termini tecnici, sigle, codici o cognomi insoliti che il modello potrebbe capire male, per esempio *SolarMax, AcmeCorp, IBAN, franchigia*.
+
+### Flusso di conversazione
+
+Controlla il ritmo dell'agente: quanto velocemente interviene, quanta pazienza ha con chi parla lentamente e quando deve chiudere dopo un silenzio.
+
+#### Prontezza
+
+Quanto velocemente interviene l'agente quando chi chiama smette di parlare:
+
+- **Paziente** — attende di più prima di rispondere.
+- **Normale** — equilibrato (predefinito).
+- **Pronto** — risponde rapidamente.
+
+**Normale** va bene nella maggior parte dei casi.
+
+#### Pazienza nello spelling
+
+Rende l'agente più paziente quando chi chiama fa lo spelling lentamente —nomi, email, numeri identificativi— così non lo interrompe a metà. Opzioni:
+
+- **Auto** — l'opzione predefinita, consigliata quando l'agente raccoglie spesso dati dettati lettera per lettera.
+- **Off** — mantiene i tempi normali.
+
+#### Prendere la parola dopo il silenzio
+
+Quanti secondi l'agente attende la risposta di chi chiama prima di parlare di nuovo (predefinito: **7**). Se chi chiama resta in silenzio per quel tempo, l'agente torna a rivolgersi a lui. Valori bassi danno più ritmo; valori alti lasciano a chi chiama più tempo per pensare.
+
+#### Terminare la conversazione dopo il silenzio
+
+Quanti secondi di silenzio devono passare prima che la chiamata termini automaticamente quando chi chiama smette di rispondere. Aiuta a controllare i costi e mantiene ordinato il registro delle chiamate. Il valore predefinito, **-1**, significa che la chiamata non termina mai per silenzio: resta attiva, e consuma minuti, finché qualcuno riaggancia o raggiunge **Durata massima della conversazione**.
+
+#### Durata massima della conversazione
+
+La durata massima di una singola chiamata, in minuti (predefinito: **10**). È una rete di sicurezza per mantenere le chiamate concise ed evitare che durino all'infinito.
+
+<Tip>
+  Se non sai cosa impostare nei campi di silenzio e durata, lasciali al valore predefinito e regolali solo dopo aver provato chiamate reali.
+</Tip>
+
+### Suono di sottofondo
+
+Riproduce un suono di sottofondo continuo durante la conversazione, mixato con la voce dell'agente. Attiva **Abilita suono di sottofondo** e imposta:
+
+- **Suono** — **Ufficio (silenzioso)** (predefinito), **Ufficio (attivo)**, **Ristorante**, **Città**, **Digitazione** e varie opzioni **Ascensore**. Usa il pulsante play per ascoltarlo.
+- **Volume** — il volume del suono rispetto alla voce dell'agente (predefinito: **60%**).
+- **Loop con crossfade** — ammorbidisce il punto in cui il suono ricomincia, per evitare scatti udibili.
+
+### Timeout soft
+
+Dà a chi chiama un riscontro audio immediato quando il modello impiega più del previsto a generare una risposta, così la linea non sembra mai muta. Attiva **Abilita timeout soft** e imposta:
+
+- **Durata del timeout** — quanti secondi attendere la risposta del modello prima di riprodurre un messaggio (predefinito: **3**).
+- **Usa messaggio generato da LLM** — genera con il modello una frase di riempimento adatta al contesto.
+- **Messaggio** — la frase di riserva usata se non viene generata nessuna frase in tempo (predefinito: *"Mmm... vediamo."*).
+- **Messaggi di riempimento aggiuntivi** — usa **Aggiungi messaggio** per aggiungere frasi per il 2°, 3° e successivi timeout nella stessa risposta, così l'agente non si ripete.
+
+### Privacy e dati
+
+#### Registra chiamate
+
+Attivo per impostazione predefinita. Salva in modo sicuro le trascrizioni e l'audio di ogni chiamata, così puoi controllare le prestazioni dell'agente e avere uno storico delle interazioni con i clienti. Disattivalo solo se non è compatibile con le tue policy interne di privacy, archiviazione e conformità. Le chiamate dei clienti non vengono usate per addestrare nessuna AI.
+
+### Extra telefonia
+
+Impostazioni specifiche per la telefonia, pensate soprattutto per migliorare le prestazioni delle chiamate in uscita.
+
+#### Rotazione dei numeri
+
+**Rotazione dei Numeri** alterna automaticamente i numeri di telefono disponibili. Aiuta a evitare che un singolo numero venga segnalato come spam, distribuisce il volume di chiamate e migliora la consegna. Richiede numeri di telefono nel tuo account: se non ce ne sono, un avviso ti chiede di aggiungerli prima.
+
+#### Seleziona numeri e chiamate per numero
+
+Quando **Rotazione dei Numeri** è attiva e il tuo account ha dei numeri, scegli:
+
+- **Seleziona numeri di telefono** — quali numeri ruoteranno. Ne serve almeno uno.
+- **Chiamate per numero** — quante chiamate fare da un numero prima di passare al successivo.
+
+#### Limitazione basata sullo stato
+
+**Limitazione Basata sullo Stato** aumenta il tasso di risposta facendo chiamare ogni contatto da un numero del suo stesso stato. Al momento supporta solo numeri locali degli Stati Uniti: verifica che il tuo account abbia una numerazione locale compatibile prima di attivarla.
+
+<Warning>
+  Modifica le impostazioni avanzate solo quando hai un motivo chiaro e puoi provare il risultato con chiamate reali. Le modifiche casuali di solito creano nuovi problemi invece di risolvere quello vecchio.
+</Warning>

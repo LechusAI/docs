@@ -1,0 +1,139 @@
+---
+title: "Flujo de trabajo"
+description: "Cómo construir el camino de una llamada en la pestaña Flujo de trabajo: nodos, transiciones, condiciones, transferencias y finales."
+icon: "diagram-project"
+---
+
+[Abrir la página de Agentes de IA en Callin.io](https://app.callin.io/agents)
+
+<Note>
+  La pestaña **Flujo de trabajo** está disponible en los agentes de **Voz premium** y **Stack personalizado**. Los agentes de **Ultra baja latencia** y de **WhatsApp** no la tienen.
+</Note>
+
+La pestaña **Flujo de trabajo** es donde decides cómo avanza la conversación. Mientras la pestaña **Agente** define quién es el asistente, el **Flujo de trabajo** define el camino que sigue la llamada: ramas según lo que quiere el llamante, transferencias, uso de herramientas y cierres limpios.
+
+Lo construyes en un lienzo visual colocando nodos y conectándolos. Usa los botones de arriba a la izquierda para acercar, alejar y ajustar todo el flujo a la pantalla, y los de arriba a la derecha para ver a pantalla completa o eliminar el flujo.
+
+<Frame caption="Captura: un flujo con dos rutas desde el inicio. El panel de la derecha muestra lo que falta y los ajustes del nodo seleccionado.">
+  <img
+    src="/images/agentesia3.png"
+    alt="La pestaña Flujo de trabajo con un nodo Inicio conectado a un Subagente y a un nodo de transferencia a número de teléfono, un nodo Fin, el panel Completa la configuración del flujo y los ajustes del Subagente a la derecha." />
+</Frame>
+
+## Qué puedes construir aquí
+
+Desde un único punto de partida puedes:
+
+- Crear varias rutas dentro de la misma conversación.
+- Enviar la llamada a un **Subagente** para una etapa especializada.
+- Transferir la llamada a otro agente.
+- Transferir la llamada a un número de teléfono.
+- Usar una herramienta que ya existe.
+- Terminar la conversación con un nodo **Fin**.
+- Controlar qué ruta se aplica mediante **condiciones LLM**.
+
+## Añadir nodos
+
+Para añadir un nodo, arrastra una conexión desde un nodo existente (por ejemplo, desde la parte inferior de **Inicio**) y suéltala en una zona vacía del lienzo. También puedes hacer clic en el botón **+** debajo de un nodo seleccionado. Se abre un menú con los tipos de nodo: **Subagente**, **Transferencia a agente**, **Transferencia a número de teléfono**, **Herramienta** y **Fin**.
+
+El nodo nuevo aparece conectado al anterior y sus ajustes se abren en el panel de la derecha.
+
+<Frame caption="Vídeo: crea un flujo con dos rutas desde Inicio: un Subagente que reserva citas y después termina la llamada, y una transferencia a un número de teléfono.">
+  <video autoPlay muted loop playsInline src="/images/ai-agents-workflow.mp4" />
+</Frame>
+
+## Inicio
+
+**Inicio** es el punto de entrada. Toda conversación empieza aquí. El nodo no habla ni actúa: solo lanza la ruta y envía la llamada al siguiente nodo.
+
+El panel lateral de **Inicio** tiene dos pestañas:
+
+- **Resumen** — explica su función.
+- **Aristas** — lista todas las rutas que salen de **Inicio**, con su etiqueta y su destino.
+
+## Transiciones y condiciones LLM
+
+Una transición es la línea que une un nodo con el siguiente. Haz clic en su etiqueta para abrir sus ajustes. La pestaña **Adelante** define la transición:
+
+- **Tipo de transición** — **Condición LLM** (el modelo decide cuándo tomar esta ruta), **Ninguna** o **Expresión** (todavía no se puede editar en este panel).
+- **Etiqueta** — el nombre que se ve en el lienzo.
+- **Condición LLM** — un texto breve que le dice al modelo cuándo debe aplicarse esta ruta.
+
+Ejemplos de condiciones:
+
+- "Usa esta ruta cuando el usuario necesite ayuda técnica con la plataforma."
+- "Usa esta ruta cuando el usuario pida hablar con una persona."
+- "Usa esta ruta cuando la consulta esté resuelta y la conversación deba terminar."
+
+## Completa la configuración del flujo
+
+El panel **Completa la configuración del flujo** lista exactamente lo que falta para poder guardar el flujo. Cada elemento indica el nodo o la arista que hay que corregir y lo que necesita. Hasta que la lista esté vacía, **Guardar** sigue desactivado.
+
+Elementos habituales que señala:
+
+- Un nodo **Transferencia a agente** sin agente de destino.
+- Un nodo **Transferencia a número de teléfono** sin tipo de destino.
+- Un nodo **Herramienta** sin herramienta seleccionada.
+- Una transición sin texto de condición LLM.
+
+## Subagente
+
+Un **Subagente** es una etapa especializada dentro del mismo flujo. Úsalo cuando una parte de la conversación necesita su propio objetivo, voz, modelo o comportamiento, distinto del agente principal. Ponle un nombre en la parte superior del panel y configura sus pestañas:
+
+- **General** — **Objetivo de conversación** (instrucciones que amplían el prompt principal para esta etapa), **Sobrescribir prompt** (para sustituir el prompt principal en lugar de ampliarlo), **Voz**, **LLM**, **Prontitud** y **Paciencia al deletrear**.
+- **Base de conocimiento** — **Heredar base de conocimiento** viene activado. Desactívalo para usar otra.
+- **Herramientas** — **Heredar herramientas personalizadas** viene activado. Usa **Agregar herramienta** para añadir herramientas concretas.
+- **Aristas** — las rutas que salen de este nodo.
+
+Las herramientas no se crean aquí. Se crean en la sección global **Herramientas** y desde el flujo solo se seleccionan o se heredan.
+
+## Nodo de herramienta
+
+El nodo **Herramienta** (que aparece como **Enrutamiento de herramienta** en el panel lateral) lleva la conversación a una etapa en la que el agente usa una herramienta existente. Usa **Agregar herramienta** en su pestaña **Herramientas** para elegir al menos una. Este nodo no crea herramientas: solo apunta a herramientas que ya existen.
+
+## Transferencia a agente
+
+**Transferencia a agente** pasa la conversación a otro agente de tu cuenta. Úsalo cuando la llamada debe pasar a un asistente especializado en otra tarea, idioma o flujo.
+
+Puedes configurar:
+
+- **Agente** — el agente de destino.
+- **Retraso (ms)** — cuánto esperar antes de la transferencia, en milisegundos.
+- **Mensaje de transferencia** — un mensaje opcional que dice el agente durante la transferencia.
+- **Activar primer mensaje** — si el agente de destino dice su saludo después de la transferencia.
+
+Ejemplos de mensajes de transferencia:
+
+- "Te paso con el agente adecuado para esta consulta."
+- "Te conecto con el asistente especializado en este tipo de preguntas."
+
+## Transferencia a número de teléfono
+
+**Transferencia a número de teléfono** envía la llamada a un número de teléfono. Úsalo cuando la conversación tiene que salir del agente y continuar en una línea concreta.
+
+El **Tipo de destino** puede ser:
+
+- **Número de teléfono** — un número fijo, ideal para recepción, una línea comercial o una línea de soporte dedicada.
+- **Teléfono (variable dinámica)** — el destino sale de una variable dinámica que se decide durante la llamada.
+
+## Fin
+
+El nodo **Fin** cierra la conversación: la llamada termina cuando se llega a este nodo. Úsalo cuando:
+
+- La consulta está totalmente resuelta.
+- Una rama debe cerrarse de forma limpia.
+- Una etapa ha terminado y no debe continuar.
+
+## Duplicar y eliminar
+
+Al seleccionar un nodo aparecen junto a él dos iconos para duplicarlo o eliminarlo. Duplicar viene bien para crear ramas parecidas más rápido. Antes de eliminar, revisa las transiciones conectadas a ese nodo para no romper una ruta activa.
+
+## Ajustes globales
+
+Cuando no hay ningún nodo seleccionado, el panel de la derecha muestra los **Ajustes globales**. **Evitar bucles infinitos** impide que el flujo pase continuamente de un nodo a otro en bucle cuando todas las condiciones se cumplen.
+
+Para desactivar un flujo sin borrarlo, desconecta el nodo **Inicio**. Sin un inicio conectado, el flujo no tiene punto de entrada y no se ejecuta.
+
+<Warning>
+  **Error común:** Un flujo que parece completo en el lienzo puede fallar en la práctica. Prueba cada ruta con una conversación real antes de publicarlo.
+</Warning>

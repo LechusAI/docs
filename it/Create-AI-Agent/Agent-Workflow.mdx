@@ -1,0 +1,139 @@
+---
+title: "Flusso di lavoro"
+description: "Come costruire il percorso di una chiamata nella scheda Flusso di lavoro: nodi, transizioni, condizioni, trasferimenti e chiusure."
+icon: "diagram-project"
+---
+
+[Apri la pagina degli Agenti AI in Callin.io](https://app.callin.io/agents)
+
+<Note>
+  La scheda **Flusso di lavoro** è disponibile negli agenti **Voce premium** e **Stack personalizzato**. Gli agenti a **Latenza ultra-bassa** e **WhatsApp** non ce l'hanno.
+</Note>
+
+La scheda **Flusso di lavoro** è dove decidi come si sviluppa la conversazione. Mentre la scheda **Agente** definisce chi è l'assistente, il **Flusso di lavoro** definisce il percorso della chiamata: rami in base a ciò che vuole chi chiama, trasferimenti, uso di strumenti e chiusure pulite.
+
+Lo costruisci su una tela visiva posizionando nodi e collegandoli. Usa i pulsanti in alto a sinistra per ingrandire, ridurre e adattare tutto il flusso allo schermo, e quelli in alto a destra per la visualizzazione a schermo intero o per eliminare il flusso.
+
+<Frame caption="Schermata: un flusso con due percorsi dall'inizio. Il pannello a destra mostra cosa manca e le impostazioni del nodo selezionato.">
+  <img
+    src="/images/agentesia3.png"
+    alt="La scheda Flusso di lavoro con un nodo Inizio collegato a un Subagente e a un nodo di trasferimento verso un numero di telefono, un nodo Fine, il pannello Completa la configurazione del workflow e le impostazioni del Subagente a destra." />
+</Frame>
+
+## Cosa puoi costruire qui
+
+Da un unico punto di partenza puoi:
+
+- Creare più percorsi all'interno della stessa conversazione.
+- Inviare la chiamata a un **Subagente** per una fase specializzata.
+- Trasferire la chiamata a un altro agente.
+- Trasferire la chiamata a un numero di telefono.
+- Usare uno strumento già esistente.
+- Chiudere la conversazione con un nodo **Fine**.
+- Controllare quale percorso si applica tramite **condizioni LLM**.
+
+## Aggiungere nodi
+
+Per aggiungere un nodo, trascina un collegamento da un nodo esistente (per esempio dalla parte inferiore di **Inizio**) e rilascialo in una zona vuota della tela. Puoi anche fare clic sul pulsante **+** sotto un nodo selezionato. Si apre un menu con i tipi di nodo: **Subagente**, **Trasferimento ad agente**, **Trasferimento a numero di telefono**, **Strumento** e **Fine**.
+
+Il nuovo nodo compare collegato al precedente e le sue impostazioni si aprono nel pannello a destra.
+
+<Frame caption="Video: crea un flusso con due percorsi da Inizio: un Subagente che prenota gli appuntamenti e poi chiude la chiamata, e un trasferimento a un numero di telefono.">
+  <video autoPlay muted loop playsInline src="/images/ai-agents-workflow.mp4" />
+</Frame>
+
+## Inizio
+
+**Inizio** è il punto di ingresso. Ogni conversazione inizia qui. Il nodo non parla e non agisce: avvia solo il percorso e passa la chiamata al nodo successivo.
+
+Il pannello laterale di **Inizio** ha due schede:
+
+- **Panoramica** — spiega il suo ruolo.
+- **Collegamenti** — elenca tutti i percorsi in uscita da **Inizio**, con etichetta e destinazione.
+
+## Transizioni e condizioni LLM
+
+Una transizione è la linea che collega un nodo al successivo. Clicca sulla sua etichetta per aprirne le impostazioni. La scheda **Avanti** definisce la transizione:
+
+- **Tipo di transizione** — **Condizione LLM** (il modello decide quando prendere questo percorso), **Nessuna** o **Espressione** (non ancora modificabile in questo pannello).
+- **Etichetta** — il nome mostrato sulla tela.
+- **Condizione LLM** — un breve testo che dice al modello quando applicare questo percorso.
+
+Esempi di condizioni:
+
+- "Usa questo percorso quando l'utente ha bisogno di aiuto tecnico con la piattaforma."
+- "Usa questo percorso quando l'utente chiede di parlare con una persona."
+- "Usa questo percorso quando la richiesta è risolta e la conversazione deve terminare."
+
+## Completa la configurazione del workflow
+
+Il pannello **Completa la configurazione del workflow** elenca esattamente cosa manca per poter salvare il flusso. Ogni voce indica il nodo o il collegamento da sistemare e cosa serve. Finché l'elenco non è vuoto, **Salva** resta disattivato.
+
+Voci comuni che segnala:
+
+- Un nodo **Trasferimento ad agente** senza agente di destinazione.
+- Un nodo **Trasferimento a numero di telefono** senza tipo di destinazione.
+- Un nodo **Strumento** senza strumento selezionato.
+- Una transizione senza testo della condizione LLM.
+
+## Subagente
+
+Un **Subagente** è una fase specializzata all'interno dello stesso flusso. Usalo quando una parte della conversazione ha bisogno di obiettivo, voce, modello o comportamento propri, diversi dall'agente principale. Dagli un nome in cima al pannello e configura le sue schede:
+
+- **Generale** — **Obiettivo conversazione** (istruzioni che estendono il prompt principale per questa fase), **Sovrascrivi prompt** (per sostituire il prompt principale invece di estenderlo), **Voce**, **LLM**, **Prontezza** e **Pazienza nello spelling**.
+- **Base di conoscenza** — **Eredita knowledge base** è attivo per impostazione predefinita. Disattivalo per usarne un'altra.
+- **Strumenti** — **Eredita strumenti personalizzati** è attivo per impostazione predefinita. Usa **Aggiungi strumento** per aggiungere strumenti specifici.
+- **Collegamenti** — i percorsi in uscita da questo nodo.
+
+Gli strumenti non si creano qui. Si creano nella sezione globale **Strumenti** e dal flusso vengono solo selezionati o ereditati.
+
+## Nodo strumento
+
+Il nodo **Strumento** (che compare come **Instradamento strumento** nel pannello laterale) porta la conversazione a una fase in cui l'agente usa uno strumento esistente. Usa **Aggiungi strumento** nella sua scheda **Strumenti** per sceglierne almeno uno. Questo nodo non crea strumenti: punta solo a strumenti che esistono già.
+
+## Trasferimento ad agente
+
+**Trasferimento ad agente** passa la conversazione a un altro agente del tuo account. Usalo quando la chiamata deve passare a un assistente specializzato in un'altra attività, lingua o flusso.
+
+Puoi configurare:
+
+- **Agente** — l'agente di destinazione.
+- **Ritardo (ms)** — quanto attendere prima del trasferimento, in millisecondi.
+- **Messaggio di trasferimento** — un messaggio facoltativo che l'agente dice durante il trasferimento.
+- **Abilita primo messaggio** — se l'agente di destinazione pronuncia il suo saluto dopo il trasferimento.
+
+Esempi di messaggi di trasferimento:
+
+- "Ti passo all'agente giusto per questa richiesta."
+- "Ti metto in contatto con l'assistente specializzato in questo tipo di domande."
+
+## Trasferimento a numero di telefono
+
+**Trasferimento a numero di telefono** invia la chiamata a un numero di telefono. Usalo quando la conversazione deve uscire dall'agente e proseguire su una linea specifica.
+
+Il **Tipo di destinazione** può essere:
+
+- **Numero di telefono** — un numero fisso, ideale per la reception, una linea commerciale o una linea di supporto dedicata.
+- **Telefono (variabile dinamica)** — la destinazione arriva da una variabile dinamica decisa durante la chiamata.
+
+## Fine
+
+Il nodo **Fine** chiude la conversazione: la chiamata termina quando si arriva a questo nodo. Usalo quando:
+
+- La richiesta è completamente risolta.
+- Un ramo deve chiudersi in modo pulito.
+- Una fase è conclusa e non deve proseguire.
+
+## Duplica ed elimina
+
+Quando selezioni un nodo, accanto compaiono due icone per duplicarlo o eliminarlo. Duplicare è comodo per creare rami simili più velocemente. Prima di eliminare, controlla le transizioni collegate a quel nodo per non interrompere un percorso attivo.
+
+## Impostazioni globali
+
+Quando nessun nodo è selezionato, il pannello a destra mostra le **Impostazioni globali**. **Impedisci loop infiniti** evita che il flusso passi continuamente da un nodo all'altro in un ciclo quando tutte le condizioni sono vere.
+
+Per disattivare un flusso senza eliminarlo, scollega il nodo **Inizio**. Senza un inizio collegato, il flusso non ha un punto di ingresso e non viene eseguito.
+
+<Warning>
+  **Errore comune:** Un flusso che sembra completo sulla tela può comunque fallire nella pratica. Prova ogni percorso con una conversazione reale prima di pubblicarlo.
+</Warning>

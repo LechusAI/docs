@@ -1,0 +1,141 @@
+---
+title: "Create an agent"
+description: "How to create an agent step by step: from scratch, from an industry template, or from your organization's templates, and how to choose its type."
+icon: "circle-plus"
+---
+
+[Open the AI Agents page in Callin.io](https://app.callin.io/agents)
+
+To create an agent, go to **AI Agents** and click **Create Agent** at the top right. A short assistant asks you how to start, the name of the agent, and its type. You can edit everything later.
+
+<Frame caption="Video: Browse templates → industry → use case → name, website, and task → type of agent.">
+  <video autoPlay muted loop playsInline src="/images/ai-agents-create.mp4" />
+</Frame>
+
+## Choose how to start
+
+<Frame caption="Screenshot: choose how to start your new agent.">
+  <img
+    src="/images/ai-agents-new-agent.png"
+    alt="The New agent step with three options: Start from scratch, Browse templates, and Your templates." />
+</Frame>
+
+- **Start from scratch** — a blank agent that you then shape in the editor. Choose it when you already know what the agent should do.
+- **Browse templates** — a ready-made agent for a specific business and use case. It's the fastest way to get a working first version.
+- **Your templates** *(Beta)* — a template made by your organization.
+
+You can go back to the previous step at any time with **Back**.
+
+## Start from scratch
+
+<Steps>
+  <Step>
+    Click **Start from scratch**.
+  </Step>
+  <Step>
+    Enter the **Agent name** (up to 50 characters). You can also add your **Website**: Callin.io only reads the public site, to match your tone.
+  </Step>
+  <Step>
+    Click **Continue**, choose the [type of agent](#choose-the-type-of-agent), and click **Create agent**.
+  </Step>
+</Steps>
+
+## Browse templates
+
+<Steps>
+  <Step>
+    Click **Browse templates**.
+  </Step>
+  <Step>
+    **What industry are you in?** Pick the one that best describes your business: Retail & E-commerce, Healthcare & Medical, Finance & Banking, Real Estate, Education & Training, Hospitality & Travel, Automotive, Professional Services, Technology & Software, Government & Public, Food & Beverage, Manufacturing, Fitness & Wellness, Legal Services, Non-Profit, or Media & Entertainment.
+  </Step>
+  <Step>
+    **What should it help with?** Choose the use case. The options depend on the industry. For example, Healthcare & Medical offers Customer Support, Appointment Scheduling, Patient Intake, Insurance Verification, Prescription Reminders, and more.
+  </Step>
+  <Step>
+    **Name your agent.** Fill in:
+    - **Agent name** — up to 50 characters.
+    - **Website (optional)** — your website address. Callin.io only reads the public site, to match your tone.
+    - **What should it do?** — in up to 300 characters, what the agent should achieve in each conversation. It's required.
+  </Step>
+  <Step>
+    Click **Continue**, choose the [type of agent](#choose-the-type-of-agent), and click **Create agent**.
+  </Step>
+</Steps>
+
+<Frame caption="Screenshot: the website and the main task of the agent.">
+  <img
+    src="/images/create-agent-details.png"
+    alt="The Name your agent step with the Website field filled in with example.com and What should it do? filled in with an example about patient appointments." />
+</Frame>
+
+<Tip>
+  Write **What should it do?** as one clear outcome, for example "Book, confirm, or reschedule patient appointments and answer questions about opening hours." The clearer it is, the better the first version of the prompt.
+</Tip>
+
+## Your templates
+
+**Your templates** *(Beta)* are created by your own organization, so every new agent starts with your company's standard setup.
+
+<Frame caption="Screenshot: the templates created by your organization.">
+  <img
+    src="/images/create-agent-your-templates.png"
+    alt="The Choose a template step with one template card: its name, the label 6 fields, a description, and the fields it fills in, such as Agent Name, Greeting Message, Prompt, and Timezone." />
+</Frame>
+
+<Steps>
+  <Step>
+    Click **Your templates** and choose one. Each card shows the template's name, a short description, how many fields it fills in, and which ones (for example *Agent Name*, *Prompt*, *Greeting Message*, or *Timezone*).
+  </Step>
+  <Step>
+    Review the **Agent name** and add your **Website** if you want.
+  </Step>
+  <Step>
+    Click **Continue**, choose the [type of agent](#choose-the-type-of-agent), and click **Create agent**.
+  </Step>
+</Steps>
+
+If your organization hasn't created any templates yet, this list is empty. White-label administrators create them in [Agent Templates](/Automations/Whitelabel/Agent-templates).
+
+## Choose the type of agent
+
+The last step decides which technology the agent uses and where it talks with your customers:
+
+<Frame caption="Screenshot: the four types of agents. Premium Voice is selected by default.">
+  <img
+    src="/images/create-agent-type.png"
+    alt="The last step of the assistant with four options: Premium Voice (selected), Ultra-low latency, WhatsApp, and Custom Stack with the Alpha label, and the Create agent button." />
+</Frame>
+
+- **Premium Voice** — natural voices, ready to deploy in minutes. This is the default and the right choice for most voice agents.
+- **Ultra-low latency** — near-instant responses for smooth, live conversations. See [Ultra-low latency agents](/Create-AI-Agent/Ultra-Low-Latency-Agents).
+- **WhatsApp** — replies to customers directly inside WhatsApp. After you create it, it needs a WhatsApp number. See [WhatsApp agents](/Create-AI-Agent/WhatsApp-Agents).
+- **Custom Stack** *(Alpha)* — you choose the AI model, the voice, and the speech-to-text separately. See [Custom Stack](/Create-AI-Agent/Create-Agent-Enchanced#custom-stack).
+
+To compare them, see [The four types of agents](/Create-AI-Agent/Create-Agent-Enchanced#the-four-types-of-agents).
+
+<Warning>
+  **Common mistake:** Choosing the type without checking what it includes. For example, **Ultra-low latency** agents don't have a workflow or a website widget, and **WhatsApp** agents don't make or answer calls.
+</Warning>
+
+Click **Create agent**. It takes a few seconds, and then the agent opens in its editor, on the **Agent** tab.
+
+## What to do next
+
+<Steps>
+  <Step>
+    Review the prompt, the voice, and the language. See [Agent settings](/Create-AI-Agent/Agent-Settings), or [WhatsApp agents](/Create-AI-Agent/WhatsApp-Agents) if you created one for WhatsApp.
+  </Step>
+  <Step>
+    For a voice agent, check its **Call Direction**. A new agent may start on **Outbound**, which doesn't answer incoming calls. See [Call Direction](/Create-AI-Agent/Agent-Settings#call-direction).
+  </Step>
+  <Step>
+    Check the time zone under the prompt. It must be the real time zone of your business.
+  </Step>
+  <Step>
+    Test the agent. See [Testing your agent](/Create-AI-Agent/Create-Agent-Enchanced#testing-your-agent).
+  </Step>
+  <Step>
+    Assign it a number: a phone number for voice agents (see [Numbers And BYOC](/Create-AI-Agent/Configure-Numbers)), or a WhatsApp number for WhatsApp agents.
+  </Step>
+</Steps>

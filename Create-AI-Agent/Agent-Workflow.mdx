@@ -1,0 +1,139 @@
+---
+title: "Workflow"
+description: "How to build the path of a call in the Workflow tab: nodes, transitions, conditions, transfers, and endings."
+icon: "diagram-project"
+---
+
+[Open the AI Agents page in Callin.io](https://app.callin.io/agents)
+
+<Note>
+  The **Workflow** tab is available in **Premium Voice** and **Custom Stack** agents. **Ultra-low latency** and **WhatsApp** agents don't have it.
+</Note>
+
+The **Workflow** tab is where you decide how the conversation moves. While the **Agent** tab defines who the assistant is, **Workflow** defines the path the call follows: branches based on what the caller wants, transfers, tool calls, and clean endings.
+
+You build it on a visual canvas by placing nodes and connecting them. Use the buttons at the top left to zoom in, zoom out, and fit the whole flow on screen, and the buttons at the top right to go full screen or delete the workflow.
+
+<Frame caption="Screenshot: a workflow with two routes from Start. The panel on the right shows what's still missing and the settings of the selected node.">
+  <img
+    src="/images/agentesia3.png"
+    alt="The Workflow tab with a Start node connected to a Subagent and a phone number Transfer node, an End node, the Complete your workflow setup panel, and the Subagent settings on the right." />
+</Frame>
+
+## What you can build here
+
+From a single starting point, you can:
+
+- Create multiple routes inside the same conversation.
+- Send the call to a **Subagent** for a specialized stage.
+- Transfer the call to another agent.
+- Transfer the call to a phone number.
+- Run a tool that already exists.
+- End the conversation with an **End** node.
+- Control which route applies using **LLM conditions**.
+
+## Adding nodes
+
+To add a node, drag a connection from an existing node (for example, from the bottom of **Start**) and drop it on an empty part of the canvas. You can also click the **+** button below a selected node. A menu opens with the node types: **Subagent**, **Agent transfer**, **Phone number transfer**, **Tool**, and **End**.
+
+The new node appears connected to the previous one, and its settings open in the panel on the right.
+
+<Frame caption="Video: build a workflow with two routes from Start: a Subagent that books appointments and then ends the call, and a transfer to a phone number.">
+  <video autoPlay muted loop playsInline src="/images/ai-agents-workflow.mp4" />
+</Frame>
+
+## Start
+
+**Start** is the entry point. Every conversation begins here. The node doesn't speak or act — it just launches the route and sends the call to the next node.
+
+The side panel for **Start** has two tabs:
+
+- **Overview** — explains its role.
+- **Edges** — lists every outgoing route from **Start**, with its label and destination.
+
+## Transitions and LLM conditions
+
+A transition is the line that connects one node to the next. Click its label (at first, *Configure condition*) to open its settings. The **Forward** tab defines the transition:
+
+- **Transition type** — **LLM Condition** (the model decides when to take this route), **None**, or **Expression** (not yet editable in this panel).
+- **Label** — the name shown on the canvas.
+- **LLM condition** — a short text that tells the model when this route should apply.
+
+Examples of conditions:
+
+- "Use this route when the user needs technical help with the platform."
+- "Use this route when the user asks to speak with a person."
+- "Use this route when the issue is fully resolved and the conversation should end."
+
+## Complete your workflow setup
+
+The **Complete your workflow setup** panel lists exactly what's missing before the workflow can be saved. Each item shows the node or edge to fix and what it needs. Until the list is empty, **Save** stays disabled.
+
+Common items it flags:
+
+- An **Agent transfer** node without a target agent.
+- A **Phone number transfer** node without a destination type.
+- A **Tool** node without a tool selected.
+- A transition with no LLM condition text.
+
+## Subagent
+
+A **Subagent** is a specialized stage inside the same workflow. Use it when one part of the conversation needs its own goal, voice, model, or behavior, different from the main agent. Give it a name at the top of the panel, then configure its tabs:
+
+- **General** — **Conversation Goal** (instructions that extend the main prompt for this stage), **Override prompt** (to replace the main prompt instead of extending it), **Voice**, **LLM**, **Eagerness**, and **Spelling patience**.
+- **Knowledge Base** — **Inherit knowledge base** is on by default. Turn it off to use a different one.
+- **Tools** — **Inherit custom tools** is on by default. Use **Add Tool** to attach specific tools.
+- **Edges** — the routes that leave this node.
+
+Tools themselves are not created here. They're created in the global **Tools** section and only selected or inherited from inside the workflow.
+
+## Tool node
+
+The **Tool** node (shown as **Tool dispatch** in the side panel) sends the conversation to a stage where the agent uses an existing tool. Use **Add Tool** in its **Tools** tab to select at least one. This node doesn't create new tools — it just points the workflow to tools that already exist.
+
+## Agent transfer
+
+**Agent transfer** hands the conversation over to another agent in your account. Use it when the call should move to an assistant specialized in another task, language, or workflow.
+
+You can configure:
+
+- **Agent** — the target agent.
+- **Delay (ms)** — how long to wait before the transfer, in milliseconds.
+- **Transfer message** — an optional message the agent says during the transfer.
+- **Enable first message** — whether the target agent plays its greeting after the transfer.
+
+Examples of transfer messages:
+
+- "I'm going to transfer you to the right agent for this request."
+- "I'll connect you with the assistant specialized in this type of question."
+
+## Phone number transfer
+
+**Phone number transfer** sends the call out to a phone number. Use it when the conversation has to leave the agent and continue on a specific phone line.
+
+The **Destination type** can be:
+
+- **Phone number** — a fixed number, ideal for reception, a sales line, or a dedicated support line.
+- **Phone (dynamic variable)** — the destination comes from a dynamic variable decided at runtime.
+
+## End
+
+The **End** node closes the conversation: the call ends when this node is reached. Use it when:
+
+- The issue is fully resolved.
+- A branch should close cleanly.
+- A stage is complete and shouldn't continue.
+
+## Duplicate and delete
+
+When you select a node, two icons appear next to it to duplicate or delete it. **Duplicate** is handy for building similar branches faster. Before deleting, check the transitions connected to that node so you don't break a live route.
+
+## Global settings
+
+When no node is selected, the right panel shows **Global settings**. **Prevent infinite loops** stops the workflow from continuously transitioning in a loop when all conditions are true.
+
+To disable a workflow without deleting it, disconnect the **Start** node. Without a connected start, the flow has no entry point and won't run.
+
+<Warning>
+  **Common mistake:** A workflow that looks complete on the canvas can still fail in practice. Test every route with a real conversation before publishing.
+</Warning>
