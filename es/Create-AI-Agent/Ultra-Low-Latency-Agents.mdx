@@ -8,12 +8,12 @@ icon: "bolt"
 
 ## Qué es un agente de ultra baja latencia
 
-Un agente de **Ultra baja latencia** responde casi al instante, así que la conversación es fluida y natural. Es una de las opciones de **Stack del agente** que eliges al crear un agente. En la lista de agentes, estos agentes llevan la etiqueta **Mejorado**.
+Un agente de **Ultra baja latencia** responde casi al instante, así que la conversación es fluida y natural. Es uno de los [cuatro tipos de agentes](/es/Create-AI-Agent/Create-Agent-Enchanced#los-cuatro-tipos-de-agentes) que puedes elegir al crear uno. En la lista de agentes, estos agentes llevan la etiqueta **Mejorado**.
 
 Además, son los únicos agentes que pueden trabajar juntos en un [Squad](/es/Create-AI-Agent/Squads), donde se pasan la llamada entre ellos.
 
 <Note>
-  Esta página explica lo que cambia en un agente de ultra baja latencia. Para lo que tienen en común los dos stacks, enlaza a la página [Agentes de IA](/es/Create-AI-Agent/Create-Agent-Enchanced), que describe los agentes creados con el stack **Voz premium**.
+  Esta página explica lo que cambia en un agente de ultra baja latencia. Para todo lo que comparte con los agentes de **Voz premium**, enlaza a [Ajustes del agente](/es/Create-AI-Agent/Agent-Settings) y a [Herramientas y acciones de llamada](/es/Create-AI-Agent/Agent-Tools-And-Call-Actions).
 </Note>
 
 ## Ultra baja latencia frente a Voz premium
@@ -28,12 +28,13 @@ El editor de un agente de ultra baja latencia es más sencillo. Tiene ocho pesta
 | Elegir el modelo de IA (**Inteligencia de IA (LLM)**) | Sí | No |
 | Ajuste **Dirección de llamada** | Sí | No |
 | Voces adicionales | Sí | No |
-| Herramientas del sistema | Siete | Dos: **Colgado inteligente** y **Detección de buzón** |
+| Prompt distinto para llamadas entrantes y salientes | No | Sí |
+| Herramientas del sistema | Seis | Tres: **Colgado inteligente**, **Transferir a número** y **Detección de buzón** |
 | Número de **Respaldo de entrada** | No | Sí |
 | Puede formar parte de un **Squad** | No | Sí |
 
 <Tip>
-  Si no encuentras un ajuste que aparece en la página [Agentes de IA](/es/Create-AI-Agent/Create-Agent-Enchanced), mira primero el stack del agente. Muchos de esos ajustes solo existen en los agentes de Voz premium.
+  Si no encuentras un ajuste que aparece en [Ajustes del agente](/es/Create-AI-Agent/Agent-Settings), mira primero el tipo de agente: en la lista de agentes, estos llevan la etiqueta **Mejorado**. Muchos de esos ajustes solo existen en los agentes de Voz premium.
 </Tip>
 
 ## Crear un agente de ultra baja latencia
@@ -43,10 +44,10 @@ El editor de un agente de ultra baja latencia es más sencillo. Tiene ocho pesta
     Ve a **Agentes de IA** y haz clic en **Crear agente**.
   </Step>
   <Step>
-    Elige cómo empezar (desde cero, con una plantilla o con una de las plantillas de tu organización), como se explica en [Crear un agente nuevo](/es/Create-AI-Agent/Create-Agent-Enchanced#crear-un-agente-nuevo).
+    Elige cómo empezar: **Empezar desde cero**, **Ver plantillas** o **Tus plantillas**. Después ponle nombre al agente y haz clic en **Continuar**. Consulta [Crear un agente](/es/Create-AI-Agent/Create-Agent).
   </Step>
   <Step>
-    En **Stack del agente**, selecciona **Ultra baja latencia**.
+    En el último paso, selecciona **Ultra baja latencia**.
   </Step>
   <Step>
     Haz clic en **Crear agente**. El agente se abre en su editor, en la pestaña **Agente**.
@@ -62,51 +63,63 @@ La pestaña **Agente** recoge lo que dice el agente y cómo suena.
 <Frame caption="Captura: la pestaña Agente de un agente de ultra baja latencia.">
   <img
     src="/images/ultra-low-latency-agent.png"
-    alt="La pestaña Agente con el editor del Prompt de conversación y la zona horaria a la izquierda, y los paneles Voz e Idioma a la derecha." />
+    alt="La pestaña Agente con el editor del Prompt de conversación, sus versiones Predeterminado, Entrantes y Salientes, y la zona horaria a la izquierda, y los paneles Voz e Idioma a la derecha." />
 </Frame>
 
 - **Prompt de conversación** — las instrucciones del agente: sus objetivos y las reglas que debe seguir. Debajo del editor, **Agregar variables** inserta variables y el menú de la derecha fija la zona horaria del agente.
+- **Predeterminado**, **Entrantes** y **Salientes** — las versiones del prompt. Consulta [Prompts para llamadas entrantes y salientes](#prompts-para-llamadas-entrantes-y-salientes).
 - **Mensaje de bienvenida** — lo primero que dice el agente.
 - **Variables dinámicas** — marcadores como `{{agent_name}}` que se sustituyen por valores reales durante la llamada.
 - **Voz** — la voz del agente. Haz clic para elegir otra voz y ajustar **Velocidad** y **Volumen**.
 - **Idioma** — el idioma por defecto. Usa **Añadir idiomas adicionales** para que el agente pueda cambiar de idioma en mitad de la conversación.
 
-El prompt, el saludo y las variables funcionan como se explica en [Sección 1: Agente](/es/Create-AI-Agent/Create-Agent-Enchanced#sección-1%3A-agente).
+El prompt, el saludo y las variables funcionan como se explica en [Ajustes del agente](/es/Create-AI-Agent/Agent-Settings#agente).
 
 <Note>
   En esta pestaña no hay ajuste **Dirección de llamada**. La lista de agentes muestra estos agentes como **Entrante & Saliente**.
 </Note>
 
+### Prompts para llamadas entrantes y salientes
+
+Los botones de encima del prompt permiten que el agente siga instrucciones distintas según la llamada:
+
+- **Predeterminado** — se usa en las llamadas del widget y de prueba, y en cualquier llamada de teléfono que no hayas personalizado.
+- **Entrantes** — se usa cuando el agente contesta una llamada.
+- **Salientes** — se usa cuando el agente hace una llamada.
+
+**Entrantes** y **Salientes** empiezan igual que **Predeterminado**. Edita uno de ellos solo cuando quieras que el agente diga algo distinto en esas llamadas.
+
 ## Base de conocimiento, Conversación y Análisis
 
 Estas tres pestañas funcionan igual que en un agente de Voz premium:
 
-- **Base de conocimiento** — los documentos que el agente puede usar para responder. Consulta [Sección 3: Base de conocimiento](/es/Create-AI-Agent/Create-Agent-Enchanced#sección-3%3A-base-de-conocimiento).
-- **Conversación** — las llamadas del agente, con filtros. El filtro **Squad** encuentra las llamadas que ha atendido un squad. Consulta [Sección 4: Conversación](/es/Create-AI-Agent/Create-Agent-Enchanced#sección-4%3A-conversación).
-- **Análisis** — cómo le va al agente en un periodo de tiempo. Consulta [Sección 5: Análisis](/es/Create-AI-Agent/Create-Agent-Enchanced#sección-5%3A-análisis).
+- **Base de conocimiento** — los documentos que el agente puede usar para responder. Consulta [Base de conocimiento](/es/Create-AI-Agent/Agent-Settings#base-de-conocimiento).
+- **Conversación** — las llamadas del agente, con filtros. El filtro **Squad** encuentra las llamadas que ha atendido un squad. Consulta [Conversación](/es/Create-AI-Agent/Agent-Settings#conversación).
+- **Análisis** — cómo le va al agente en un periodo de tiempo. Consulta [Análisis](/es/Create-AI-Agent/Agent-Settings#análisis).
 
 ## Herramientas
 
 La pestaña **Herramientas** tiene dos partes:
 
-- **Herramientas** y **MCP** — haz clic en **Agregar herramienta** para añadir tus propias herramientas, o conecta servidores MCP. Consulta [Sección 6: Herramientas](/es/Create-AI-Agent/Create-Agent-Enchanced#sección-6%3A-herramientas).
-- **Herramientas del sistema** — solo hay dos: [Colgado inteligente](/es/Create-AI-Agent/Create-Agent-Enchanced#colgado-inteligente) y [Detección de buzón](/es/Create-AI-Agent/Create-Agent-Enchanced#detección-de-buzón). El icono del engranaje junto a cada una abre su configuración.
+- **Herramientas** y **MCP** — haz clic en **Agregar herramienta** para añadir tus propias herramientas, o conecta servidores MCP. Consulta [Herramientas](/es/Create-AI-Agent/Agent-Tools-And-Call-Actions#herramientas).
+- **Herramientas del sistema** — hay tres: [Colgado inteligente](/es/Create-AI-Agent/Agent-Tools-And-Call-Actions#colgado-inteligente), [Transferir a número](/es/Create-AI-Agent/Agent-Tools-And-Call-Actions#transferir-a-número) y [Detección de buzón](/es/Create-AI-Agent/Agent-Tools-And-Call-Actions#detección-de-buzón). **Transferir a número** viene desactivada; las otras dos, activadas. El icono del engranaje junto a una herramienta activa abre su configuración.
 
-<Frame caption="Captura: la pestaña Herramientas. Los agentes de ultra baja latencia tienen dos herramientas del sistema.">
+<Frame caption="Captura: la pestaña Herramientas. Los agentes de ultra baja latencia tienen tres herramientas del sistema.">
   <img
     src="/images/ultra-low-latency-tools.png"
-    alt="La pestaña Herramientas con los botones Herramientas y MCP, el botón Agregar herramienta y la lista de Herramientas del sistema con Colgado inteligente y Detección de buzón." />
+    alt="La pestaña Herramientas con los botones Herramientas y MCP, el botón Agregar herramienta y la lista de Herramientas del sistema con Colgado inteligente, Transferir a número y Detección de buzón." />
 </Frame>
 
 <Note>
-  **Transferir a agente** y **Transferir a número** no están en esta lista. Para pasar la llamada a otro agente, usa un [Squad](/es/Create-AI-Agent/Squads).
+  **Transferir a agente** no está en esta lista. Para pasar la llamada a otro agente, usa un [Squad](/es/Create-AI-Agent/Squads).
 </Note>
 
 ## Acción de llamada
 
-La pestaña **Acción de llamada** tiene cuatro acciones:
+La pestaña **Acción de llamada** tiene cinco acciones:
 
 - **Correo de resumen tras la llamada** — envía los datos de la llamada a los correos que elijas cuando termina la llamada.
+- **WhatsApp después de la llamada** — envía una plantilla aprobada de WhatsApp cuando termina la llamada. Consulta [WhatsApp](/es/integrations/whatsapp).
 - **Sincronización de datos (webhook tras llamada)** — envía los datos de la llamada y los datos capturados a otro sistema, como un CRM. Escribe la URL del webhook.
 - **Captura de información (extracción de datos)** — haz clic en **Añadir entidad** por cada dato que el agente debe identificar y guardar, como nombres o fechas.
 - **Persistencia y conexión (reintento de llamada)** — **Intentos de reintento (número de reintentos)** fija cuántas veces se vuelve a intentar cuando salta el buzón de voz, y **Tiempo de espera entre intentos (retardo de reintento)** fija los minutos entre intentos.
@@ -114,10 +127,10 @@ La pestaña **Acción de llamada** tiene cuatro acciones:
 <Frame caption="Captura: la pestaña Acción de llamada de un agente de ultra baja latencia.">
   <img
     src="/images/ultra-low-latency-call-action.png"
-    alt="La pestaña Acción de llamada con el interruptor Correo de resumen tras la llamada, el campo del webhook de Sincronización de datos, el bloque Captura de información con Añadir entidad y los campos de reintento de llamada." />
+    alt="La pestaña Acción de llamada con los interruptores Correo de resumen tras la llamada y WhatsApp después de la llamada, el campo del webhook de Sincronización de datos, el bloque Captura de información con Añadir entidad y los campos de reintento de llamada." />
 </Frame>
 
-Cada una funciona como se explica en [Sección 7: Acción de llamada](/es/Create-AI-Agent/Create-Agent-Enchanced#sección-7%3A-acción-de-llamada). **Programación de citas**, **Exclusión inteligente** y **Seguimiento de incidencias y quejas** no están disponibles en los agentes de ultra baja latencia.
+Cada una funciona como se explica en [Acción de llamada](/es/Create-AI-Agent/Agent-Tools-And-Call-Actions#acción-de-llamada). **Programación de citas**, **Exclusión inteligente** y **Seguimiento de incidencias y quejas** no están disponibles en los agentes de ultra baja latencia.
 
 ## Objetivos
 
@@ -154,7 +167,7 @@ Haz clic en **Guardar** para conservar tus objetivos.
 
 ## Avanzado
 
-La pestaña **Avanzado** tiene cinco bloques.
+La pestaña **Avanzado** tiene seis bloques.
 
 <Frame caption="Captura: el final de la pestaña Avanzado, con Privacidad y datos y Respaldo de entrada.">
   <img
@@ -162,6 +175,7 @@ La pestaña **Avanzado** tiene cinco bloques.
     alt="La pestaña Avanzado con el interruptor Sonido de fondo, el interruptor Grabar llamadas y el bloque Respaldo de entrada con el campo Número de respaldo." />
 </Frame>
 
+- **Memoria** — **Recordar a quien llama** guarda datos útiles después de cada llamada y los usa la próxima vez que el agente reconoce a la misma persona. Viene desactivado.
 - **Voz y comprensión** — **Palabras clave prioritarias**: términos que el agente debe reconocer mejor, separados por comas.
 - **Flujo de conversación** — **Tomar la palabra tras el silencio** (segundos que espera el agente la respuesta del llamante antes de volver a hablar), **Terminar conversación tras silencio** (segundos de silencio antes de que termine la llamada; **-1** significa nunca) y **Duración máxima de conversación** (minutos).
 - **Sonido de fondo** — **Activar sonido de fondo** reproduce un sonido continuo mezclado con la voz del agente.
@@ -182,8 +196,8 @@ Si lo dejas vacío, en esos casos la llamada termina con un error.
 
 ### «No encuentro la pestaña Flujo de trabajo (ni Widget para sitio web)»
 
-**Causa:** El agente usa el stack **Ultra baja latencia**, que no tiene esas pestañas.\
-**Solución:** Usa un agente de **Voz premium** si necesitas un flujo de trabajo o un widget para sitio web. El stack se elige al crear el agente.
+**Causa:** Es un agente de **Ultra baja latencia**, que no tiene esas pestañas.\
+**Solución:** Usa un agente de **Voz premium** si necesitas un flujo de trabajo o un widget para sitio web. El tipo se elige al crear el agente.
 
 ### «No puedo elegir el modelo de IA ni la dirección de llamada»
 
@@ -197,4 +211,4 @@ Usa **Respaldo de entrada** en la pestaña **Avanzado**: escribe el **Número de
 ### «No puedo añadir mi agente a un squad»
 
 **Causa:** Solo los agentes de ultra baja latencia pueden formar parte de un squad.\
-**Solución:** Mira el stack del agente en la lista de agentes (etiqueta **Mejorado**). Consulta [Squads](/es/Create-AI-Agent/Squads).
+**Solución:** Mira el tipo de agente en la lista de agentes (etiqueta **Mejorado**). Consulta [Squads](/es/Create-AI-Agent/Squads).
