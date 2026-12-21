@@ -1,0 +1,245 @@
+---
+title: "Strumenti e azioni di chiamata"
+description: "Cosa fanno le schede Strumenti e Azione chiamata di un agente vocale: strumenti personalizzati, server MCP, strumenti di sistema, appuntamenti, email, ticket e raccolta dati."
+icon: "screwdriver-wrench"
+---
+
+[Apri la pagina degli Agenti AI in Callin.io](https://app.callin.io/agents)
+
+Un agente può fare più che parlare. Nel suo editor, la scheda **Strumenti** decide cosa può fare durante la chiamata, e la scheda **Azione chiamata** decide cosa produce durante la chiamata e dopo.
+
+<Note>
+  Questa pagina descrive gli agenti creati con **Voce premium**. Gli agenti a **Latenza ultra-bassa** hanno meno strumenti di sistema e meno azioni di chiamata: vedi [Agenti a latenza ultra-bassa](/it/Create-AI-Agent/Ultra-Low-Latency-Agents). Gli agenti **WhatsApp** hanno solo strumenti personalizzati: vedi [Agenti WhatsApp](/it/Create-AI-Agent/WhatsApp-Agents).
+</Note>
+
+## Strumenti
+
+La scheda **Strumenti** decide cosa può *fare* il tuo agente durante la chiamata, oltre a conversare. Mentre il prompt definisce come parla e il flusso definisce come procede la chiamata, gli strumenti permettono all'agente di agire al momento giusto.
+
+La scheda ha due sottoschede: **Strumenti**, per i tuoi strumenti personalizzati e gli **Strumenti di sistema**, e **MCP**, per i server MCP.
+
+<Frame caption="Schermata: la scheda Strumenti. Aggiungi strumenti personalizzati a sinistra e attiva o disattiva quelli di sistema a destra.">
+  <img
+    src="/images/agentesia5.png"
+    alt="La scheda Strumenti con il pulsante Aggiungi strumento a sinistra e l'elenco degli Strumenti di sistema a destra: Riaggancio smart, Cambio lingua, Ascolto intelligente, Trasferisci ad agente, Trasferisci a numero e Segreteria intelligente." />
+</Frame>
+
+Accesso rapido:
+
+- [Apri la sezione globale Strumenti](https://app.callin.io/tools)
+
+### Strumenti personalizzati
+
+Gli **strumenti personalizzati** sono strumenti creati dal tuo team per casi specifici. Non si creano dentro l'agente: prima li crei nella sezione globale **Strumenti** e poi torni qui per aggiungerli.
+
+Cose tipiche che può fare uno strumento personalizzato:
+
+- Interrogare un sistema esterno.
+- Eseguire un'automazione.
+- Inviare o ricevere dati tramite un **webhook** (un URL che lo strumento chiama quando succede qualcosa).
+- Avviare logiche specifiche della tua attività.
+- Collegare l'agente a un altro servizio.
+
+Il pulsante **Aggiungi strumento** apre un selettore in cui puoi cercare i tuoi strumenti e sceglierne uno. Se il tuo account non ha ancora strumenti, il selettore offre **Aggiungi strumento webhook** per crearne uno.
+
+### Server MCP
+
+La sottoscheda **MCP** ti permette di collegare server MCP (Model Context Protocol) per dare al tuo agente strumenti e integrazioni aggiuntivi senza doverli creare uno per uno.
+
+<Frame caption="Schermata: la sottoscheda MCP. Collega server MCP all'agente.">
+  <img
+    src="/images/ai-agents-mcp.png"
+    alt="La sottoscheda MCP della scheda Strumenti con il pulsante per aggiungere un MCP." />
+</Frame>
+
+Clicca su **Aggiungi MCP** per cercare i server MCP disponibili nel tuo account e collegarne uno all'agente. Se non ce ne sono ancora, clicca su **Gestisci MCP** per configurarli.
+
+### Strumenti di sistema
+
+Gli **Strumenti di sistema** sono strumenti integrati che gestiscono situazioni comuni delle chiamate senza che tu debba creare nulla. Ognuno si può attivare o disattivare. Un nuovo agente parte con tre strumenti attivi —**Riaggancio smart**, **Cambio lingua** e **Segreteria intelligente**— e il contatore in cima all'elenco indica quanti sono attivi.
+
+Gli strumenti attivi con impostazioni aggiuntive mostrano un'icona a ingranaggio. Il pannello delle impostazioni di ogni strumento include:
+
+- **Descrizione** *(opzionale)* — spiega al modello come e quando usare lo strumento. Lasciala vuota per usare il prompt ottimizzato predefinito.
+- **Disabilita interruzioni** — impedisce a chi chiama di interrompere mentre lo strumento è in esecuzione.
+
+#### Riaggancio smart
+
+Permette all'agente di chiudere la chiamata con cortesia quando l'obiettivo della conversazione è raggiunto o chi chiama saluta. La sua descrizione include già esempi di chiusure esplicite ("ciao", "è tutto", "no, grazie") e implicite (risposte minime quando le esigenze di chi chiama sono soddisfatte, "devo andare"). Così si evita di tenere la linea aperta più del necessario.
+
+#### Cambio lingua
+
+Permette all'agente di riconoscere la lingua preferita da chi chiama e passare a quella durante la chiamata. Funziona solo con le lingue che hai aggiunto in **Lingua**, nella scheda **Agente**.
+
+#### Ascolto intelligente
+
+Fa restare in silenzio l'agente quando chi chiama dice cose come "dammi un secondo" o "aspetta", evitando interruzioni imbarazzanti mentre controlla qualcosa.
+
+#### Trasferisci ad agente
+
+Passa la chiamata a un agente AI più specializzato quando la richiesta di chi chiama esce dall'ambito dell'agente attuale, per esempio da un assistente generico a un agente commerciale.
+
+Quando lo attivi, il suo pannello include **Regole di trasferimento**. Clicca su **Aggiungi regola** per definirne ognuna:
+
+- **Agente** — l'agente a cui trasferire.
+- **Condizione** — quando deve avvenire il trasferimento.
+- **Ritardo prima del trasferimento (ms)** — quanto attendere prima di trasferire.
+- **Messaggio di trasferimento** — la frase esatta pronunciata prima di trasferire.
+- **Abilita primo messaggio** — se l'agente di destinazione pronuncia il suo saluto dopo il trasferimento.
+
+#### Trasferisci a numero
+
+Mette in contatto chi chiama con una persona del team quando serve un tocco umano o quando chi chiama lo chiede: reception, centralino, vendite o un ufficio specifico.
+
+#### Regole trasferimento umano
+
+Il pannello di **Trasferisci a numero** include le **Regole trasferimento umano**, dove definisci le condizioni per trasferire agli operatori. Clicca su **Aggiungi regola** per ognuna:
+
+- **Tipo destinazione** — un **Numero di telefono** fisso o un numero fornito tramite una variabile dinamica.
+- **Numero di telefono** — il numero a cui trasferire.
+- **Condizione** — quando deve applicarsi questa regola.
+
+Usa **Rimuovi regola** per eliminarne una. Usa un numero fisso quando la destinazione è sempre la stessa e una variabile dinamica quando dipende dal contesto della conversazione.
+
+#### Segreteria intelligente
+
+Riconosce quando una chiamata finisce in una segreteria automatica e agisce di conseguenza. È fondamentale per gli agenti in uscita, dove molte chiamate finiscono in segreteria.
+
+Nelle sue impostazioni, **Messaggio segreteria (opzionale)** decide cosa succede:
+
+- Lascialo vuoto per chiudere la chiamata appena viene rilevata la segreteria.
+- Scrivi un messaggio (per esempio "Salve, questa è una chiamata automatica. La preghiamo di richiamarci quando le è comodo. Grazie.") per riprodurlo prima di chiudere la chiamata.
+
+L'icona a ingranaggio compare solo quando **Segreteria intelligente** è attiva. Cliccala per aprire **Modifica strumento Rilevamento segreteria**, dove trovi **Messaggio segreteria (opzionale)**.
+
+<Warning>
+  **Errore comune:** Scrivere il messaggio per la segreteria nel **Prompt conversazionale** e lasciare vuoto **Messaggio segreteria (opzionale)**. L'agente chiude la chiamata appena rileva la segreteria e non dice il messaggio del prompt. Scrivi il messaggio in **Messaggio segreteria (opzionale)**, oppure disattiva **Segreteria intelligente** se vuoi che l'agente segua il prompt.
+</Warning>
+
+#### Descrizione e disabilita interruzioni
+
+Come visto sopra, il pannello di ogni strumento di sistema include **Descrizione** e **Disabilita interruzioni**. Scrivi una descrizione solo quando vuoi che lo strumento si comporti diversamente dal comportamento predefinito, per esempio per dire a **Riaggancio smart** di non chiudere la chiamata finché una prenotazione non è confermata.
+
+### Come scegliere gli strumenti
+
+Non attivare tutto. Scegli ciò che si adatta al tuo caso:
+
+- Un agente di supporto in entrata usa spesso **Riaggancio smart**, **Cambio lingua** e **Ascolto intelligente**.
+- Un agente che passa le chiamate alle persone usa **Trasferisci a numero** con regole di trasferimento chiare.
+- Un agente in uscita usa spesso **Segreteria intelligente**, **Riaggancio smart** e **Cambio lingua**.
+
+<Warning>
+  **Errore comune:** Attivare troppi strumenti insieme. Il comportamento diventa più difficile da prevedere, da provare e da mantenere.
+</Warning>
+
+## Azione chiamata
+
+La scheda **Azione chiamata** è dove l'agente smette di essere solo una voce e inizia a produrre risultati utili: prenotazioni, email di follow-up, ticket, dati strutturati e record sincronizzati, durante e dopo la chiamata.
+
+<Frame caption="Schermata: la scheda Azione chiamata. Attiva solo le azioni che il tuo team userà davvero.">
+  <img
+    src="/images/agentesia6.png"
+    alt="La scheda Azione chiamata con gli interruttori di Pianificazione appuntamenti, Email di riepilogo post-chiamata, Opt-out intelligente, Tracciamento problemi e reclami e WhatsApp dopo la chiamata, il campo del webhook e il selettore Lingua del riepilogo." />
+</Frame>
+
+Accesso rapido:
+
+- [Configura Google Calendar](https://app.callin.io/actions/google-calendar)
+- [Configura Cal.com](https://app.callin.io/actions/cal)
+
+### Pianificazione appuntamenti
+
+**Pianificazione appuntamenti** permette all'agente di prenotare riunioni direttamente nel tuo calendario durante la chiamata. È particolarmente utile per vendite, onboarding e qualsiasi flusso in cui prenotare subito ti evita di inseguire il cliente dopo.
+
+Quando la attivi, il pannello **Configurazione pianificazione** ti chiede un **Fornitore di pianificazione**:
+
+- **Google Calendar** — la scelta migliore se vuoi prenotare direttamente in un calendario Google collegato.
+- **Cal.com** — la scelta migliore se le tue prenotazioni passano già da Cal.com.
+
+Poi scegli il calendario e il modello di prenotazione che l'agente deve usare. Puoi creare più modelli di prenotazione per calendario e assegnare modelli di calendari diversi ad agenti diversi.
+
+<Warning>
+  Il fuso orario dell'agente e quello del calendario devono coincidere. Altrimenti l'agente proporrà o confermerà orari sbagliati.
+</Warning>
+
+### Email di riepilogo post-chiamata
+
+**Email di riepilogo post-chiamata** invia automaticamente i dettagli della chiamata agli indirizzi email che scegli non appena la conversazione termina, così responsabili e team restano aggiornati senza follow-up manuale.
+
+Quando la attivi, si apre il pannello **Configurazione e-mail post-chiamata**. Scegli un tipo di modello:
+
+- **Modello predefinito** — compila **Destinatari** (scrivi un indirizzo e premi Invio o clicca su **Aggiungi**), **Oggetto** e **Messaggio**.
+- **Modello personalizzato** — scrivi l'intera email in HTML in **Corpo del modello**. Usa **Aggiungi variabili** per inserire dati della chiamata come `userName`, `phoneNumber`, `direction`, `agent_name`, `duration`, `extractedDataHtml`, `keyMomentsHtml`, `transcriptHtml` e `rawDataHtml`. **Formatta HTML** riordina il codice e **Anteprima email** mostra il risultato.
+
+Puoi anche impostare:
+
+- **Lingua dell'email** — la lingua dell'email.
+- **Includi dati chiamata** — aggiunge i dati della chiamata all'email.
+- **Includi campi estratti** — aggiunge i dati acquisiti con la *Cattura informazioni* (vedi sotto).
+
+Una volta configurata, l'icona a ingranaggio accanto all'interruttore riapre il pannello.
+
+### WhatsApp dopo la chiamata
+
+Invia un modello WhatsApp approvato al termine della chiamata. Prima collega WhatsApp in **Integrazioni → Azioni**; finché non lo fai, l'agente mostra **Collega in Integrazioni**.
+
+Quando lo attivi, il pannello **WhatsApp dopo la chiamata** chiede:
+
+- **Mittente**: il numero WhatsApp da cui parte il messaggio.
+- **Modello**: il messaggio approvato che WhatsApp invia al termine della chiamata.
+- **Destinatario**: **Chi ha chiamato** (la persona che ha appena chiamato) o **Un altro numero** (un numero che inserisci tu, in formato internazionale, ad esempio `+14155552671`).
+- **Variabili del modello**: per ogni variabile, scegli **Numero di chi ha chiamato**, **Nome di chi ha chiamato**, **Nome dell'agente**, **Riepilogo della chiamata** o **Testo personalizzato**.
+
+Vedi la guida completa: [WhatsApp](/it/integrations/whatsapp). Per avere un agente che chatta con i tuoi clienti su WhatsApp, vedi [Agenti WhatsApp](/it/Create-AI-Agent/WhatsApp-Agents).
+
+### Opt-out intelligente
+
+**Opt-out intelligente** offre a chi chiama un modo cortese per rifiutare contatti futuri. È importante nei flussi in uscita: mantiene pulite le tue liste di lead. Da solo non rende le tue campagne conformi alle norme del tuo paese.
+
+### Tracciamento problemi e reclami
+
+**Tracciamento problemi e reclami** rileva problemi o reclami durante la chiamata e crea automaticamente un ticket, così il tuo team può esaminarlo, seguirlo o inoltrarlo dalla sezione **Ticket**. Attivalo quando vuoi che ogni conversazione possa generare un caso da gestire in seguito.
+
+### Sincronizzazione dati (webhook post-chiamata)
+
+Invia i dettagli della chiamata e i dati acquisiti a un altro sistema non appena la chiamata termina. È la scelta giusta se lavori con un CRM, una piattaforma di automazione o qualsiasi strumento interno che ha bisogno dei dati senza copia e incolla.
+
+Per configurarla, inserisci l'URL del webhook che deve ricevere i dati e conferma prima quale sistema li riceverà e come li elaborerà.
+
+### Lingua del riepilogo
+
+Imposta la lingua dei riepiloghi della conversazione. L'opzione predefinita, **Automatico (deduci dalla conversazione)**, scrive ogni riepilogo nella lingua in cui si è svolta la chiamata. Scegli una lingua fissa dall'elenco con ricerca se il tuo team ha sempre bisogno dei riepiloghi nella stessa lingua.
+
+### Cattura informazioni (estrazione dati)
+
+Trasforma la conversazione in dati strutturati: nomi, date, preferenze, città, prodotti di interesse, motivi del contatto e così via.
+
+Clicca su **Aggiungi entità** per definire ogni dato da acquisire. Il pannello **Configura estrazione dati** ti chiede:
+
+- **Tipo di dato** — **Stringa**, **Booleano**, **Numero** o **Intero**.
+- **Identificatore** — il nome interno con cui viene salvato.
+- **Descrizione** — esattamente cosa deve estrarre il sistema. Viene passata al modello, quindi descrivi nel dettaglio come trovarlo nella trascrizione.
+- **Valori enum (opzionale)** — un elenco chiuso di valori tra cui il modello può scegliere. Se non ne aggiungi, il modello può usare qualsiasi valore.
+
+Il contatore sopra il pulsante indica quante entità hai definito.
+
+### Salva i dati nel contatto
+
+Quando **Acquisire e Salvare i Dati di Contatto** è attivo, le informazioni estratte vengono salvate nel profilo del contatto. È utile se vuoi riutilizzare questi dati nelle chiamate future o avere un archivio più completo di ogni contatto.
+
+### Ritenta chiamata
+
+**Persistenza e connessione (nuovo tentativo di chiamata)** imposta nuovi tentativi automatici quando una chiamata finisce in segreteria. Si usa soprattutto negli agenti in uscita.
+
+<Note>
+  **Ritenta chiamata** funziona solo con la segreteria, anche se il testo dell'app cita pure le chiamate senza risposta. Per le chiamate occupate o senza risposta, usa le **Chiamate di follow-up** in [Campagne](/it/Create-AI-Agent/Campaign).
+</Note>
+
+Puoi configurare:
+
+- **Tentativi di richiamo (numero)** — quante volte il sistema deve riprovare prima di fermarsi (predefinito: **0**, nessun nuovo tentativo).
+- **Tempo di attesa tra i tentativi (minuti)** — quanti minuti attendere tra un tentativo e l'altro (predefinito: **30**).
+
+<Tip>
+  Attiva solo le azioni che il tuo team userà davvero. Ogni automazione che attivi è un piccolo impegno di manutenzione. Poche azioni ben scelte sono meglio di un lungo elenco usato a metà.
+</Tip>
