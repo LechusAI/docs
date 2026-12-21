@@ -1,0 +1,414 @@
+---
+title: "Agenteneinstellungen"
+description: "So stellen Sie Prompt, Begrüßung, Stimme, Sprache, KI-Modell, Wissensdatenbank und erweiterte Optionen eines Sprachagenten ein und prüfen seine Anrufe und Ergebnisse."
+icon: "sliders"
+---
+
+[Öffnen Sie die Seite KI-Agenten in Callin](https://app.callin.io/agents)
+
+Diese Seite erklärt die Einstellungen, die das Verhalten eines Sprachagenten bestimmen: die Tabs **Agent**, **Wissensdatenbank**, **Konversation**, **Analysen** und **Erweitert** in seinem Editor.
+
+Die übrigen Tabs haben eigene Seiten: [Workflow](/de/Create-AI-Agent/Agent-Workflow), [Tools und Anrufaktionen](/de/Create-AI-Agent/Agent-Tools-And-Call-Actions) und [Website-Widget](/de/Create-AI-Agent/Website-Widget).
+
+<Note>
+  Diese Seite beschreibt Agenten, die mit **Premium-Stimme** erstellt wurden. Die anderen Typen können andere Optionen anzeigen. Siehe [Agenten mit ultraniedriger Latenz](/de/Create-AI-Agent/Ultra-Low-Latency-Agents), [WhatsApp-Agenten](/de/Create-AI-Agent/WhatsApp-Agents) und [Eigener Stack](/de/Create-AI-Agent/Create-Agent-Enchanced#eigener-stack).
+</Note>
+
+## Agent
+
+Im Tab **Agent** legen Sie die Identität und das grundlegende Verhalten Ihres Assistenten fest: was er sagt, welche Stimme und Sprache er verwendet, welches KI-Modell ihn antreibt und ob er eingehende Anrufe annimmt, ausgehende Anrufe tätigt oder beides.
+
+<Frame caption="Screenshot: der Tab Agent, in dem Sie Prompt, Stimme, Sprache, Modell und Anrufrichtung festlegen.">
+  <img
+    src="/images/agentesia2.png"
+    alt="Der Tab Agent mit dem Editor für den Konversations-Prompt links und den Bereichen Stimme, Sprache, KI-Intelligenz (LLM) und Anrufrichtung rechts." />
+</Frame>
+
+### Gesprächs-Prompt
+
+Der **Konversations-Prompt** ist die zentrale Anweisung, der Ihr Agent während des Anrufs folgt: die Ziele, die er erreichen muss, und die Leitplanken, die er einhalten muss, um markenkonform und regelkonform zu bleiben. Betrachten Sie ihn als Handbuch des Agenten.
+
+Ein neuer Agent startet mit einer Vorlage, die in drei Abschnitte gegliedert ist, die Sie anpassen sollten:
+
+- **Persönlichkeit** — wer der Agent ist und welche Rolle er spielt.
+- **Umgebung** — der Kontext, in dem er arbeitet (Support-Anruf, Terminbuchung, Empfang usw.).
+- **Ton** — wie er klingen soll (ruhig, freundlich, professionell, kurz).
+
+Ergänzen Sie danach operative Regeln, die die Entscheidungen des Agenten während des Anrufs steuern. Einige, die in den meisten Fällen gut funktionieren:
+
+- Stellen Sie immer nur eine Rückfrage auf einmal.
+- Führen Sie den Nutzer immer zum nächsten sinnvollen Schritt.
+- Nutzen Sie die Wissensdatenbank für Referenzantworten.
+- Antworten Sie kurz, außer der Nutzer bittet um mehr Details.
+- Erfinden Sie keine Antworten. Wenn die Information unklar ist, sagen Sie es.
+
+<Tip>
+  Schreiben Sie den Prompt so, als würden Sie eine neue Mitarbeiterin oder einen neuen Mitarbeiter am ersten Tag einweisen. Operativ und klar, nicht dekorativ.
+</Tip>
+
+### Dynamische Variablen im Prompt
+
+Die Schaltfläche **Variablen hinzufügen** unter dem Prompt-Editor (und unter der Begrüßung) fügt Platzhalter ein, die während des Anrufs durch echte Werte ersetzt werden. Das Menü hat zwei Gruppen:
+
+- **Systemvariablen** — Werte, die Callin.io automatisch ausfüllt: `system__agent_id`, `system__called_number`, `system__time_utc`, `system__time`, `system__timezone` und `system__call_id`. Agenten mit **Ultraniedrige Latenz** haben nur `system__time` und `system__timezone`.
+- **Eigene Variablen** — Ihre eigenen Variablen, zum Beispiel `agent_name`. Klicken Sie auf **Neue Variable**, um eine zu erstellen.
+
+Variablen erscheinen als Chips unter dem Editor und im Bereich **Dynamische Variablen** am Ende des Tabs, wo Sie ihren Wert festlegen. `{{agent_name}}` erhält zum Beispiel standardmäßig den Namen des Agenten.
+
+Das ist der richtige Ansatz, wenn Sie denselben Agenten für verschiedene Marken, Standorte oder Services wiederverwenden möchten, ohne den Prompt jedes Mal neu zu schreiben.
+
+### Zeitzone
+
+Neben **Variablen hinzufügen** befindet sich die Zeitzonenauswahl (zum Beispiel **Rom (GMT+1)**) mit einer Suche, um jede Stadt zu finden. Das ist die Zeitreferenz, die der Agent verwendet, wenn er während des Anrufs von *heute*, *morgen*, *heute Nachmittag* oder einer bestimmten Uhrzeit spricht.
+
+Stellen Sie immer die tatsächliche Zeitzone des Unternehmens ein, das der Agent vertritt. Eine falsche Zeitzone führt zu falschen Terminzeiten.
+
+### Standardpersönlichkeit
+
+Das Zahnradsymbol neben der Zeitzone öffnet den Schalter **Standard-Persönlichkeit**. Er ist standardmäßig deaktiviert. Wenn Sie ihn aktivieren, fügt Callin.io dem Prompt allgemeine Richtlinien hinzu, zum Beispiel: nicht wiederholen, wer man ist, außer auf Nachfrage; hilfreiche und informative Antworten geben; bei Bedarf Rückfragen stellen; höflich, professionell, klar und prägnant sein.
+
+Aktivieren Sie ihn, wenn Ihr Prompt kurz ist und Sie diese bewährten Vorgehensweisen ergänzen möchten. Wenn Ihr Prompt sie bereits abdeckt, lassen Sie ihn deaktiviert.
+
+### Begrüßungsnachricht
+
+Die **Begrüßungsnachricht** ist das Erste, was der Agent zu Beginn des Anrufs sagt. Eine gute Begrüßung sagt dem Anrufer in einem kurzen Satz, mit wem er spricht und welche Art von Hilfe er bekommt. Auch hier können Sie Variablen verwenden, zum Beispiel `Hallo, hier ist {{agent_name}}. Danke für Ihren Anruf, wie kann ich Ihnen helfen?`
+
+Einige Beispiele:
+
+- Support: „Hallo, ich bin der Support-Assistent. Erzählen Sie mir, worum es geht, und ich helfe Ihnen Schritt für Schritt.“
+- Termine: „Hallo, ich bin der Buchungsassistent. Ich helfe Ihnen, einen Termin zu vereinbaren, zu ändern oder abzusagen.“
+- Empfang: „Hallo, danke für Ihren Anruf. Ich bin der virtuelle Assistent und helfe Ihnen mit Ihrem Anliegen.“
+
+### Unterbrechungen zulassen
+
+**Unterbrechungen erlauben** neben der Begrüßung ermöglicht es dem Anrufer, den Agenten zu unterbrechen, während er die erste Nachricht spricht. Die Option ist standardmäßig aktiviert, was sich bei den meisten Support-, Empfangs- und Kundenservice-Abläufen natürlich anfühlt.
+
+<Warning>
+  **Häufiger Fehler:** Unterbrechungen aktiviert lassen, wenn Ihre Begrüßung Informationen enthält, die der Anrufer vollständig hören muss, etwa einen rechtlichen Hinweis oder einen Hinweis auf die Aufzeichnung. In diesem Fall deaktivieren Sie sie.
+</Warning>
+
+### Stimme
+
+Die **Stimme** bestimmt, wie Ihr Agent klingt. Sie ändert nicht, was der Agent sagt, beeinflusst aber stark, wie sich der Anrufer fühlt — Klarheit, Vertrauen und Gesamteindruck.
+
+Klicken Sie auf die ausgewählte Stimme (markiert als **Primär**), um den Stimmenbereich zu öffnen:
+
+- **Stimme** — klicken Sie darauf, um **Stimme auswählen** zu öffnen, das drei Tabs hat:
+  - **Erkunden** — der Katalog der verfügbaren Stimmen, mit Suche und Filtern nach Sprache und Geschlecht.
+  - **Geklonte** — Stimmen, die Sie in Ihrem Konto geklont haben.
+  - **Hinzufügen** — importieren Sie eine Stimme von ElevenLabs, indem Sie ihren VoiceLab-Freigabelink einfügen und ihr einen Namen geben.
+- **Ausdrucksmodus** — standardmäßig aktiviert. Damit kann der Agent Sprache mit Audio-Tags ausdrücken, etwa mit einer Emotion, einem Tempo oder einem Akzent.
+- **Vorgeschlagene Audio-Tags** — bis zu 20 Tags, die die Stimme für emotionale Nuancen verwenden kann, zum Beispiel *begeistert*, *besorgt*, *geduldig*, *flüsternd*, *US-Akzent* oder *lachend*. Klicken Sie auf einen Tag, um ihn hinzuzufügen, und beschreiben Sie, wann der Agent ihn verwenden soll, oder klicken Sie auf **Hinzufügen**, um einen eigenen zu erstellen. Die Tags sind Vorschläge: Der Agent kann auch Tags verwenden, die nicht aufgeführt sind.
+
+Wenn der **Ausdrucksmodus** ausgeschaltet ist, zeigt der Bereich stattdessen drei Schieberegler:
+
+- **Geschwindigkeit** — wie schnell der Agent spricht, von **Langsamer** bis **Schneller** (Standard **1**).
+- **Stabilität** — von **Ausdrucksvoller** bis **Gleichmäßiger** (Standard **50%**).
+- **Ähnlichkeit** — wie stark die Sprachausgabe der Originalstimme ähnelt, von **Niedrig** bis **Hoch** (Standard **75%**).
+
+<Frame caption="Screenshot: der Bereich Stimme mit ausgeschaltetem Ausdrucksmodus.">
+  <img
+    src="/images/agent-settings-voice.png"
+    alt="Der Bereich Stimme mit der ausgewählten Stimme, dem ausgeschalteten Ausdrucksmodus und den Schiebereglern Geschwindigkeit, Stabilität und Ähnlichkeit." />
+</Frame>
+
+### Stimme auswählen und zusätzliche Stimmen
+
+Klicken Sie auf **Weitere Stimme hinzufügen**, um sekundäre Stimmen hinzuzufügen. Das ist nützlich, wenn ein Agent mehrere Sprachen oder unterschiedliche Kundensegmente bedienen muss. Für jede Stimme legen Sie fest:
+
+- **Stimme** — die zu verwendende Stimme.
+- **Bezeichnung** — eine eindeutige Kennung, mit der das Modell auf diese Stimme verweist.
+- **Sprache** — die Sprache dieser Stimme (standardmäßig *Wie Agent*).
+- **Beschreibung** — wann der Agent diese Stimme verwenden soll, zum Beispiel „Für alle spanischen Wörter“ oder „Immer wenn Joe spricht“.
+
+Klicken Sie auf **Stimme hinzufügen**, um sie zu speichern.
+
+### Gemeinsame Stimmeinstellungen
+
+Das Zahnradsymbol neben **Stimme** öffnet die **Gemeinsamen Stimmeneinstellungen**, zwei Audio-Einstellungen, die für alle Stimmen des Agenten gelten:
+
+- **TTS-Ausgabeformat** — das Format des erzeugten Audios: **PCM 8000 Hz**, **PCM 16000 Hz** (*empfohlen*), **PCM 22050 Hz**, **PCM 24000 Hz**, **PCM 44100 Hz**, **PCM 48000 Hz** oder **ulaw 8000 Hz** (*Telefonie*). PCM 16000 Hz ist ein guter Kompromiss zwischen Audioqualität und Verarbeitungsgeschwindigkeit.
+- **Streaming-Latenz optimieren** — eine Skala von **0** bis **4** (Standard **3**). Höhere Werte lassen den Agenten schneller zu sprechen beginnen, bei etwas geringerer Audioqualität.
+
+### Sprache
+
+**Sprache** legt die Standardsprache des Agenten fest (markiert als **Standard**). Klicken Sie darauf, um eine andere aus der durchsuchbaren Liste auszuwählen.
+
+Klicken Sie auf **Weitere Sprachen hinzufügen**, um die weiteren Sprachen auszuwählen, zu denen der Agent während des Gesprächs wechseln kann. Der Bereich hat eine Suche und die Option **Alle Sprachen auswählen**.
+
+Aktivieren Sie nur die Sprachen, die Sie wirklich brauchen. Zusätzliche Sprachen „für alle Fälle“ machen das Verhalten meist weniger vorhersehbar. Damit der Agent automatisch die Sprache wechselt, muss außerdem das System-Tool **Sprachwechsel** aktiviert sein (siehe [Sprachwechsel](/de/Create-AI-Agent/Agent-Tools-And-Call-Actions#sprachwechsel)).
+
+### KI-Intelligenz
+
+**KI-Intelligenz (LLM)** ist das Sprachmodell, das den Agenten antreibt. Das **LLM** (Large Language Model) versteht den Anrufer, befolgt die Regeln in Ihrem Prompt, nutzt die Wissensdatenbank und erzeugt jede Antwort.
+
+Klicken Sie auf das ausgewählte Modell, um den Bereich **LLM** zu öffnen, und klicken Sie erneut darauf, um die Liste zu sehen. Jedes Modell zeigt eine kurze Beschreibung und seine ungefähre Latenz, zum Beispiel *~179ms*. Sie können zwischen neun Modellen wählen: **Neuron 1.0**, **Neuron 2.0**, **Neuron 3.0**, **GPT-OSS 120B**, **GLM-4.5 Air**, **GPT-4.1 Nano**, **GPT-5 Nano**, **Gemini 2.5 Flash Lite** und **Gemini 2.5 Flash** (das Standardmodell).
+
+<Frame caption="Screenshot: die Modellliste mit der ungefähren Latenz jedes Modells.">
+  <img
+    src="/images/agent-settings-llm.png"
+    alt="Der Bereich LLM mit den neun Modellen und ihrer Latenz: Neuron 1.0, Neuron 2.0, Neuron 3.0, GPT-OSS 120B, GLM-4.5 Air, GPT-4.1 Nano, GPT-5 Nano, Gemini 2.5 Flash Lite und Gemini 2.5 Flash." />
+</Frame>
+
+Das Modell beeinflusst direkt drei Dinge:
+
+- Wie gut der Agent versteht, was der Anrufer meint.
+- Wie schnell er antwortet.
+- Wie konsistent er in langen Gesprächen bleibt.
+
+Für terminorientierte Agenten und Buchungsabläufe ist **Gemini 2.5** eine solide, praxisnahe Wahl.
+
+### Temperatur
+
+Der Bereich **LLM** enthält außerdem diese Einstellungen. Sie hängen vom Modell ab: **Gemini 2.5 Flash** zeigt zum Beispiel beide, **Neuron 1.0** nur **Temperatur**.
+
+- **Denkbudget** — steuert, wie viele interne Reasoning-Token das Modell vor der Antwort verwenden darf. Standardmäßig deaktiviert. Mehr Reasoning kann komplexe Antworten verbessern, erhöht aber die Latenz — testen Sie es daher in echten Anrufen.
+- **Temperatur** — steuert, wie kreativ oder deterministisch die Antworten sind (Standard **0.5**). Niedrigere Werte machen den Agenten fokussierter und vorhersehbarer, höhere Werte kreativer und weniger vorhersehbar.
+
+Halten Sie die Temperatur für Support-, Termin- und operative Agenten niedrig. Höhere Temperaturen eignen sich für kreative oder explorative Anwendungsfälle.
+
+### Anrufrichtung
+
+**Anrufrichtung** legt fest, wie der Agent am Anrufablauf teilnimmt:
+
+- **Ausgehend** — der Agent tätigt Anrufe (Kampagnen, Erinnerungen, Bestätigungen, Nachfassanrufe). Das ist die Standardeinstellung für einen neuen Agenten.
+- **Eingehend** — der Agent nimmt eingehende Anrufe an (Support, Empfang, Kundenservice).
+- **Beides** — derselbe Agent übernimmt eingehende und ausgehende Anrufe.
+
+<Note>
+  Agenten mit **Ultraniedrige Latenz** (Erweitert) haben die Einstellung **Anrufrichtung** nicht. Siehe [Agenten mit ultraniedriger Latenz](/de/Create-AI-Agent/Ultra-Low-Latency-Agents).
+</Note>
+
+<Warning>
+  **Häufiger Fehler:** Einen neuen Agenten auf **Ausgehend** lassen, obwohl er Anrufe annehmen soll. Ein ausgehender Agent nimmt keine eingehenden Anrufe an, auch wenn ihm eine Nummer zugewiesen ist. Stellen Sie ihn auf **Eingehend** oder **Beides**.
+</Warning>
+
+## Wissensdatenbank
+
+Der Tab **Wissensdatenbank** gibt Ihrem Agenten zusätzliche Hintergrundinformationen, um Fragen zu beantworten. Er eignet sich besonders für umfangreiche oder detaillierte Inhalte — wie Handbücher, FAQs oder Richtlinien —, die nicht in den Haupt-Prompt passen.
+
+<Frame caption="Screenshot: der Tab Wissensdatenbank. Fügen Sie die Dokumente hinzu, die dieser Agent für Antworten verwenden kann.">
+  <img
+    src="/images/agentesia4.png"
+    alt="Der Tab Wissensdatenbank eines Agenten mit der Schaltfläche zum Hinzufügen von Dokumenten und der Liste der Dokumente, die der Agent verwenden kann." />
+</Frame>
+
+### Was dieser Tab macht
+
+Dieser Tab verbindet Dokumente aus Ihrer globalen Wissensdatenbank mit einem bestimmten Agenten. Er erstellt **keine** Inhalte — das geschieht im Wissensdatenbank-Manager.
+
+Schnellzugriff:
+
+- [Wissensdatenbank-Manager öffnen](https://app.callin.io/knowledge-base)
+
+Eine hilfreiche Betrachtungsweise:
+
+- Der **Prompt** legt fest, wie sich der Agent verhalten soll.
+- Die **Wissensdatenbank** legt fest, auf welche Referenzinhalte der Agent beim Antworten zurückgreifen kann.
+
+### Wann die Wissensdatenbank verwendet werden sollte
+
+Verwenden Sie sie, wenn der Inhalt:
+
+- Umfangreich ist (Handbücher, Richtlinien, interne Dokumentation).
+- Häufig aktualisiert wird.
+- Bereits als Artikel oder Seiten veröffentlicht ist.
+- Getrennt vom Prompt leichter zu pflegen ist.
+
+Typische Quellen: FAQs, Produktleitfäden, Support-Artikel, Richtlinien, interne Referenzen.
+
+### Unterstützte Inhaltsquellen
+
+Der Wissensdatenbank-Manager organisiert Inhalte in zwei Quellentypen:
+
+- **Dateien** — hochgeladene Dokumente.
+- **Web** — veröffentlichte Seiten oder Online-Dokumentation.
+
+### Was Sie sehen, wenn eine Datenbank verknüpft ist
+
+Der Tab listet alle Dokumente auf, die der Agent verwenden kann. Wenn noch keine vorhanden sind, wird *Keine Dokumente hinzugefügt* angezeigt.
+
+### Hauptaktionen
+
+Klicken Sie auf **Dokument hinzufügen**, um die Dokumentauswahl zu öffnen:
+
+- Suchen Sie über das Suchfeld ein Dokument aus Ihrer Wissensdatenbank und wählen Sie es aus, um es diesem Agenten zur Verfügung zu stellen.
+- Wenn das Dokument noch nicht existiert, klicken Sie unten in der Auswahl auf **Dokument hinzufügen**. Sie gelangen zum Wissensdatenbank-Manager, wo Sie es erstellen können.
+
+### Panel Wissensdatenbank auswählen
+
+Im Wissensdatenbank-Manager können Sie zwischen **Dateien** und **Web** wechseln, Ihre Inhalte durchsuchen und mit **Wissensdatenbank erstellen** Dokumente in Gruppen organisieren. Sobald ein Dokument dort vorhanden ist, erscheint es in der Dokumentauswahl des Agenten.
+
+### Bewährte Vorgehensweisen
+
+Am saubersten arbeiten Sie, wenn Sie Erstellung und Auswahl trennen:
+
+<Steps>
+  <Step>
+    Erstellen und organisieren Sie Ihre Dokumente im Wissensdatenbank-Manager.
+  </Step>
+  <Step>
+    Kehren Sie zu diesem Tab zurück und fügen Sie die Dokumente hinzu, die der Agent braucht.
+  </Step>
+</Steps>
+
+<Tip>
+  Halten Sie Verhaltensregeln im Prompt und Referenzinhalte in der Wissensdatenbank. Diese Trennung macht spätere Aktualisierungen deutlich einfacher.
+</Tip>
+
+## Konversation
+
+Der Tab **Konversation** listet alle Anrufe auf, die dieser Agent bearbeitet hat, eingehend und ausgehend. Hier prüfen Sie, was in jedem Anruf passiert ist.
+
+<Frame caption="Screenshot: der Tab Konversation. Suchen und filtern Sie die Anrufe des Agenten.">
+  <img
+    src="/images/ai-agents-conversation.png"
+    alt="Der Tab Konversation mit der Leiste Anrufe suchen und den Filtern: Telefonnummer, Anruf-ID, Squad, Status, Richtung, Termin, Anrufweiterleitung, Voicemail, Datumsbereich, Dauer, Quelle, Kampagnen-ID, Stimmung und Ticket-ID. Darunter die Anrufliste mit Dauer, Quelle, Status, Zielen und Ergebnissen." />
+</Frame>
+
+### Suche und Filter
+
+- **Anrufe suchen...** — finden Sie einen Anruf in der Liste.
+- **Filter** — grenzen Sie die Liste ein nach **Telefonnummer**, **Anruf-ID**, **Squad**, **Status**, **Richtung**, **Termin**, **Anrufweiterleitung**, **Voicemail**, **Datumsbereich**, **Anrufdauer**, **Quelle**, **Kampagnen-ID**, **Stimmung** oder **Ticket-ID**.
+
+Bis der Agent seinen ersten Anruf tätigt oder erhält, zeigt der Tab *Noch keine eingehenden oder ausgehenden Anrufe*.
+
+<Tip>
+  Führen Sie nach Änderungen am Prompt oder am Workflow einige Testanrufe durch und prüfen Sie sie hier. Das Lesen der Transkripte ist der schnellste Weg, um zu erkennen, wo der Agent vom Kurs abkommt.
+</Tip>
+
+## Analysen
+
+Der Tab **Analysen** zeigt, wie dieser Agent abschneidet, im Vergleich zum vorherigen Zeitraum gleicher Länge.
+
+<Frame caption="Screenshot: der Tab Analysen. Wählen Sie den Zeitraum und die Gruppierung der Daten.">
+  <img
+    src="/images/ai-agents-analytics.png"
+    alt="Der Tab Analysen mit der Auswahl für Zeitraum und Gruppierung." />
+</Frame>
+
+### Zeitraum und Gruppierung
+
+- **Zeitraum** — **Letzte 24 Stunden**, **Letzte 7 Tage** (Standard), **Letzte 30 Tage**, **Letzte 90 Tage** oder **Eigener Zeitraum**.
+- **Gruppieren nach** — **Stunde**, **4 Stunden**, **Tag**, **Woche** oder **Monat**.
+
+Wenn im ausgewählten Zeitraum keine Anrufe vorhanden sind, schlägt der Tab einen längeren Zeitraum oder einen Testanruf vor und bietet die Schaltfläche **Gespräche anzeigen** an, die Sie zum Tab **Konversation** bringt.
+
+## Erweitert
+
+Im Tab **Erweitert** stimmen Sie den Agenten fein ab: wie er Audio erfasst, wie er mit Stille und Wartezeiten umgeht, wie er Anrufdaten verwaltet und wie er sich in ausgehenden Telefonieszenarien verhält.
+
+Die meisten Agenten funktionieren gut, ohne dass Sie hier etwas ändern. Öffnen Sie diesen Tab, wenn Sie mehr Präzision wünschen oder wenn etwas Bestimmtes nicht ganz richtig funktioniert.
+
+<Frame caption="Screenshot: der Tab Erweitert. Die meisten Agenten funktionieren mit den Standardwerten gut.">
+  <img
+    src="/images/agentesia8.png"
+    alt="Der Tab Erweitert mit dem Block Gedächtnis (Anrufer merken), dem Block Stimme & Verständnis und dem Block Gesprächsfluss." />
+</Frame>
+
+Der Tab ist in sieben Blöcke gegliedert: **Gedächtnis**, **Stimme & Verständnis**, **Gesprächsfluss**, **Hintergrundsound**, **Soft-Timeout**, **Datenschutz & Daten** und **Telefonie-Extras**.
+
+### Gedächtnis
+
+**Anrufer merken** speichert nach jedem Anruf nützliche Details und nutzt sie, wenn der Agent dieselbe Person das nächste Mal erkennt. Standardmäßig wird jede Person an der Nummer erkannt, von der sie anruft. Standardmäßig deaktiviert.
+
+<Tip>
+  Aktivieren Sie es für Agenten, die oft mit denselben Kunden sprechen, etwa im Support oder bei Terminen, damit Anrufer ihre Angaben nicht wiederholen müssen.
+</Tip>
+
+### Stimme & Verständnis
+
+Passt an, wie der Agent Audio erfasst und welche Begriffe er bevorzugt erkennt.
+
+#### Qualität der Spracherfassung
+
+Legt das Audioformat fest, mit dem Sprache verarbeitet wird. Zur Auswahl stehen **PCM 8000 Hz**, **PCM 16000 Hz** (*empfohlen*), **PCM 22050 Hz**, **PCM 24000 Hz**, **PCM 44100 Hz**, **PCM 48000 Hz** und **ulaw 8000 Hz**.
+
+Belassen Sie es in den meisten Fällen bei **PCM 16000 Hz**. Das ist der beste Kompromiss zwischen Audioqualität und Verarbeitungsgeschwindigkeit. **ulaw 8000 Hz** ist speziell für Telefonieszenarien gedacht.
+
+#### Prioritäts-Schlüsselwörter
+
+Hier listen Sie, durch Kommas getrennt, Begriffe auf, die der Agent bei der Spracherkennung bevorzugen soll. Nützlich für Marken- und Produktnamen, Fachbegriffe, Abkürzungen, Codes oder ungewöhnliche Nachnamen, die das Modell sonst falsch verstehen könnte — zum Beispiel *SolarMax, AcmeCorp, IBAN, Selbstbeteiligung*.
+
+### Gesprächsfluss
+
+Steuert den Rhythmus des Agenten — wie schnell er sich einschaltet, wie geduldig er mit langsamen Sprechern ist und wann er nach Stille auflegen soll.
+
+#### Reaktionsbereitschaft
+
+Wie schnell sich der Agent einschaltet, nachdem der Anrufer aufgehört hat zu sprechen:
+
+- **Geduldig** — wartet länger, bevor er antwortet.
+- **Normal** — ausgewogen (Standard).
+- **Eifrig** — antwortet schnell.
+
+**Normal** passt in den meisten Fällen.
+
+#### Geduld beim Buchstabieren
+
+Macht den Agenten geduldiger, wenn der Anrufer etwas langsam buchstabiert — Namen, E-Mail-Adressen, ID-Nummern —, damit er ihn nicht mitten im Buchstaben unterbricht. Optionen:
+
+- **Auto** — die Standardeinstellung, empfohlen, wenn der Agent oft buchstabierte Angaben erfasst.
+- **Aus** — behält das normale Timing bei.
+
+#### Nach Stille das Wort ergreifen
+
+Wie viele Sekunden der Agent auf die Antwort des Anrufers wartet, bevor er wieder spricht (Standard **7**). Bleibt der Anrufer so lange still, spricht der Agent ihn erneut an. Niedrigere Werte halten das Gespräch in Gang, höhere geben dem Anrufer mehr Zeit zum Nachdenken.
+
+#### Gespräch nach Stille beenden
+
+Nach wie vielen Sekunden Stille der Anruf automatisch endet, wenn der Anrufer nicht mehr antwortet. Das hilft, Kosten zu kontrollieren, und hält Ihre Anrufprotokolle sauber. Der Standardwert **-1** bedeutet, dass der Anruf nie wegen Stille endet: Er läuft weiter und verbraucht Minuten, bis jemand auflegt oder die **Maximale Gesprächsdauer** erreicht ist.
+
+#### Maximale Gesprächsdauer
+
+Die maximale Dauer eines einzelnen Anrufs in Minuten (Standard **10**). Ein Sicherheitsnetz, damit Anrufe prägnant bleiben und nicht endlos laufen.
+
+<Tip>
+  Wenn Sie nicht sicher sind, was Sie bei Stille und Dauer einstellen sollen, lassen Sie die Standardwerte stehen und passen Sie sie erst nach echten Testanrufen an.
+</Tip>
+
+### Hintergrundsound
+
+Spielt während des Gesprächs einen durchgehenden Hintergrundsound ab, der mit der Stimme des Agenten gemischt wird. Aktivieren Sie **Hintergrundsound aktivieren** und legen Sie fest:
+
+- **Sound** — **Büro (ruhig)** (Standard), **Büro (belebt)**, **Restaurant**, **Stadt**, **Tippen** und mehrere **Aufzug**-Optionen. Mit der Wiedergabeschaltfläche hören Sie ihn vorab an.
+- **Lautstärke** — die Lautstärke des Sounds im Verhältnis zur Stimme des Agenten (Standard **60%**).
+- **Crossfade-Schleife** — glättet die Stelle, an der der Sound von vorn beginnt, um hörbares Knacken zu vermeiden.
+
+### Soft-Timeout
+
+Gibt dem Anrufer sofort eine akustische Rückmeldung, wenn das Modell länger als erwartet für eine Antwort braucht, damit die Leitung nie tot wirkt. Aktivieren Sie **Soft-Timeout aktivieren** und legen Sie fest:
+
+- **Timeout-Dauer** — wie viele Sekunden auf die Antwort des Modells gewartet wird, bevor eine Nachricht abgespielt wird (Standard **3**).
+- **LLM-generierte Nachricht verwenden** — erzeugt mit dem Modell einen kontextbezogenen Füllsatz.
+- **Nachricht** — der Ersatzsatz, der verwendet wird, wenn nicht rechtzeitig ein Füllsatz erzeugt wird (Standard *„Hmm... mal sehen.“*).
+- **Zusätzliche Füllnachrichten** — fügen Sie mit **Nachricht hinzufügen** Sätze für das 2., 3. und jedes weitere Soft-Timeout in derselben Antwort hinzu, damit sich der Agent nicht wiederholt.
+
+### Datenschutz & Daten
+
+#### Anrufe aufzeichnen
+
+Standardmäßig aktiviert. Speichert Transkripte und Audio jedes Anrufs sicher, damit Sie die Leistung des Agenten prüfen und einen Verlauf Ihrer Kundeninteraktionen führen können. Deaktivieren Sie es nur, wenn es nicht mit Ihren internen Datenschutz-, Speicher- und Compliance-Richtlinien vereinbar ist. Anrufe von Kunden werden nicht zum Training von KI verwendet.
+
+### Telefonie-Extras
+
+Telefoniespezifische Einstellungen, vor allem zur Verbesserung ausgehender Anrufe.
+
+#### Nummernrotation
+
+**Nummernrotation** wechselt automatisch zwischen Ihren verfügbaren Telefonnummern. Das hilft zu verhindern, dass eine einzelne Nummer als Spam markiert wird, verteilt das Anrufvolumen und verbessert die Zustellbarkeit. Dafür sind Telefonnummern in Ihrem Konto erforderlich: Sind keine vorhanden, fordert ein Hinweis Sie auf, zuerst welche hinzuzufügen.
+
+#### Telefonnummern auswählen und Anrufe pro Nummer
+
+Wenn **Nummernrotation** aktiviert ist und Ihr Konto Nummern hat, wählen Sie:
+
+- **Telefonnummern auswählen** — welche Nummern rotieren. Mindestens eine ist erforderlich.
+- **Anrufe pro Nummer** — wie viele Anrufe von einer Nummer aus getätigt werden, bevor zur nächsten gewechselt wird.
+
+#### Bundesstaatenbasierte Einschränkung
+
+**Bundesstaatenbasierte Einschränkung** erhöht die Annahmequote, indem der Agent jeden Kontakt mit einer Telefonnummer aus dessen eigenem Bundesstaat anruft. Derzeit werden nur lokale US-Nummern unterstützt — prüfen Sie vor der Aktivierung, ob Ihr Konto über kompatible lokale Nummern verfügt.
+
+<Warning>
+  Ändern Sie erweiterte Einstellungen nur, wenn Sie einen klaren Grund haben und das Ergebnis mit echten Anrufen testen können. Zufällige Änderungen schaffen meist neue Probleme, statt das alte zu lösen.
+</Warning>

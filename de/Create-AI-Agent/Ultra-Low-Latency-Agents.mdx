@@ -8,12 +8,12 @@ icon: "bolt"
 
 ## Was ist ein Agent mit ultraniedriger Latenz
 
-Ein Agent mit **Ultraniedrige Latenz** antwortet fast sofort, sodass sich das Gespräch flüssig und natürlich anfühlt. Das ist eine der Optionen für den **Agent-Stack**, die Sie beim Erstellen eines Agenten wählen. In der Agentenliste tragen diese Agenten das Label **Erweitert**.
+Ein Agent mit **Ultraniedrige Latenz** antwortet fast sofort, sodass sich das Gespräch flüssig und natürlich anfühlt. Das ist einer der [vier Agententypen](/de/Create-AI-Agent/Create-Agent-Enchanced#die-vier-agententypen), die Sie beim Erstellen wählen können. In der Agentenliste tragen diese Agenten das Label **Erweitert**.
 
 Außerdem sind sie die einzigen Agenten, die in einem [Squad](/de/Create-AI-Agent/Squads) zusammenarbeiten können, in dem sie sich den Anruf gegenseitig übergeben.
 
 <Note>
-  Diese Seite beschreibt, was bei einem Agenten mit ultraniedriger Latenz anders ist. Für alles, was beide Stacks gemeinsam haben, verweist sie auf die Seite [KI-Agenten](/de/Create-AI-Agent/Create-Agent-Enchanced), die Agenten mit dem Stack **Premium-Stimme** beschreibt.
+  Diese Seite beschreibt, was bei einem Agenten mit ultraniedriger Latenz anders ist. Für alles, was er mit Agenten mit **Premium-Stimme** gemeinsam hat, verweist sie auf [Agenteneinstellungen](/de/Create-AI-Agent/Agent-Settings) und [Tools und Anrufaktionen](/de/Create-AI-Agent/Agent-Tools-And-Call-Actions).
 </Note>
 
 ## Ultraniedrige Latenz und Premium-Stimme im Vergleich
@@ -28,12 +28,13 @@ Der Editor eines Agenten mit ultraniedriger Latenz ist einfacher. Er hat acht Ta
 | KI-Modell wählen (**KI-Intelligenz (LLM)**) | Ja | Nein |
 | Einstellung **Anrufrichtung** | Ja | Nein |
 | Zusätzliche Stimmen | Ja | Nein |
-| System-Tools | Sieben | Zwei: **Smartes Auflegen** und **Voicemail-Erkennung** |
+| Eigener Prompt für eingehende und ausgehende Anrufe | Nein | Ja |
+| System-Tools | Sechs | Drei: **Smartes Auflegen**, **An Nummer übergeben** und **Voicemail-Erkennung** |
 | Nummer für **Inbound-Fallback** | Nein | Ja |
 | Kann einem **Squad** beitreten | Nein | Ja |
 
 <Tip>
-  Wenn Sie eine Einstellung von der Seite [KI-Agenten](/de/Create-AI-Agent/Create-Agent-Enchanced) nicht finden, prüfen Sie zuerst den Stack des Agenten. Viele dieser Einstellungen gibt es nur bei Agenten mit Premium-Stimme.
+  Wenn Sie eine Einstellung aus [Agenteneinstellungen](/de/Create-AI-Agent/Agent-Settings) nicht finden, prüfen Sie zuerst den Agententyp: In der Agentenliste tragen diese Agenten das Label **Erweitert**. Viele dieser Einstellungen gibt es nur bei Agenten mit Premium-Stimme.
 </Tip>
 
 ## Einen Agenten mit ultraniedriger Latenz erstellen
@@ -43,10 +44,10 @@ Der Editor eines Agenten mit ultraniedriger Latenz ist einfacher. Er hat acht Ta
     Öffnen Sie **KI-Agenten** und klicken Sie auf **Agent erstellen**.
   </Step>
   <Step>
-    Wählen Sie, wie Sie beginnen möchten (von Grund auf, mit einer Vorlage oder mit einer Vorlage Ihrer Organisation), wie unter [Einen neuen Agenten erstellen](/de/Create-AI-Agent/Create-Agent-Enchanced#einen-neuen-agenten-erstellen) beschrieben.
+    Wählen Sie, wie Sie beginnen möchten: **Bei null starten**, **Vorlagen ansehen** oder **Eure Vorlagen**. Geben Sie dem Agenten dann einen Namen und klicken Sie auf **Weiter**. Siehe [Einen Agenten erstellen](/de/Create-AI-Agent/Create-Agent).
   </Step>
   <Step>
-    Wählen Sie unter **Agent-Stack** die Option **Ultraniedrige Latenz**.
+    Wählen Sie im letzten Schritt **Ultraniedrige Latenz**.
   </Step>
   <Step>
     Klicken Sie auf **Agent erstellen**. Der Agent öffnet sich in seinem Editor, im Tab **Agent**.
@@ -62,51 +63,63 @@ Im Tab **Agent** legen Sie fest, was der Agent sagt und wie er klingt.
 <Frame caption="Screenshot: der Tab Agent eines Agenten mit ultraniedriger Latenz.">
   <img
     src="/images/ultra-low-latency-agent.png"
-    alt="Der Tab Agent mit dem Editor für den Konversations-Prompt und der Zeitzone links sowie den Bereichen Stimme und Sprache rechts." />
+    alt="Der Tab Agent mit dem Editor für den Konversations-Prompt, seinen Versionen Standard, Eingehend und Ausgehend und der Zeitzone links sowie den Bereichen Stimme und Sprache rechts." />
 </Frame>
 
 - **Konversations-Prompt** — die Anweisungen für den Agenten: seine Ziele und die Regeln, die er befolgen muss. Unter dem Editor fügt **Variablen hinzufügen** Variablen ein, und über das Menü rechts stellen Sie die Zeitzone des Agenten ein.
+- **Standard**, **Eingehend** und **Ausgehend** — die Versionen des Prompts. Siehe [Prompts für eingehende und ausgehende Anrufe](#prompts-für-eingehende-und-ausgehende-anrufe).
 - **Begrüßungsnachricht** — die allerersten Worte des Agenten.
 - **Dynamische Variablen** — Platzhalter wie `{{agent_name}}`, die während des Anrufs durch echte Werte ersetzt werden.
 - **Stimme** — die Stimme des Agenten. Klicken Sie darauf, um eine andere Stimme zu wählen und **Geschwindigkeit** und **Lautstärke** einzustellen.
 - **Sprache** — die Standardsprache. Mit **Weitere Sprachen hinzufügen** kann der Agent mitten im Gespräch die Sprache wechseln.
 
-Prompt, Begrüßung und Variablen funktionieren wie in [Abschnitt 1: Agent](/de/Create-AI-Agent/Create-Agent-Enchanced#abschnitt-1%3A-agent) beschrieben.
+Prompt, Begrüßung und Variablen funktionieren wie in [Agenteneinstellungen](/de/Create-AI-Agent/Agent-Settings#agent) beschrieben.
 
 <Note>
   In diesem Tab gibt es keine Einstellung **Anrufrichtung**. Die Agentenliste zeigt diese Agenten als **Eingehend & Ausgehend** an.
 </Note>
 
+### Prompts für eingehende und ausgehende Anrufe
+
+Mit den Schaltflächen über dem Prompt kann der Agent je nach Anruf unterschiedlichen Anweisungen folgen:
+
+- **Standard** — gilt für Widget- und Testanrufe und für alle Telefonanrufe, die Sie nicht angepasst haben.
+- **Eingehend** — gilt, wenn der Agent einen Anruf entgegennimmt.
+- **Ausgehend** — gilt, wenn der Agent einen Anruf tätigt.
+
+**Eingehend** und **Ausgehend** sind anfangs identisch mit **Standard**. Bearbeiten Sie eine der beiden Versionen nur, wenn der Agent in diesen Anrufen etwas anderes sagen soll.
+
 ## Wissensdatenbank, Konversation und Analysen
 
 Diese drei Tabs funktionieren wie bei einem Agenten mit Premium-Stimme:
 
-- **Wissensdatenbank** — die Dokumente, die der Agent für seine Antworten nutzen kann. Siehe [Abschnitt 3: Wissensdatenbank](/de/Create-AI-Agent/Create-Agent-Enchanced#abschnitt-3%3A-wissensdatenbank).
-- **Konversation** — die Anrufe des Agenten, mit Filtern. Der Filter **Squad** zeigt die Anrufe, die ein Squad bearbeitet hat. Siehe [Abschnitt 4: Konversation](/de/Create-AI-Agent/Create-Agent-Enchanced#abschnitt-4%3A-konversation).
-- **Analysen** — wie der Agent in einem Zeitraum abschneidet. Siehe [Abschnitt 5: Analysen](/de/Create-AI-Agent/Create-Agent-Enchanced#abschnitt-5%3A-analysen).
+- **Wissensdatenbank** — die Dokumente, die der Agent für seine Antworten nutzen kann. Siehe [Wissensdatenbank](/de/Create-AI-Agent/Agent-Settings#wissensdatenbank).
+- **Konversation** — die Anrufe des Agenten, mit Filtern. Der Filter **Squad** zeigt die Anrufe, die ein Squad bearbeitet hat. Siehe [Konversation](/de/Create-AI-Agent/Agent-Settings#konversation).
+- **Analysen** — wie der Agent in einem Zeitraum abschneidet. Siehe [Analysen](/de/Create-AI-Agent/Agent-Settings#analysen).
 
 ## Tools
 
 Der Tab **Tools** hat zwei Teile:
 
-- **Tools** und **MCP** — klicken Sie auf **Werkzeug hinzufügen**, um eigene Tools hinzuzufügen, oder verbinden Sie MCP-Server. Siehe [Abschnitt 6: Tools](/de/Create-AI-Agent/Create-Agent-Enchanced#abschnitt-6%3A-tools).
-- **System-Tools** — es gibt nur zwei: [Smartes Auflegen](/de/Create-AI-Agent/Create-Agent-Enchanced#intelligentes-auflegen) und [Voicemail-Erkennung](/de/Create-AI-Agent/Create-Agent-Enchanced#mailbox-intelligenz). Das Zahnradsymbol neben jedem Tool öffnet seine Einstellungen.
+- **Tools** und **MCP** — klicken Sie auf **Werkzeug hinzufügen**, um eigene Tools hinzuzufügen, oder verbinden Sie MCP-Server. Siehe [Tools](/de/Create-AI-Agent/Agent-Tools-And-Call-Actions#tools).
+- **System-Tools** — es gibt drei: [Smartes Auflegen](/de/Create-AI-Agent/Agent-Tools-And-Call-Actions#intelligentes-auflegen), [An Nummer übergeben](/de/Create-AI-Agent/Agent-Tools-And-Call-Actions#an-nummer-weiterleiten) und [Voicemail-Erkennung](/de/Create-AI-Agent/Agent-Tools-And-Call-Actions#mailbox-intelligenz). **An Nummer übergeben** ist standardmäßig ausgeschaltet, die beiden anderen sind eingeschaltet. Das Zahnradsymbol neben einem eingeschalteten Tool öffnet seine Einstellungen.
 
-<Frame caption="Screenshot: der Tab Tools. Agenten mit ultraniedriger Latenz haben zwei System-Tools.">
+<Frame caption="Screenshot: der Tab Tools. Agenten mit ultraniedriger Latenz haben drei System-Tools.">
   <img
     src="/images/ultra-low-latency-tools.png"
-    alt="Der Tab Tools mit den Schaltflächen Tools und MCP, der Schaltfläche Werkzeug hinzufügen und der Liste der System-Tools mit Smartes Auflegen und Voicemail-Erkennung." />
+    alt="Der Tab Tools mit den Schaltflächen Tools und MCP, der Schaltfläche Werkzeug hinzufügen und der Liste der System-Tools mit Smartes Auflegen, An Nummer übergeben und Voicemail-Erkennung." />
 </Frame>
 
 <Note>
-  **An Agent übergeben** und **An Nummer übergeben** sind nicht in dieser Liste. Um den Anruf an einen anderen Agenten weiterzugeben, nutzen Sie einen [Squad](/de/Create-AI-Agent/Squads).
+  **An Agent übergeben** ist nicht in dieser Liste. Um den Anruf an einen anderen Agenten weiterzugeben, nutzen Sie einen [Squad](/de/Create-AI-Agent/Squads).
 </Note>
 
 ## Anrufaktion
 
-Der Tab **Anrufaktion** bietet vier Aktionen:
+Der Tab **Anrufaktion** bietet fünf Aktionen:
 
 - **E-Mail-Zusammenfassung nach dem Anruf** — sendet die Anrufdetails nach Gesprächsende an die E-Mail-Adressen Ihrer Wahl.
+- **WhatsApp nach dem Anruf** — sendet nach dem Ende des Anrufs eine genehmigte WhatsApp-Vorlage. Siehe [WhatsApp](/de/integrations/whatsapp).
 - **Daten-Sync (Webhook nach Anruf)** — sendet die Anrufdetails und die erfassten Daten an ein anderes System, zum Beispiel ein CRM. Geben Sie die Webhook-URL ein.
 - **Informationserfassung (Datenextraktion)** — klicken Sie für jede Angabe, die der Agent erkennen und speichern soll, auf **Entität hinzufügen**, zum Beispiel Namen oder Daten.
 - **Wiederholung & Verbindung (Anruf-Wiederholung)** — **Wiederholungsversuche (Anzahl)** legt fest, wie oft es erneut versucht wird, wenn die Mailbox drangeht, und **Wartezeit zwischen Versuchen (Wiederholungsverzögerung)** legt die Minuten zwischen den Versuchen fest.
@@ -114,10 +127,10 @@ Der Tab **Anrufaktion** bietet vier Aktionen:
 <Frame caption="Screenshot: der Tab Anrufaktion eines Agenten mit ultraniedriger Latenz.">
   <img
     src="/images/ultra-low-latency-call-action.png"
-    alt="Der Tab Anrufaktion mit dem Schalter E-Mail-Zusammenfassung nach dem Anruf, dem Webhook-Feld für Daten-Sync, dem Bereich Informationserfassung mit Entität hinzufügen und den Feldern für die Anruf-Wiederholung." />
+    alt="Der Tab Anrufaktion mit den Schaltern E-Mail-Zusammenfassung nach dem Anruf und WhatsApp nach dem Anruf, dem Webhook-Feld für Daten-Sync, dem Bereich Informationserfassung mit Entität hinzufügen und den Feldern für die Anruf-Wiederholung." />
 </Frame>
 
-Jede funktioniert wie in [Abschnitt 7: Anrufaktion](/de/Create-AI-Agent/Create-Agent-Enchanced#abschnitt-7%3A-anrufaktion) beschrieben. **Terminplanung**, **Intelligenter Opt-Out** und **Problem- und Beschwerdeverfolgung** gibt es bei Agenten mit ultraniedriger Latenz nicht.
+Jede funktioniert wie in [Anrufaktion](/de/Create-AI-Agent/Agent-Tools-And-Call-Actions#anrufaktion) beschrieben. **Terminplanung**, **Intelligenter Opt-Out** und **Problem- und Beschwerdeverfolgung** gibt es bei Agenten mit ultraniedriger Latenz nicht.
 
 ## Ziele
 
@@ -154,7 +167,7 @@ Klicken Sie auf **Speichern**, um Ihre Ziele zu behalten.
 
 ## Erweitert
 
-Der Tab **Erweitert** hat fünf Bereiche.
+Der Tab **Erweitert** hat sechs Bereiche.
 
 <Frame caption="Screenshot: das Ende des Tabs Erweitert, mit Datenschutz & Daten und Inbound-Fallback.">
   <img
@@ -162,6 +175,7 @@ Der Tab **Erweitert** hat fünf Bereiche.
     alt="Der Tab Erweitert mit dem Schalter Hintergrundsound, dem Schalter Anrufe aufzeichnen und dem Bereich Inbound-Fallback mit dem Feld Fallback-Nummer." />
 </Frame>
 
+- **Gedächtnis** — **Anrufer merken** speichert nach jedem Anruf nützliche Details und nutzt sie, wenn der Agent dieselbe Person das nächste Mal erkennt. Standardmäßig ausgeschaltet.
 - **Stimme & Verständnis** — **Prioritäts-Schlüsselwörter**: Begriffe, die der Agent besser erkennen soll, durch Kommas getrennt.
 - **Gesprächsfluss** — **Nach Stille das Wort ergreifen** (Sekunden, die der Agent auf die Antwort des Anrufers wartet, bevor er wieder spricht), **Gespräch nach Stille beenden** (Sekunden Stille, bevor der Anruf endet; **-1** bedeutet nie) und **Maximale Gesprächsdauer** (Minuten).
 - **Hintergrundsound** — **Hintergrundsound aktivieren** spielt einen durchgehenden Sound, der mit der Stimme des Agenten gemischt wird.
@@ -182,8 +196,8 @@ Bleibt das Feld leer, endet der Anruf in diesen Fällen mit einem Fehler.
 
 ### „Ich finde den Tab Workflow (oder Website-Widget) nicht“
 
-**Ursache:** Der Agent nutzt den Stack **Ultraniedrige Latenz**, der diese Tabs nicht hat.\
-**Lösung:** Nutzen Sie einen Agenten mit **Premium-Stimme**, wenn Sie einen Workflow oder ein Website-Widget brauchen. Der Stack wird beim Erstellen des Agenten gewählt.
+**Ursache:** Es ist ein Agent mit **Ultraniedrige Latenz**, der diese Tabs nicht hat.\
+**Lösung:** Nutzen Sie einen Agenten mit **Premium-Stimme**, wenn Sie einen Workflow oder ein Website-Widget brauchen. Der Typ wird beim Erstellen des Agenten gewählt.
 
 ### „Ich kann weder das KI-Modell noch die Anrufrichtung wählen“
 
@@ -197,4 +211,4 @@ Nutzen Sie **Inbound-Fallback** im Tab **Erweitert**: Tragen Sie die **Fallback-
 ### „Ich kann meinen Agenten keinem Squad hinzufügen“
 
 **Ursache:** Nur Agenten mit ultraniedriger Latenz können einem Squad beitreten.\
-**Lösung:** Prüfen Sie den Stack des Agenten in der Agentenliste (Label **Erweitert**). Siehe [Squads](/de/Create-AI-Agent/Squads).
+**Lösung:** Prüfen Sie den Agententyp in der Agentenliste (Label **Erweitert**). Siehe [Squads](/de/Create-AI-Agent/Squads).
