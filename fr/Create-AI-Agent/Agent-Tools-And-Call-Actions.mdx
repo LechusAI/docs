@@ -1,0 +1,245 @@
+---
+title: "Outils et actions d'appel"
+description: "À quoi servent les onglets Outils et Action d'appel d'un agent vocal : outils personnalisés, serveurs MCP, outils système, rendez-vous, e-mails, tickets et collecte de données."
+icon: "screwdriver-wrench"
+---
+
+[Ouvrir la page Agents IA dans Callin.io](https://app.callin.io/agents)
+
+Un agent peut faire plus que parler. Dans son éditeur, l'onglet **Outils** détermine ce qu'il peut faire pendant l'appel, et l'onglet **Action d'appel** détermine ce qu'il produit pendant et après l'appel.
+
+<Note>
+  Cette page décrit les agents créés avec **Voix premium**. Les agents **Ultra-faible latence** ont moins d'outils système et moins d'actions d'appel : voir [Agents à ultra-faible latence](/fr/Create-AI-Agent/Ultra-Low-Latency-Agents). Les agents **WhatsApp** n'ont que des outils personnalisés : voir [Agents WhatsApp](/fr/Create-AI-Agent/WhatsApp-Agents).
+</Note>
+
+## Outils
+
+L'onglet **Outils** décide de ce que ton agent peut réellement *faire* pendant un appel, au-delà de la conversation. Alors que le prompt définit comment il parle et que le workflow définit comment l'appel avance, les outils permettent à l'agent d'agir au bon moment.
+
+L'onglet comporte deux sous-onglets : **Outils**, pour tes outils personnalisés et les **Outils système**, et **MCP**, pour les serveurs MCP.
+
+<Frame caption="Capture : l'onglet Outils. Ajoute des outils personnalisés à gauche et active ou désactive les outils système à droite.">
+  <img
+    src="/images/agentesia5.png"
+    alt="L'onglet Outils avec le bouton Ajouter un outil à gauche et la liste des Outils système à droite : Raccrochage intelligent, Changement de langue, Écoute intelligente, Transfert vers un agent, Transfert vers un numéro et Messagerie intelligente." />
+</Frame>
+
+Accès rapide :
+
+- [Ouvrir la section globale Outils](https://app.callin.io/tools)
+
+### Outils personnalisés
+
+Les **outils personnalisés** sont des outils créés par ton équipe pour des cas précis. Ils ne se créent pas dans l'agent : tu les crées d'abord dans la section globale **Outils**, puis tu reviens ici pour les ajouter.
+
+Ce qu'un outil personnalisé fait souvent :
+
+- Interroger un système externe.
+- Lancer une automatisation.
+- Envoyer ou recevoir des données via un **webhook** (une URL que ton outil appelle quand quelque chose se produit).
+- Déclencher une logique propre à ton activité.
+- Connecter l'agent à un autre service.
+
+Le bouton **Ajouter un outil** ouvre un sélecteur où tu peux rechercher tes outils et en choisir un. Si ton compte n'a encore aucun outil, le sélecteur propose **Ajouter un outil webhook** pour en créer un.
+
+### Serveurs MCP
+
+Le sous-onglet **MCP** te permet de connecter des serveurs MCP (Model Context Protocol) pour donner à ton agent des outils et des intégrations supplémentaires sans les créer un par un.
+
+<Frame caption="Capture : le sous-onglet MCP. Connecte des serveurs MCP à l'agent.">
+  <img
+    src="/images/ai-agents-mcp.png"
+    alt="Le sous-onglet MCP de l'onglet Outils avec le bouton pour ajouter un MCP." />
+</Frame>
+
+Clique sur **Ajouter un MCP** pour rechercher les serveurs MCP disponibles dans ton compte et en connecter un à l'agent. S'il n'y en a encore aucun, clique sur **Gérer les MCP** pour les configurer.
+
+### Outils système
+
+Les **Outils système** sont des outils intégrés qui gèrent les situations d'appel courantes sans que tu aies quoi que ce soit à créer. Chacun peut être activé ou désactivé. Un nouvel agent démarre avec trois outils actifs —**Raccrochage intelligent**, **Changement de langue** et **Messagerie intelligente**— et le compteur en haut de la liste indique combien sont actifs.
+
+Les outils actifs qui ont des réglages supplémentaires affichent une icône d'engrenage. Le panneau de réglages de chaque outil comprend :
+
+- **Description** *(optionnelle)* — explique au modèle comment et quand utiliser l'outil. Laisse-la vide pour utiliser le prompt optimisé par défaut.
+- **Désactiver les interruptions** — empêche l'appelant d'interrompre pendant que l'outil s'exécute.
+
+#### Raccrochage intelligent
+
+Permet à l'agent de terminer poliment l'appel une fois l'objectif de la conversation atteint ou quand l'appelant dit au revoir. Sa description contient déjà des exemples de fins explicites (« au revoir », « c'est tout », « non merci ») et implicites (réponses minimales une fois que les besoins de l'appelant sont satisfaits, « je dois y aller »). Cela évite de garder la ligne ouverte plus longtemps que nécessaire.
+
+#### Changement de langue
+
+Permet à l'agent de reconnaître la langue préférée de l'appelant et de basculer vers elle pendant l'appel. Il fonctionne uniquement avec les langues que tu as ajoutées dans **Langue**, dans l'onglet **Agent**.
+
+#### Écoute intelligente
+
+Fait garder le silence à l'agent quand l'appelant dit par exemple « une seconde » ou « attends », pour éviter les interruptions maladroites pendant qu'il vérifie quelque chose.
+
+#### Transfert vers un agent
+
+Confie l'appel à un agent IA plus spécialisé quand la demande de l'appelant sort du domaine de l'agent actuel — par exemple, d'un assistant généraliste vers un agent commercial.
+
+Quand tu l'actives, son panneau comprend des **Règles de transfert**. Clique sur **Ajouter une règle** pour définir chacune d'elles :
+
+- **Agent** — l'agent vers lequel transférer.
+- **Condition** — quand ce transfert doit avoir lieu.
+- **Délai avant transfert (ms)** — le temps d'attente avant de transférer.
+- **Message de transfert** — la phrase exacte prononcée avant le transfert.
+- **Activer le premier message** — si l'agent cible prononce son message d'accueil après le transfert.
+
+#### Transfert vers un numéro
+
+Met l'appelant en relation avec un membre de l'équipe quand une intervention humaine est nécessaire ou que l'appelant la demande : accueil, standard, ventes ou un bureau précis.
+
+#### Règles transfert humain
+
+Le panneau de **Transfert vers un numéro** comprend les **Règles transfert humain**, où tu définis les conditions de transfert vers des opérateurs humains. Clique sur **Ajouter une règle** pour chacune :
+
+- **Type de destination** — un **Numéro de téléphone** fixe ou un numéro fourni par une variable dynamique.
+- **Numéro de téléphone** — le numéro vers lequel transférer.
+- **Condition** — quand cette règle doit s'appliquer.
+
+Utilise **Supprimer la règle** pour en retirer une. Utilise un numéro fixe quand la destination est toujours la même, et une variable dynamique quand elle dépend du contexte de la conversation.
+
+#### Messagerie intelligente
+
+Détecte quand un appel tombe sur une messagerie automatique et agit en conséquence. C'est essentiel pour les agents sortants, dont beaucoup d'appels finissent sur messagerie.
+
+Dans ses réglages, **Message messagerie (optionnel)** décide de ce qui se passe :
+
+- Laisse-le vide pour raccrocher dès que la messagerie est détectée.
+- Écris un message (par exemple « Bonjour, ceci est un appel automatique. Merci de nous rappeler quand cela vous convient. ») pour qu'il soit diffusé avant de raccrocher.
+
+L'icône d'engrenage n'apparaît que lorsque **Messagerie intelligente** est activée. Clique dessus pour ouvrir **Modifier l’outil Détection messagerie**, où se trouve **Message messagerie (optionnel)**.
+
+<Warning>
+  **Erreur fréquente :** Écrire le message de messagerie dans l'**Invite de conversation** et laisser **Message messagerie (optionnel)** vide. L'agent raccroche dès qu'il détecte la messagerie et ne dit pas le message de ton invite. Écris le message dans **Message messagerie (optionnel)**, ou désactive **Messagerie intelligente** si tu veux que l'agent suive ton invite.
+</Warning>
+
+#### Description et désactiver les interruptions
+
+Comme indiqué plus haut, le panneau de chaque outil système comprend **Description** et **Désactiver les interruptions**. Écris une description seulement si tu as besoin que l'outil se comporte autrement que par défaut — par exemple pour demander au **Raccrochage intelligent** de ne pas raccrocher tant qu'une réservation n'est pas confirmée.
+
+### Choisir les bons outils
+
+N'active pas tout. Choisis ce qui correspond à ton cas :
+
+- Un agent de support entrant utilise souvent **Raccrochage intelligent**, **Changement de langue** et **Écoute intelligente**.
+- Un agent qui transfère vers des humains utilise **Transfert vers un numéro** avec des règles de transfert claires.
+- Un agent sortant utilise souvent **Messagerie intelligente**, **Raccrochage intelligent** et **Changement de langue**.
+
+<Warning>
+  **Erreur fréquente :** Activer trop d'outils en même temps. Le comportement devient plus difficile à prévoir, à tester et à maintenir.
+</Warning>
+
+## Action d'appel
+
+L'onglet **Action d'appel** est l'endroit où l'agent cesse d'être seulement une voix et commence à produire des résultats utiles : réservations, e-mails de suivi, tickets, données structurées et enregistrements synchronisés, pendant et après l'appel.
+
+<Frame caption="Capture : l'onglet Action d'appel. Active seulement les actions que ton équipe utilisera vraiment.">
+  <img
+    src="/images/agentesia6.png"
+    alt="L'onglet Action d'appel avec les interrupteurs Prise de rendez-vous, E-mail récapitulatif post-appel, Opt-out intelligent, Suivi des problèmes et réclamations et WhatsApp après l'appel, le champ du webhook et le sélecteur Langue du résumé." />
+</Frame>
+
+Accès rapide :
+
+- [Configurer Google Agenda](https://app.callin.io/actions/google-calendar)
+- [Configurer Cal.com](https://app.callin.io/actions/cal)
+
+### Prise de rendez-vous
+
+**Prise de rendez-vous** permet à l'agent de réserver des rendez-vous directement dans ton agenda pendant l'appel. C'est particulièrement utile pour les ventes, l'onboarding et tout flux où réserver sur le moment t'évite de relancer le client ensuite.
+
+Quand tu l'actives, le panneau **Configuration de la planification** te demande un **Fournisseur de planification** :
+
+- **Google Agenda** — le meilleur choix si tu veux réserver directement dans un agenda Google connecté.
+- **Cal.com** — le meilleur choix si tes réservations fonctionnent déjà avec Cal.com.
+
+Choisis ensuite l'agenda et le modèle de réservation que l'agent doit utiliser. Tu peux créer plusieurs modèles de réservation par agenda et attribuer des modèles de différents agendas à différents agents.
+
+<Warning>
+  Le fuseau horaire de l'agent et celui de l'agenda doivent correspondre. Sinon, l'agent proposera ou confirmera de mauvaises heures.
+</Warning>
+
+### E-mail récapitulatif post-appel
+
+**E-mail récapitulatif post-appel** envoie automatiquement les détails de l'appel aux adresses e-mail de ton choix dès que la conversation se termine, pour que les responsables ou les équipes restent informés sans suivi manuel.
+
+Quand tu l'actives, le panneau **Configuration e-mail post-appel** s'ouvre. Choisis un type de modèle :
+
+- **Modèle par défaut** — remplis **Destinataires** (saisis une adresse puis appuie sur Entrée ou clique sur **Ajouter**), **Objet** et **Message**.
+- **Modèle personnalisé** — écris tout l'e-mail en HTML dans **Corps du modèle**. Utilise **Ajouter des variables** pour insérer des données de l'appel comme `userName`, `phoneNumber`, `direction`, `agent_name`, `duration`, `extractedDataHtml`, `keyMomentsHtml`, `transcriptHtml` et `rawDataHtml`. **Formater le HTML** met le code en forme et **Aperçu de l'e-mail** affiche le résultat.
+
+Tu peux aussi régler :
+
+- **Langue de l'e-mail** — la langue de l'e-mail.
+- **Inclure les données d'appel** — ajoute les données de l'appel à l'e-mail.
+- **Inclure les champs extraits** — ajoute les données capturées avec la *Capture d'informations* (voir plus bas).
+
+Une fois configuré, l'icône d'engrenage à côté de l'interrupteur rouvre le panneau.
+
+### WhatsApp après l'appel
+
+Envoie un modèle WhatsApp approuvé à la fin de l'appel. Connecte d'abord WhatsApp dans **Intégrations → Actions** ; en attendant, l'agent affiche **Connecter dans Intégrations**.
+
+Quand tu l'actives, le panneau **WhatsApp après l'appel** demande :
+
+- **Expéditeur** : le numéro WhatsApp depuis lequel le message est envoyé.
+- **Modèle** : le message approuvé que WhatsApp envoie à la fin de l'appel.
+- **Destinataire** : **L'appelant** (la personne qui vient d'appeler) ou **Un autre numéro** (un numéro que tu saisis, au format international, par exemple `+14155552671`).
+- **Variables du modèle** : pour chaque variable, choisis **Numéro de l'appelant**, **Nom de l'appelant**, **Nom de l'agent**, **Résumé de l'appel** ou **Texte personnalisé**.
+
+Voir le guide complet : [WhatsApp](/fr/integrations/whatsapp). Pour avoir un agent qui discute avec tes clients sur WhatsApp, voir [Agents WhatsApp](/fr/Create-AI-Agent/WhatsApp-Agents).
+
+### Opt-out intelligent
+
+**Opt-out intelligent** donne aux appelants un moyen poli de refuser tout contact futur. C'est important pour les flux sortants : tes listes de leads restent propres. À lui seul, il ne rend pas tes campagnes conformes aux règles de ton pays.
+
+### Suivi des problèmes et réclamations
+
+**Suivi des problèmes et réclamations** détecte les problèmes ou réclamations pendant l'appel et crée automatiquement un ticket, pour que ton équipe puisse l'examiner, le suivre ou l'escalader depuis la section **Tickets**. Active-le quand tu veux que chaque conversation puisse créer un dossier à traiter ensuite.
+
+### Synchronisation des données (webhook post-appel)
+
+Envoie les détails de l'appel et les données capturées vers un autre système dès la fin de l'appel. C'est le bon choix si tu travailles avec un CRM, une plateforme d'automatisation ou tout outil interne qui a besoin des données sans copier-coller.
+
+Pour la configurer, saisis l'URL du webhook qui doit recevoir les données, et vérifie à l'avance quel système les recevra et comment il les traitera.
+
+### Langue du résumé
+
+Définit la langue des résumés de conversation. L'option par défaut, **Auto (déduire de la conversation)**, rédige chaque résumé dans la langue de l'appel. Choisis une langue fixe dans la liste avec recherche si ton équipe a toujours besoin des résumés dans la même langue.
+
+### Capture d'informations (extraction de données)
+
+Transforme la conversation en données structurées : noms, dates, préférences, villes, produits qui intéressent l'appelant, motifs de contact, etc.
+
+Clique sur **Ajouter une entité** pour définir chaque donnée à capturer. Le panneau **Configurer l'extraction de données** te demande :
+
+- **Type de données** — **Chaîne**, **Booléen**, **Nombre** ou **Entier**.
+- **Identifiant** — le nom interne sous lequel elle est enregistrée.
+- **Description** — exactement ce que le système doit extraire. Elle est transmise au modèle, alors décris en détail comment la trouver dans la transcription.
+- **Valeurs enum (optionnel)** — une liste fermée de valeurs parmi lesquelles le modèle peut choisir. Si tu n'en ajoutes aucune, le modèle peut utiliser n'importe quelle valeur.
+
+Le compteur au-dessus du bouton indique combien d'entités tu as définies.
+
+### Capturer et enregistrer les données de contact
+
+Quand **Capturer et Enregistrer les Données de Contact** est activé, les informations extraites sont enregistrées dans la fiche du contact. C'est utile si tu veux réutiliser ces données lors des prochains appels ou garder un historique plus complet de chaque contact.
+
+### Réessayer l'appel
+
+**Persistance et connexion (nouvelle tentative d'appel)** configure des rappels automatiques quand un appel tombe sur la messagerie. C'est surtout utilisé pour les agents sortants.
+
+<Note>
+  **Réessayer l'appel** ne fonctionne qu'avec la messagerie, même si le texte de l'application mentionne aussi les appels sans réponse. Pour les appels occupés ou sans réponse, utilise les **Appels de relance** dans [Campagnes](/fr/Create-AI-Agent/Campaign).
+</Note>
+
+Tu peux configurer :
+
+- **Tentatives de rappel (nombre)** — combien de fois le système doit réessayer avant d'arrêter (par défaut **0**, aucune nouvelle tentative).
+- **Délai entre les tentatives (en minutes)** — combien de minutes attendre entre deux tentatives (par défaut **30**).
+
+<Tip>
+  Active seulement les actions que ton équipe utilisera vraiment. Chaque automatisation activée est un petit engagement de maintenance. Quelques actions bien choisies valent mieux qu'une longue liste à moitié utilisée.
+</Tip>

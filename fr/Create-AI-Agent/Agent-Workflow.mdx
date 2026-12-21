@@ -1,0 +1,139 @@
+---
+title: "Workflow"
+description: "Comment construire le chemin d'un appel dans l'onglet Workflow : nœuds, transitions, conditions, transferts et fins d'appel."
+icon: "diagram-project"
+---
+
+[Ouvrir la page Agents IA dans Callin.io](https://app.callin.io/agents)
+
+<Note>
+  L'onglet **Workflow** est disponible pour les agents **Voix premium** et **Stack personnalisé**. Les agents **Ultra-faible latence** et **WhatsApp** ne l'ont pas.
+</Note>
+
+L'onglet **Workflow** est l'endroit où tu décides comment la conversation avance. Alors que l'onglet **Agent** définit qui est l'assistant, le **Workflow** définit le chemin suivi par l'appel : des branches selon ce que veut l'appelant, des transferts, l'utilisation d'outils et des fins propres.
+
+Tu le construis sur un canevas visuel en plaçant des nœuds et en les reliant. Utilise les boutons en haut à gauche pour zoomer, dézoomer et afficher tout le flux à l'écran, et ceux en haut à droite pour passer en plein écran ou supprimer le workflow.
+
+<Frame caption="Capture : un workflow avec deux chemins depuis le début. Le panneau de droite indique ce qui manque et affiche les réglages du nœud sélectionné.">
+  <img
+    src="/images/agentesia3.png"
+    alt="L'onglet Workflow avec un nœud Début relié à un Sous-agent et à un nœud de transfert vers un numéro de téléphone, un nœud Fin, le panneau Finalisez la configuration du workflow et les réglages du Sous-agent à droite." />
+</Frame>
+
+## Ce que tu peux construire ici
+
+À partir d'un seul point de départ, tu peux :
+
+- Créer plusieurs chemins dans la même conversation.
+- Envoyer l'appel vers un **Sous-agent** pour une étape spécialisée.
+- Transférer l'appel vers un autre agent.
+- Transférer l'appel vers un numéro de téléphone.
+- Utiliser un outil qui existe déjà.
+- Terminer la conversation avec un nœud **Fin**.
+- Contrôler quel chemin s'applique grâce aux **conditions LLM**.
+
+## Ajouter des nœuds
+
+Pour ajouter un nœud, fais glisser une connexion depuis un nœud existant (par exemple depuis le bas de **Début**) et dépose-la sur une zone vide du canevas. Tu peux aussi cliquer sur le bouton **+** sous un nœud sélectionné. Un menu s'ouvre avec les types de nœuds : **Sous-agent**, **Transfert vers un agent**, **Transfert vers un numéro de téléphone**, **Outil** et **Fin**.
+
+Le nouveau nœud apparaît relié au précédent et ses réglages s'ouvrent dans le panneau de droite.
+
+<Frame caption="Vidéo : crée un flux avec deux parcours depuis Début : un Sous-agent qui prend les rendez-vous puis termine l’appel, et un transfert vers un numéro de téléphone.">
+  <video autoPlay muted loop playsInline src="/images/ai-agents-workflow.mp4" />
+</Frame>
+
+## Début
+
+**Début** est le point d'entrée. Toute conversation commence ici. Le nœud ne parle pas et n'agit pas : il lance simplement le chemin et envoie l'appel au nœud suivant.
+
+Le panneau latéral de **Début** comporte deux onglets :
+
+- **Vue d'ensemble** — explique son rôle.
+- **Arêtes** — liste tous les chemins sortants de **Début**, avec leur libellé et leur destination.
+
+## Transitions et conditions LLM
+
+Une transition est la ligne qui relie un nœud au suivant. Clique sur son libellé pour ouvrir ses réglages. L'onglet **Aller** définit la transition :
+
+- **Type de transition** — **Condition LLM** (le modèle décide quand prendre ce chemin), **Aucune** ou **Expression** (pas encore modifiable dans ce panneau).
+- **Libellé** — le nom affiché sur le canevas.
+- **Condition LLM** — un court texte qui indique au modèle quand ce chemin doit s'appliquer.
+
+Exemples de conditions :
+
+- « Utilise ce chemin quand l'utilisateur a besoin d'aide technique sur la plateforme. »
+- « Utilise ce chemin quand l'utilisateur demande à parler à une personne. »
+- « Utilise ce chemin quand la demande est entièrement résolue et que la conversation doit se terminer. »
+
+## Finalisez la configuration du workflow
+
+Le panneau **Finalisez la configuration du workflow** liste exactement ce qui manque pour pouvoir enregistrer le workflow. Chaque élément indique le nœud ou l'arête à corriger et ce dont il a besoin. Tant que la liste n'est pas vide, **Enregistrer** reste désactivé.
+
+Éléments fréquemment signalés :
+
+- Un nœud **Transfert vers un agent** sans agent cible.
+- Un nœud **Transfert vers un numéro de téléphone** sans type de destination.
+- Un nœud **Outil** sans outil sélectionné.
+- Une transition sans texte de condition LLM.
+
+## Sous-agent
+
+Un **Sous-agent** est une étape spécialisée dans le même workflow. Utilise-le quand une partie de la conversation a besoin de son propre objectif, de sa propre voix, de son propre modèle ou comportement, différents de ceux de l'agent principal. Donne-lui un nom en haut du panneau, puis configure ses onglets :
+
+- **Général** — **Objectif de conversation** (des instructions qui complètent le prompt principal pour cette étape), **Remplacer le prompt** (pour remplacer le prompt principal au lieu de le compléter), **Voix**, **LLM**, **Réactivité** et **Patience à l'orthographe**.
+- **Base de connaissances** — **Hériter de la base de connaissances** est activé par défaut. Désactive-le pour en utiliser une autre.
+- **Outils** — **Hériter des outils personnalisés** est activé par défaut. Utilise **Ajouter un outil** pour ajouter des outils précis.
+- **Arêtes** — les chemins qui partent de ce nœud.
+
+Les outils ne se créent pas ici. Ils se créent dans la section globale **Outils** et sont seulement sélectionnés ou hérités depuis le workflow.
+
+## Nœud d'outil
+
+Le nœud **Outil** (affiché comme **Routage d'outil** dans le panneau latéral) envoie la conversation vers une étape où l'agent utilise un outil existant. Utilise **Ajouter un outil** dans son onglet **Outils** pour en choisir au moins un. Ce nœud ne crée pas d'outils : il pointe seulement vers des outils qui existent déjà.
+
+## Transfert vers un agent
+
+**Transfert vers un agent** passe la conversation à un autre agent de ton compte. Utilise-le quand l'appel doit être confié à un assistant spécialisé dans une autre tâche, une autre langue ou un autre workflow.
+
+Tu peux configurer :
+
+- **Agent** — l'agent cible.
+- **Délai (ms)** — le temps d'attente avant le transfert, en millisecondes.
+- **Message de transfert** — un message facultatif que l'agent prononce pendant le transfert.
+- **Activer le premier message** — si l'agent cible prononce son message d'accueil après le transfert.
+
+Exemples de messages de transfert :
+
+- « Je te transfère vers l'agent qui pourra traiter ta demande. »
+- « Je te mets en relation avec l'assistant spécialisé dans ce type de question. »
+
+## Transfert vers un numéro de téléphone
+
+**Transfert vers un numéro de téléphone** envoie l'appel vers un numéro de téléphone. Utilise-le quand la conversation doit quitter l'agent et continuer sur une ligne précise.
+
+Le **Type de destination** peut être :
+
+- **Numéro de téléphone** — un numéro fixe, idéal pour l'accueil, une ligne commerciale ou une ligne de support dédiée.
+- **Téléphone (variable dynamique)** — la destination provient d'une variable dynamique décidée pendant l'appel.
+
+## Fin
+
+Le nœud **Fin** clôt la conversation : l'appel se termine quand ce nœud est atteint. Utilise-le quand :
+
+- La demande est entièrement résolue.
+- Une branche doit se fermer proprement.
+- Une étape est terminée et ne doit pas continuer.
+
+## Dupliquer et supprimer
+
+Quand tu sélectionnes un nœud, deux icônes apparaissent à côté pour le dupliquer ou le supprimer. Dupliquer est pratique pour créer plus vite des branches similaires. Avant de supprimer, vérifie les transitions reliées à ce nœud pour ne pas casser un chemin actif.
+
+## Paramètres globaux
+
+Quand aucun nœud n'est sélectionné, le panneau de droite affiche les **Paramètres globaux**. **Empêcher les boucles infinies** évite que le workflow passe sans arrêt d'un nœud à l'autre en boucle quand toutes les conditions sont vraies.
+
+Pour désactiver un workflow sans le supprimer, déconnecte le nœud **Début**. Sans point de départ connecté, le flux n'a pas de point d'entrée et ne s'exécute pas.
+
+<Warning>
+  **Erreur fréquente :** Un workflow qui paraît complet sur le canevas peut quand même échouer en pratique. Teste chaque chemin avec une vraie conversation avant de le publier.
+</Warning>
