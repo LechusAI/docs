@@ -8,12 +8,12 @@ icon: "bolt"
 
 ## What is an Ultra-low latency agent
 
-An **Ultra-low latency** agent answers almost instantly, so the conversation feels smooth and live. It's one of the **Agent stack** options you choose when you create an agent. In the agents list, these agents show the **Enhanced** label.
+An **Ultra-low latency** agent answers almost instantly, so the conversation feels smooth and live. It's one of the [four types of agents](/Create-AI-Agent/Create-Agent-Enchanced#the-four-types-of-agents) you can choose when you create one. In the agents list, these agents show the **Enhanced** label.
 
 Ultra-low latency agents are also the only ones that can work together in a [Squad](/Create-AI-Agent/Squads), where agents hand off the call to each other.
 
 <Note>
-  This page covers what is different in an Ultra-low latency agent. For everything the two stacks share, it links to the [AI Agents](/Create-AI-Agent/Create-Agent-Enchanced) page, which describes agents created with the **Premium Voice** stack.
+  This page covers what is different in an Ultra-low latency agent. For everything it shares with **Premium Voice** agents, it links to [Agent settings](/Create-AI-Agent/Agent-Settings) and [Agent tools and call actions](/Create-AI-Agent/Agent-Tools-And-Call-Actions).
 </Note>
 
 ## Ultra-low latency vs. Premium Voice
@@ -28,12 +28,13 @@ The editor of an Ultra-low latency agent is simpler. It has eight tabs: **Agent*
 | Choose the AI model (**AI Intelligence (LLM)**) | Yes | No |
 | **Call Direction** setting | Yes | No |
 | Additional voices | Yes | No |
-| System tools | Seven | Two: **Smart Hang-up** and **Voicemail Intelligence** |
+| Different prompt for inbound and outbound calls | No | Yes |
+| System tools | Six | Three: **Smart Hang-up**, **Transfer to number**, and **Voicemail Intelligence** |
 | **Inbound fallback** number | No | Yes |
 | Can join a **Squad** | No | Yes |
 
 <Tip>
-  If you can't find a setting described on the [AI Agents](/Create-AI-Agent/Create-Agent-Enchanced) page, check the agent's stack first. Many of those settings only exist in Premium Voice agents.
+  If you can't find a setting described in [Agent settings](/Create-AI-Agent/Agent-Settings), check the agent's type first: in the agents list, these agents show the **Enhanced** label. Many of those settings only exist in Premium Voice agents.
 </Tip>
 
 ## Create an Ultra-low latency agent
@@ -43,13 +44,13 @@ The editor of an Ultra-low latency agent is simpler. It has eight tabs: **Agent*
     Go to **AI Agents** and click **Create Agent**.
   </Step>
   <Step>
-    Choose how to start (from scratch, from a template, or from one of your organization's templates), as described in [Create a new agent](/Create-AI-Agent/Create-Agent-Enchanced#create-a-new-agent).
+    Choose how to start: **Start from scratch**, **Browse templates**, or **Your templates**. Then name the agent and click **Continue**. See [Create an agent](/Create-AI-Agent/Create-Agent).
   </Step>
   <Step>
-    In **Agent stack**, select **Ultra-low latency**.
+    In the last step, select **Ultra-low latency**.
   </Step>
   <Step>
-    Click **Create Agent**. The agent opens in its editor, on the **Agent** tab.
+    Click **Create agent**. The agent opens in its editor, on the **Agent** tab.
   </Step>
 </Steps>
 
@@ -62,51 +63,63 @@ The **Agent** tab holds what the agent says and how it sounds.
 <Frame caption="Screenshot: the Agent tab of an Ultra-low latency agent.">
   <img
     src="/images/ultra-low-latency-agent.png"
-    alt="The Agent tab with the Conversation Prompt editor and the time zone on the left, and the Voice and Language panels on the right." />
+    alt="The Agent tab with the Conversation Prompt editor, its Default, Inbound, and Outbound versions, and the time zone on the left, and the Voice and Language panels on the right." />
 </Frame>
 
 - **Conversation Prompt** — the agent's instructions: its goals and the rules it must follow. Under the editor, **Add Variables** inserts variables and the menu on the right sets the agent's time zone.
+- **Default**, **Inbound**, and **Outbound** — the versions of the prompt. See [Prompts for inbound and outbound calls](#prompts-for-inbound-and-outbound-calls).
 - **Greeting Message** — the very first words the agent says.
 - **Dynamic Variables** — placeholders like `{{agent_name}}` that are replaced with real values during the call.
 - **Voice** — the agent's voice. Click it to choose another voice and to adjust **Speed** and **Volume**.
 - **Language** — the default language. Use **Add Additional Languages** so the agent can switch language mid-conversation.
 
-The prompt, greeting, and variables work as described in [Section 1: Agent](/Create-AI-Agent/Create-Agent-Enchanced#section-1%3A-agent).
+The prompt, greeting, and variables work as described in [Agent settings](/Create-AI-Agent/Agent-Settings#agent).
 
 <Note>
   There's no **Call Direction** setting in this tab. The agents list shows these agents as **Inbound & Outbound**.
 </Note>
 
+### Prompts for inbound and outbound calls
+
+The buttons above the prompt let the agent follow different instructions depending on the call:
+
+- **Default** — used for the widget and test calls, and for any phone call you haven't customized.
+- **Inbound** — used when the agent answers a call.
+- **Outbound** — used when the agent makes a call.
+
+**Inbound** and **Outbound** start the same as **Default**. Edit one of them only when you want the agent to say something different on those calls.
+
 ## Knowledge Base, Conversation, and Analytics
 
 These three tabs work the same as in a Premium Voice agent:
 
-- **Knowledge Base** — the documents the agent can use to answer questions. See [Section 3: Knowledge Base](/Create-AI-Agent/Create-Agent-Enchanced#section-3%3A-knowledge-base).
-- **Conversation** — the agent's calls, with filters. The **Squad** filter finds the calls handled by a squad. See [Section 4: Conversation](/Create-AI-Agent/Create-Agent-Enchanced#section-4%3A-conversation).
-- **Analytics** — how the agent is doing over a time range. See [Section 5: Analytics](/Create-AI-Agent/Create-Agent-Enchanced#section-5%3A-analytics).
+- **Knowledge Base** — the documents the agent can use to answer questions. See [Knowledge Base](/Create-AI-Agent/Agent-Settings#knowledge-base).
+- **Conversation** — the agent's calls, with filters. The **Squad** filter finds the calls handled by a squad. See [Conversation](/Create-AI-Agent/Agent-Settings#conversation).
+- **Analytics** — how the agent is doing over a time range. See [Analytics](/Create-AI-Agent/Agent-Settings#analytics).
 
 ## Tools
 
 The **Tools** tab has two parts:
 
-- **Tools** and **MCP** — click **Add Tool** to attach your own tools, or connect MCP servers. See [Section 6: Tools](/Create-AI-Agent/Create-Agent-Enchanced#section-6%3A-tools).
-- **System Tools** — only two are available: [Smart Hang-up](/Create-AI-Agent/Create-Agent-Enchanced#smart-hang-up) and [Voicemail Intelligence](/Create-AI-Agent/Create-Agent-Enchanced#voicemail-intelligence). The gear icon next to each one opens its settings.
+- **Tools** and **MCP** — click **Add Tool** to attach your own tools, or connect MCP servers. See [Tools](/Create-AI-Agent/Agent-Tools-And-Call-Actions#tools).
+- **System Tools** — three are available: [Smart Hang-up](/Create-AI-Agent/Agent-Tools-And-Call-Actions#smart-hang-up), [Transfer to number](/Create-AI-Agent/Agent-Tools-And-Call-Actions#transfer-to-number), and [Voicemail Intelligence](/Create-AI-Agent/Agent-Tools-And-Call-Actions#voicemail-intelligence). **Transfer to number** is off by default; the other two are on. The gear icon next to an active tool opens its settings.
 
-<Frame caption="Screenshot: the Tools tab. Ultra-low latency agents have two system tools.">
+<Frame caption="Screenshot: the Tools tab. Ultra-low latency agents have three system tools.">
   <img
     src="/images/ultra-low-latency-tools.png"
-    alt="The Tools tab with the Tools and MCP buttons, the Add Tool button, and the System Tools list with Smart Hang-up and Voicemail Intelligence." />
+    alt="The Tools tab with the Tools and MCP buttons, the Add Tool button, and the System Tools list with Smart Hang-up, Transfer to number, and Voicemail Intelligence." />
 </Frame>
 
 <Note>
-  **Transfer to agent** and **Transfer to number** aren't in this list. To pass the call to another agent, use a [Squad](/Create-AI-Agent/Squads).
+  **Transfer to agent** isn't in this list. To pass the call to another agent, use a [Squad](/Create-AI-Agent/Squads).
 </Note>
 
 ## Call Action
 
-The **Call Action** tab has four actions:
+The **Call Action** tab has five actions:
 
 - **Post-Call Summary Email** — sends the call details to the email addresses you choose when the call ends.
+- **WhatsApp after the call** — sends an approved WhatsApp template when the call ends. See [WhatsApp](/integrations/whatsapp).
 - **Data Sync (Post-Call Webhook)** — sends the call details and captured data to another system, such as a CRM. Enter the webhook URL.
 - **Information Capture (Data Extraction)** — click **Add Entity** for each detail the agent should identify and save, like names or dates.
 - **Persistence & Connection (Call Retry)** — **Retry Attempts (Retry Count)** sets how many times to try again when the call reaches voicemail, and **Wait Time Between Tries (Retry Delay)** sets the minutes between tries.
@@ -114,10 +127,10 @@ The **Call Action** tab has four actions:
 <Frame caption="Screenshot: the Call Action tab of an Ultra-low latency agent.">
   <img
     src="/images/ultra-low-latency-call-action.png"
-    alt="The Call Action tab with the Post-Call Summary Email toggle, the Data Sync webhook field, the Information Capture block with Add Entity, and the Call Retry fields." />
+    alt="The Call Action tab with the Post-Call Summary Email and WhatsApp after the call toggles, the Data Sync webhook field, the Information Capture block with Add Entity, and the Call Retry fields." />
 </Frame>
 
-Each one works as described in [Section 7: Call Action](/Create-AI-Agent/Create-Agent-Enchanced#section-7%3A-call-action). **Appointment Scheduling**, **Smart Opt-Out**, and **Issue and Complaint Tracking** aren't available in Ultra-low latency agents.
+Each one works as described in [Call Action](/Create-AI-Agent/Agent-Tools-And-Call-Actions#call-action). **Appointment Scheduling**, **Smart Opt-Out**, and **Issue and Complaint Tracking** aren't available in Ultra-low latency agents.
 
 ## Goals
 
@@ -154,7 +167,7 @@ Click **Save** to keep your goals.
 
 ## Advanced
 
-The **Advanced** tab has five blocks.
+The **Advanced** tab has six blocks.
 
 <Frame caption="Screenshot: the end of the Advanced tab, with Privacy & Data and Inbound fallback.">
   <img
@@ -162,6 +175,7 @@ The **Advanced** tab has five blocks.
     alt="The Advanced tab with the Background sound toggle, the Record Calls toggle, and the Inbound fallback block with the Fallback number field." />
 </Frame>
 
+- **Memory** — **Remember callers** saves useful details after each call and uses them the next time the agent recognizes the same person. It's off by default.
 - **Voice & Understanding** — **Priority Keywords**: terms the agent should recognize better, separated by commas.
 - **Conversation Flow** — **Take turn after silence** (seconds the agent waits for the caller's reply before speaking again), **End conversation after silence** (seconds of silence before the call ends; **-1** means never), and **Max conversation duration** (minutes).
 - **Background sound** — **Enable background sound** plays a continuous sound mixed with the agent's voice.
@@ -182,8 +196,8 @@ Leave it empty and the call ends with an error in those cases.
 
 ### "I can't find the Workflow (or Website widget) tab"
 
-**Cause:** The agent uses the **Ultra-low latency** stack, which doesn't have those tabs.\
-**Fix:** Use a **Premium Voice** agent if you need a workflow or a website widget. The stack is chosen when you create the agent.
+**Cause:** The agent is an **Ultra-low latency** agent, which doesn't have those tabs.\
+**Fix:** Use a **Premium Voice** agent if you need a workflow or a website widget. The type is chosen when you create the agent.
 
 ### "I can't choose the AI model or the call direction"
 
@@ -197,4 +211,4 @@ Use **Inbound fallback** in the **Advanced** tab: enter the **Fallback number**.
 ### "I can't add my agent to a squad"
 
 **Cause:** Only Ultra-low latency agents can join a squad.\
-**Fix:** Check the agent's stack in the agents list (**Enhanced** label). See [Squads](/Create-AI-Agent/Squads).
+**Fix:** Check the agent's type in the agents list (**Enhanced** label). See [Squads](/Create-AI-Agent/Squads).
