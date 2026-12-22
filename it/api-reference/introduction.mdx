@@ -3,7 +3,7 @@ title: Introduzione
 description: Crea, gestisci e monitora agenti vocali AI con l'API pubblica di Callin
 ---
 
-L'API di Callin ti permette di integrare agenti vocali AI nel tuo prodotto in modo programmatico. Usala per creare e configurare agenti, gestire le loro basi di conoscenza, avviare campagne di chiamate, gestire i contatti e recuperare registri e trascrizioni delle chiamate, tutto tramite una semplice interfaccia REST.
+L'API di Callin ti permette di integrare agenti vocali AI e agenti di chat WhatsApp nel tuo prodotto in modo programmatico. Usala per creare e configurare agenti, gestire le loro basi di conoscenza, avviare campagne di chiamate, gestire i contatti e recuperare registri e trascrizioni delle chiamate, tutto tramite una semplice interfaccia REST.
 
 **URL di base**
 
@@ -63,6 +63,23 @@ Ogni pagina di endpoint include un ambiente di prova dell'API. Scegli un server,
 - **Campagne**: crea, pianifica, avvia e interrompi campagne di chiamate in uscita
 - **Contatti**: crea, importa e gestisci i contatti che i tuoi agenti chiamano
 - **Registri e trascrizioni**: recupera i registri, le trascrizioni e le registrazioni di ogni chiamata
+- **Agenti WhatsApp**: crea e configura agenti di chat WhatsApp, assegna loro il numero WhatsApp e consulta le loro conversazioni e trascrizioni
+
+### Agenti WhatsApp
+
+Gli endpoint degli **Agenti WhatsApp** usano la stessa chiave API. Con questi puoi elencare, creare e aggiornare gli agenti WhatsApp, assegnare o rimuovere il loro numero WhatsApp e consultare le loro conversazioni. Per ottenere solo la trascrizione di una conversazione in testo semplice, aggiungi `?format=text` a `GET /public/v1/whatsapp-agents/{agentId}/conversations/{conversationId}`.
+
+<Note>
+  L'account WhatsApp si collega a Meta dal pannello, in **Integrazioni → Azioni**. L'API assegna solo numeri già collegati. Vedi [Collegare WhatsApp](/it/integrations/whatsapp#collegare-whatsapp).
+</Note>
+
+<Note>
+  Un nuovo agente creato con l'API parte con messaggi vocali, risposte vocali, PDF e navigazione web attivati.
+</Note>
+
+<Note>
+  Il token di Apify (`webData.apifyToken`) è di sola scrittura: puoi inviarlo, ma non viene mai restituito.
+</Note>
 
 ## Avviare una campagna di chiamate con l'API
 

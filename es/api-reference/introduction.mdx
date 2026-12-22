@@ -3,7 +3,7 @@ title: Introducción
 description: Crea, gestiona y supervisa agentes de voz con IA con la API pública de Callin
 ---
 
-La API de Callin te permite integrar agentes de voz con IA en tu producto mediante programación. Úsala para crear y configurar agentes, gestionar sus bases de conocimiento, lanzar campañas de llamadas, gestionar contactos y consultar registros y transcripciones de llamadas, todo mediante una interfaz REST sencilla.
+La API de Callin te permite integrar agentes de voz con IA y agentes de chat de WhatsApp en tu producto mediante programación. Úsala para crear y configurar agentes, gestionar sus bases de conocimiento, lanzar campañas de llamadas, gestionar contactos y consultar registros y transcripciones de llamadas, todo mediante una interfaz REST sencilla.
 
 **URL base**
 
@@ -63,6 +63,23 @@ Cada página de endpoint incluye un entorno de pruebas de la API. Elige un servi
 - **Campañas**: crea, programa, lanza y detén campañas de llamadas salientes
 - **Contactos**: crea, importa y gestiona los contactos a los que llaman tus agentes
 - **Registros y transcripciones**: consulta los registros, las transcripciones y las grabaciones de cada llamada
+- **Agentes de WhatsApp**: crea y configura agentes de chat de WhatsApp, asígnales su número de WhatsApp y consulta sus conversaciones y transcripciones
+
+### Agentes de WhatsApp
+
+Los endpoints de **Agentes de WhatsApp** usan la misma clave de API. Con ellos puedes listar, crear y actualizar agentes de WhatsApp, asignarles o quitarles su número de WhatsApp y consultar sus conversaciones. Para obtener solo la transcripción de una conversación en texto plano, añade `?format=text` a `GET /public/v1/whatsapp-agents/{agentId}/conversations/{conversationId}`.
+
+<Note>
+  La cuenta de WhatsApp se conecta con Meta en el panel, en **Integraciones → Acciones**. La API solo asigna números que ya están conectados. Consulta [Conectar WhatsApp](/es/integrations/whatsapp#conectar-whatsapp).
+</Note>
+
+<Note>
+  Un agente nuevo creado con la API empieza con las notas de voz, las respuestas de voz, los PDF y la navegación web activados.
+</Note>
+
+<Note>
+  El token de Apify (`webData.apifyToken`) solo se escribe: puedes enviarlo, pero nunca se devuelve.
+</Note>
 
 ## Lanzar una campaña de llamadas con la API
 
