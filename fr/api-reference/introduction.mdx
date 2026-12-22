@@ -3,7 +3,7 @@ title: Introduction
 description: Créez, gérez et suivez des agents vocaux IA avec l'API publique de Callin
 ---
 
-L'API de Callin vous permet d'intégrer des agents vocaux IA à votre produit par programmation. Utilisez-la pour créer et configurer des agents, gérer leurs bases de connaissances, lancer des campagnes d'appels, gérer les contacts et récupérer les journaux et transcriptions d'appels, le tout via une interface REST simple.
+L'API de Callin vous permet d'intégrer des agents vocaux IA et des agents de chat WhatsApp à votre produit par programmation. Utilisez-la pour créer et configurer des agents, gérer leurs bases de connaissances, lancer des campagnes d'appels, gérer les contacts et récupérer les journaux et transcriptions d'appels, le tout via une interface REST simple.
 
 **URL de base**
 
@@ -63,6 +63,23 @@ Chaque page d'endpoint inclut un espace de test de l'API. Choisissez un serveur,
 - **Campagnes** : créez, planifiez, lancez et arrêtez des campagnes d'appels sortants
 - **Contacts** : créez, importez et gérez les contacts que vos agents appellent
 - **Journaux et transcriptions** : récupérez les journaux, transcriptions et enregistrements de chaque appel
+- **Agents WhatsApp** : créez et configurez des agents de chat WhatsApp, attribuez-leur leur numéro WhatsApp et consultez leurs conversations et transcriptions
+
+### Agents WhatsApp
+
+Les endpoints des **Agents WhatsApp** utilisent la même clé API. Ils vous permettent de lister, créer et modifier des agents WhatsApp, de leur attribuer ou retirer leur numéro WhatsApp et de consulter leurs conversations. Pour obtenir uniquement la transcription d'une conversation en texte brut, ajoutez `?format=text` à `GET /public/v1/whatsapp-agents/{agentId}/conversations/{conversationId}`.
+
+<Note>
+  La connexion du compte WhatsApp à Meta se fait dans le tableau de bord, dans **Intégrations → Actions**. L'API attribue uniquement des numéros déjà connectés. Voir [Connecter WhatsApp](/fr/integrations/whatsapp#connecter-whatsapp).
+</Note>
+
+<Note>
+  Un nouvel agent créé avec l'API démarre avec les notes vocales, les réponses vocales, les PDF et la navigation web activés.
+</Note>
+
+<Note>
+  Le jeton Apify (`webData.apifyToken`) est en écriture seule : vous pouvez l'envoyer, mais il n'est jamais renvoyé.
+</Note>
 
 ## Lancer une campagne d'appels avec l'API
 

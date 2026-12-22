@@ -3,7 +3,7 @@ title: Einführung
 description: Erstellen, verwalten und überwachen Sie KI-Sprachagenten mit der öffentlichen API von Callin
 ---
 
-Mit der API von Callin binden Sie KI-Sprachagenten programmatisch in Ihr Produkt ein. Damit erstellen und konfigurieren Sie Agenten, verwalten ihre Wissensdatenbanken, starten Anrufkampagnen, verwalten Kontakte und rufen Anrufprotokolle und Transkripte ab – alles über eine einfache REST-Schnittstelle.
+Mit der API von Callin binden Sie KI-Sprachagenten und WhatsApp-Chat-Agenten programmatisch in Ihr Produkt ein. Damit erstellen und konfigurieren Sie Agenten, verwalten ihre Wissensdatenbanken, starten Anrufkampagnen, verwalten Kontakte und rufen Anrufprotokolle und Transkripte ab – alles über eine einfache REST-Schnittstelle.
 
 **Basis-URL**
 
@@ -63,6 +63,23 @@ Jede Endpunktseite enthält eine API-Testumgebung. Wählen Sie einen Server, fü
 - **Kampagnen**: ausgehende Anrufkampagnen erstellen, planen, starten und stoppen
 - **Kontakte**: die Kontakte erstellen, importieren und verwalten, die Ihre Agenten anrufen
 - **Anrufprotokolle und Transkripte**: Protokolle, Transkripte und Aufnahmen jedes Anrufs abrufen
+- **WhatsApp-Agenten**: WhatsApp-Chat-Agenten erstellen und konfigurieren, ihnen ihre WhatsApp-Nummer zuweisen und ihre Unterhaltungen und Transkripte abrufen
+
+### WhatsApp-Agenten
+
+Die Endpunkte für **WhatsApp-Agenten** nutzen denselben API-Schlüssel. Damit können Sie WhatsApp-Agenten auflisten, erstellen und ändern, ihnen ihre WhatsApp-Nummer zuweisen oder entfernen und ihre Unterhaltungen abrufen. Um nur das Transkript einer Unterhaltung als reinen Text zu erhalten, hängen Sie `?format=text` an `GET /public/v1/whatsapp-agents/{agentId}/conversations/{conversationId}` an.
+
+<Note>
+  Das WhatsApp-Konto wird im Dashboard unter **Integrationen → Aktionen** mit Meta verbunden. Die API weist nur Nummern zu, die bereits verbunden sind. Siehe [WhatsApp verbinden](/de/integrations/whatsapp#whatsapp-verbinden).
+</Note>
+
+<Note>
+  Ein neuer Agent, der mit der API erstellt wird, startet mit eingeschalteten Sprachnachrichten, Sprachantworten, PDFs und Websuche.
+</Note>
+
+<Note>
+  Der Apify-Token (`webData.apifyToken`) kann nur geschrieben werden: Sie können ihn senden, er wird aber nie zurückgegeben.
+</Note>
 
 ## Eine Anrufkampagne mit der API starten
 
