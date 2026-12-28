@@ -19,7 +19,7 @@ You can check the plans and their limits in **Upgrade Plan**, at the bottom of t
 
 ## Step 1: What a concurrent call actually is
 
-A concurrent call is a call the system is handling at that exact moment. If your plan includes 2 concurrent calls, your agents can hold up to 2 conversations at the same time. When the limit is reached, a new call can’t be handled until one of the active calls ends.
+A concurrent call is a call the system is handling at that exact moment. If your plan includes 5 concurrent calls, your agents can hold up to 5 conversations at the same time. When the limit is reached, the next call waits in a queue until a line is free.
 
 Concurrent calls are not minutes:
 
@@ -41,17 +41,14 @@ Concurrent calls included in each plan:
 
 | Plan | Price | Concurrent Calls |
 | --- | --- | --- |
-| **Pay as you go (white-label)** | $0.16 per minute | 2 |
+| **Pay as you go (white-label)** | $0.16 per minute | 5 |
 | **Advanced plan** | $359 per month (3500 minutes) | 5 |
 | **Credits** | Flexible top-ups | |
 | **Custom Plan** | Custom pricing | |
 
-**Extra Concurrent Calls** prices:
+On [callin.io/pricing](https://callin.io/pricing), prices are shown in your local currency: euros in Europe, pounds in the United Kingdom, and US dollars elsewhere. The figure is the same in all three.
 
-| Extra Concurrent Calls | Price |
-| --- | --- |
-| 10 concurrent calls | €49 per month |
-| 20 concurrent calls | €149 per month |
+**Extra Concurrent Calls** price: on **Pay as you go** and the **Advanced plan**, each extra line costs \$10 per month.
 
 <Warning>
   Plans and limits can change. Always check the current values in **Upgrade Plan**. For higher volume or special terms, choose **Custom Plan** and click **Contact sales**.
@@ -64,7 +61,7 @@ Here are practical scenarios to help you decide:
 - **Count your peaks, not your total.** If your business gets peaks of 5 to 7 calls at once, you need at least that many concurrent calls.
 - **Add up all your clients.** If you manage several client accounts, make sure the calls they make at the same time fit within your limit.
 - **Plan for campaigns.** Outbound [campaigns](/Create-AI-Agent/Campaign) place many calls in a short time. Leave extra capacity for those spikes.
-- **Watch what happens at the limit.** If you run out of concurrent calls, new calls may not connect until another one ends.
+- **Watch what happens at the limit.** If you run out of concurrent calls, new calls wait in a queue until a line is free.
 
 ## Advanced settings (optional)
 
@@ -76,8 +73,8 @@ If your call volume changes over time:
 
 ## Common mistakes and solutions
 
-**Issue:** Incoming calls fail to connect.\
-**Possible cause:** The concurrent call limit has been reached.\
+**Issue:** Incoming calls aren’t answered right away.\
+**Possible cause:** The concurrent call limit has been reached, so new calls wait in a queue until a line is free.\
 **Solution:** Check your peak usage and consider changing your plan or adding extra concurrent calls.
 
 **Issue:** Outbound campaign calls start slowly.\
